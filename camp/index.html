@@ -1,1520 +1,783 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>파이썬 프로그래밍 학습 자료실</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
-        }
-        body {
-            background-color: #f8fafc;
-            color: #1e293b;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬 인공지능 캠프 · 1~7차시</title>
+<meta name="description" content="지도학습, KNN, 선형회귀부터 비지도학습과 군집까지 이어지는 1~7차시 실습 자료">
+<style>
+:root{--ink:#1d2b53;--mut:#5b6785;--bg:#f3f6fb;--card:#fff;--line:#d9e0ee;--acc:#0f8b8d;--pass:#1f9d55;--fail:#e5484d;--star:#f5a300;--code:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+header p{margin:6px 0 0;color:#b9c5e6}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(23px,3.4vw,31px);margin:0 0 18px;line-height:1.35}
+.lesson h3{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--acc)}
+.lesson h4{margin:18px 0 6px;font-size:17px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.key{border-left:6px solid var(--acc);background:#e8f6f6}
+.goal li{margin:3px 0}
+pre{position:relative;background:var(--code);color:#e8eeff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 "D2Coding",Consolas,"Courier New",monospace;margin:10px 0}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#2c3d6b;color:#cfd9f5;font-size:12px;padding:4px 10px;cursor:pointer}
+code{background:#e5eaf5;border-radius:5px;padding:1px 6px;font:.9em Consolas,"D2Coding",monospace}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.fig>b{display:block;margin-bottom:6px}
+.fig svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.gl{stroke:#e3e8f3;stroke-width:1}.tk{font-size:11.5px;fill:#6b7794}.al{font-size:13px;fill:#33406a;font-weight:600}.pl{font-size:13px;font-weight:700;fill:#1d2b53}
+.rg{fill:rgba(245,163,0,.10);stroke:#f5a300;stroke-dasharray:5 4;stroke-width:1.6}.nl{stroke:#1d2b53;stroke-dasharray:5 4;stroke-width:1.5;opacity:.55}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:center}
+th{background:#e9eef8}
+.dup td{background:#fff3cf}.nan td{background:#fde5e6}.keep td{background:#e4f5ea}
+.tag{display:inline-block;border-radius:20px;padding:0 10px;font-size:13px;font-weight:700;color:#fff}
+.t-p{background:var(--pass)}.t-f{background:var(--fail)}
+.cnt{display:flex;align-items:flex-end;gap:26px;height:170px;justify-content:center;border-bottom:2px solid var(--ink);padding:0 20px}
+.cnt div{width:90px;text-align:center;color:#fff;font-weight:800;border-radius:8px 8px 0 0;padding-top:6px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.flow div{border:2px solid var(--ink);border-radius:12px;padding:8px 18px;background:#fff;text-align:center}
+.flow i{font-style:normal;color:var(--mut)}
+.flow .hl{background:var(--ink);color:#fff}
+.ks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.ks button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;border-radius:10px;width:46px;height:40px;cursor:pointer}
+.ks button.on{background:var(--ink);color:#fff}
+.hint{color:var(--mut);font-size:14px}
+.kg{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.kg{grid-template-columns:1fr}}
+.br{display:grid;grid-template-columns:26px 1fr 48px;gap:8px;align-items:center;margin:4px 0;opacity:.45;font-size:15px}
+.br.sel{opacity:1;font-weight:700}
+.bb{background:#edf1f8;border-radius:6px;height:18px;overflow:hidden;display:block}
+.bb i{display:block;height:100%}
+.vote{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
+.res{padding:2px 14px;border-radius:10px;color:#fff}.res.PASS{background:var(--pass)}.res.FAIL{background:var(--fail)}
+.vp{color:var(--pass)}.vf{color:var(--fail)}
+.pb{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 12px;font-size:13px;color:#fff;font-weight:700}
+.pb span{display:flex;align-items:center;justify-content:center}
+.fig.sm .flow{font-size:15.5px;gap:5px}
+.fig.sm .flow div{padding:6px 16px;border-width:2px;border-radius:11px}
+.fig.sm .flow small{font-size:13.5px}
+.fig.sm>p{font-size:16px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+.pager button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+.qb{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer}.qb.on{background:var(--ink);color:#fff}
+.ks .qb{width:auto;height:auto;min-height:40px;font-size:15px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.three{grid-template-columns:1fr}}
+.flow .hl code{background:rgba(255,255,255,.22);color:#fff}#g1a,#g1b,#g1c{min-height:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}.steps div{background:#f3f6fb;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.45}.steps i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:13px;margin-right:6px}
+.kg5{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;align-items:center}.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:700}.sl input{grid-column:1/3;width:100%;margin-bottom:8px}.sl b{color:var(--acc)}
+.kg5 .sl,.kg5 .mse{font-size:15px}.kg5 .ks .qb{font-size:13.5px;min-height:34px;padding:4px 9px}#g6 svg{max-width:none}.two3{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:stretch}.two3 .fig{margin:0;display:flex;flex-direction:column}.two3 .flow{margin:auto 0;font-size:14.5px;gap:4px}.two3 .flow div{padding:6px 12px}.two3 .fig.sm svg{max-width:520px}@media(max-width:760px){.two3{grid-template-columns:1fr}}
+.mse{background:#fff8e6;border:1px solid #f5d27a;border-radius:12px;padding:10px 12px}.mb{height:14px;background:#edf1f8;border-radius:7px;overflow:hidden;margin:4px 0}.mb i{display:block;height:100%;transition:width .2s}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.kg5{grid-template-columns:1fr}}
+.lr{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;align-items:start}.lr .fig{margin:0}@media(max-width:760px){.lr{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:auto 1fr 52px;gap:6px 10px;align-items:center;font-size:15px;max-width:520px;margin:8px auto 0}
+.ctl input{width:100%}
+.out{font:14.5px Consolas,"D2Coding",monospace;background:var(--code);color:#e8eeff;border-radius:10px;padding:8px 12px;margin-top:8px;text-align:center}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.btns button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 14px;cursor:pointer}
+.btns button.on{background:var(--ink);color:#fff}
+#anc{gap:4px}
+#anc button{padding:1px 7px;font-size:12.5px;line-height:1.5;border-width:1.5px;border-radius:7px}
+.fig svg.click{cursor:crosshair}
+/* 6~7차시(군집)에서 추가로 쓰는 스타일 */
+.btns button:disabled{opacity:.38;cursor:default}
+.btns button.next{background:var(--star);border-color:var(--star);color:#1d2b53}
+.msg{margin:8px auto 0;max-width:560px;text-align:center;font-weight:700;border-radius:10px;padding:6px 12px;background:#e8f6f6;border:1px solid #bfe3e3}
+.msg.done{background:#e4f5ea;border-color:#a9dcba;color:#14703b}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lg i.d{border-radius:2px;transform:rotate(45deg);border:2px solid var(--ink)}
 
-            /* 마우스 드래그 및 텍스트 선택 방지 */
-            -webkit-user-select: none; 
-            -moz-user-select: none;    
-            -ms-user-select: none;     
-            user-select: none;
-        }
-
-        /* 상단 헤더 */
-        header {
-            height: 58px;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 24px;
-            flex-shrink: 0;
-            z-index: 10;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .header-logo {
-            font-size: 22px;
-            background: #e0f2fe;
-            color: #0284c7;
-            width: 38px;
-            height: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-        }
-        .header-title {
-            font-size: 17px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.3px;
-        }
-        .header-subtitle {
-            font-size: 12px;
-            color: #64748b;
-            margin-left: 8px;
-            padding-left: 8px;
-            border-left: 1px solid #cbd5e1;
-        }
-        .badge-status {
-            background: #e0f2fe;
-            color: #0369a1;
-            font-size: 11.5px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 16px;
-        }
-
-        /* 메인 2단 레이아웃 */
-        .main-container {
-            display: flex;
-            flex: 1;
-            height: calc(100vh - 58px);
-            overflow: hidden;
-        }
-
-        /* 사이드바 넓이 원상복구 (260px) */
-        .sidebar {
-            width: 260px;
-            background: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-        }
-        .sidebar-header {
-            padding: 16px 18px 10px 18px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .sidebar-section-title {
-            font-size: 12px;
-            font-weight: 800;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .menu-list {
-            list-style: none;
-            padding: 12px 10px;
-            overflow-y: auto;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            user-select: none;
-        }
-        .menu-item:hover {
-            background-color: #f1f5f9;
-            color: #0f172a;
-        }
-        .menu-item.active {
-            background-color: #e0f2fe;
-            color: #0284c7;
-            font-weight: 800;
-        }
-        .menu-icon {
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* 본문 영역 */
-        .content-area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: #ffffff;
-            overflow: hidden;
-        }
-        .content-header {
-            height: 54px;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0 28px;
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-        }
-        .current-topic {
-            font-size: 16px;
-            font-weight: 800;
-            color: #0f172a;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* 스크롤 본문 */
-        .content-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 36px 44px;
-            background: #ffffff;
-        }
-        .article-container {
-            max-width: 860px;
-            margin: 0 auto;
-            line-height: 1.75;
-        }
-        .article-title {
-            font-size: 26px;
-            font-weight: 800;
-            color: #0f172a;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-        .article-intro {
-            font-size: 14.5px;
-            color: #475569;
-            background: #f8fafc;
-            border-left: 4px solid #0284c7;
-            padding: 14px 18px;
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 30px;
-        }
-        .chapter-h1 {
-            font-size: 20px;
-            font-weight: 800;
-            color: #0f172a;
-            margin: 38px 0 16px 0;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #0284c7;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .section-h2 {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1e293b;
-            margin: 24px 0 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .section-desc {
-            font-size: 14px;
-            color: #334155;
-            margin-bottom: 10px;
-        }
-
-        /* 코드 블록 */
-        .code-block-wrapper {
-            background: #0f172a;
-            border-radius: 10px;
-            margin: 12px 0 18px 0;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-        }
-        .code-header {
-            background: #1e293b;
-            padding: 7px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11.5px;
-            color: #94a3b8;
-            font-family: monospace;
-        }
-        .code-lang {
-            color: #38bdf8;
-            font-weight: 700;
-        }
-        pre code {
-            display: block;
-            padding: 14px 18px;
-            font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 13px;
-            line-height: 1.6;
-            color: #e2e8f0;
-            overflow-x: auto;
-        }
-        .code-comment { color: #64748b; font-style: italic; }
-        .code-keyword { color: #f472b6; font-weight: bold; }
-        .code-str { color: #a5f3fc; }
-        .code-num { color: #fde047; }
-        .code-def { color: #67e8f9; font-weight: bold; }
-
-        /* 결과 박스 (톺아보기 등) */
-        .result-box {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin: -6px 0 20px 0;
-            font-family: 'Consolas', monospace;
-            font-size: 13px;
-            color: #334155;
-            line-height: 1.6;
-            overflow-x: auto;
-        }
-        .result-box b {
-            color: #0f172a;
-            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
-        }
-    </style>
+#k6 svg{max-width:560px}
+header h1,.lesson h2{letter-spacing:0}
+@media(max-width:760px){table{display:block;overflow-x:auto} .pager button{font-size:14px;padding:10px} nav .wrap{padding-left:8px;padding-right:8px}}
+</style>
 </head>
-<body oncontextmenu="return false" ondragstart="return false">
-
-    <header>
-        <div class="header-left">
-            <div class="header-logo">⚡</div>
-            <div class="header-title">파이썬 기초 문법 강의실</div>
-            <span class="header-subtitle">온라인 인터랙티브 교재</span>
-        </div>
-        <div>
-            <span class="badge-status">수업 진행 중</span>
-        </div>
-    </header>
-
-    <div class="main-container">
-        <!-- 사이드바: 5개 메인 주제 -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="sidebar-section-title">
-                    <span>📑</span> 수업 목차 (Curriculum)
-                </div>
-            </div>
-            
-            <ul class="menu-list">
-                <li class="menu-item active" onclick="selectLesson('lesson1', this)">
-                    <span class="menu-icon">🐢</span>
-                    <span>01. turtle모듈</span>
-                </li>
-
-                <li class="menu-item" onclick="selectLesson('lesson2', this)">
-                    <span class="menu-icon">📋</span>
-                    <span>02. 리스트</span>
-                </li>
-
-                <li class="menu-item" onclick="selectLesson('lesson3', this)">
-                    <span class="menu-icon">📦</span>
-                    <span>03. 함수</span>
-                </li>
-
-                <li class="menu-item" onclick="selectLesson('lesson4', this)">
-                    <span class="menu-icon">📖</span>
-                    <span>04. 딕셔너리</span>
-                </li>
-
-                <li class="menu-item" onclick="selectLesson('lesson5', this)">
-                    <span class="menu-icon">📊</span>
-                    <span>05. 데이터 분석</span>
-                </li>
-            </ul>
-        </aside>
-
-        <!-- 우측 메인 뷰어 -->
-        <main class="content-area">
-            <div class="content-header">
-                <div class="current-topic">
-                    <span id="topic-icon">🐢</span>
-                    <span id="topic-title">01. turtle모듈</span>
-                </div>
-            </div>
-
-            <!-- 웹 교재 본문 -->
-            <div class="content-body" id="web-article-view">
-                <div class="article-container" id="lesson-content">
-                    <!-- 자바스크립트가 이곳에 HTML을 주입합니다. -->
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <script>
-        const lessons = {
-            // [01. 파이썬 turtle 모듈]
-            lesson1: {
-                title: "01. turtle모듈",
-                icon: "🐢",
-                html: `
-                    <h1 class="article-title">파이썬 turtle 모듈</h1>
-                    <div class="article-intro">
-                        turtle은 화면 속 거북이를 움직이며 선과 도형을 그릴 수 있는 파이썬 모듈입니다. 프로그램의 실행 흐름을 눈으로 확인하며 기초적인 움직임부터 시뮬레이션까지 학습합니다.
-                    </div>
-
-                    <h1 class="chapter-h1">🐢 [1차시] turtle 시작하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> turtle은 화면 속 거북이를 움직이며 선과 도형을 그릴 수 있는 파이썬 모듈입니다. 명령을 내린 순서대로 거북이가 이동하기 때문에 프로그램의 실행 흐름을 눈으로 확인하기 좋습니다. 먼저 화면의 크기와 제목을 정하고 거북이의 모양, 속도, 선 색상을 바꾸어 turtle 프로그램의 기본 구조를 익힙니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">700</span>, <span class="code-num">500</span>)
-title(<span class="code-str">"나의 첫 turtle 프로그램"</span>)
-bgcolor(<span class="code-str">"white"</span>)
-shape(<span class="code-str">"turtle"</span>)
-color(<span class="code-str">"navy"</span>)
-speed(<span class="code-num">3</span>)
-forward(<span class="code-num">150</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>setup(700, 500)</code> : 그림을 그릴 도화지의 가로와 세로 크기를 정합니다.<br>
-                        • <code>shape("turtle")</code> : 화면에서 움직이는 커서의 모양을 거북이로 설정합니다.<br>
-                        • <code>forward(150)</code> : 거북이가 바라보는 방향으로 150만큼 앞으로 이동하며 선을 그립니다.<br>
-                        • <code>done()</code> : 그림이 완성된 뒤 창이 바로 닫히지 않도록 turtle 실행을 유지합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">⬜ [2차시] 이동과 회전</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> turtle에서 가장 기본적인 명령은 앞으로 이동하는 forward()와 방향을 바꾸는 left(), right()입니다. 거북이의 이동 거리와 회전 각도를 조합하면 여러 가지 도형을 만들 수 있습니다. 정사각형은 같은 길이의 선을 그리고 90도씩 방향을 바꾸는 동작을 네 번 반복하면 완성됩니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">600</span>, <span class="code-num">600</span>)
-shape(<span class="code-str">"turtle"</span>)
-speed(<span class="code-num">2</span>)
-forward(<span class="code-num">150</span>)
-left(<span class="code-num">90</span>)
-forward(<span class="code-num">150</span>)
-left(<span class="code-num">90</span>)
-forward(<span class="code-num">150</span>)
-left(<span class="code-num">90</span>)
-forward(<span class="code-num">150</span>)
-left(<span class="code-num">90</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>forward(150)</code> : 현재 바라보는 방향으로 150만큼 이동합니다.<br>
-                        • <code>left(90)</code> : 현재 방향을 기준으로 왼쪽으로 90도 회전합니다.<br>
-                        • <b>이동 + 회전</b> : 선분 하나를 그리고 방향을 바꾸는 과정을 반복하여 도형을 만듭니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔄 [3차시] 반복문으로 도형 간단하게 만들기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 같은 명령을 여러 번 작성하면 코드가 길어지고 수정하기도 어렵습니다. for 반복문을 사용하면 같은 동작을 원하는 횟수만큼 반복할 수 있습니다. 정삼각형은 120도, 정사각형은 90도처럼 한 바퀴 360도를 변의 수로 나누어 회전 각도를 정할 수 있습니다. 이를 이용해 정다각형을 그려 봅니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">600</span>, <span class="code-num">600</span>)
-shape(<span class="code-str">"turtle"</span>)
-speed(<span class="code-num">3</span>)
-sides = <span class="code-num">6</span>
-length = <span class="code-num">100</span>
-angle = <span class="code-num">360</span> / sides
-<span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(sides):
-    forward(length)
-    left(angle)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>sides = 6</code> : 그릴 도형의 변의 수를 정합니다. 6이면 정육각형이 됩니다.<br>
-                        • <code>angle = 360 / sides</code> : 한 바퀴 360도를 변의 수로 나누어 매번 회전할 각도를 계산합니다.<br>
-                        • <code>for _ in range(sides):</code> : 변의 수만큼 이동과 회전을 반복합니다. 반복 변수의 값이 필요 없을 때 _를 사용할 수 있습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🎨 [4차시] 펜과 색상 다루기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> turtle은 선을 그리는 것뿐 아니라 펜의 굵기와 색상을 바꾸고 도형 내부를 색으로 채울 수도 있습니다. pensize()는 선의 굵기를, pencolor()는 선 색을 정합니다. begin_fill()과 end_fill() 사이에서 그린 닫힌 도형은 fillcolor()로 지정한 색으로 채워집니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">600</span>, <span class="code-num">600</span>)
-shape(<span class="code-str">"turtle"</span>)
-speed(<span class="code-num">3</span>)
-pensize(<span class="code-num">4</span>)
-pencolor(<span class="code-str">"darkgreen"</span>)
-fillcolor(<span class="code-str">"lightgreen"</span>)
-begin_fill()
-<span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(<span class="code-num">3</span>):
-    forward(<span class="code-num">180</span>)
-    left(<span class="code-num">120</span>)
-end_fill()</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>pensize(4)</code> : 거북이가 그리는 선의 굵기를 4로 설정합니다.<br>
-                        • <code>pencolor()</code> : 도형의 테두리에 사용할 선 색상을 지정합니다.<br>
-                        • <code>fillcolor()</code> : 도형 내부를 채울 색상을 지정합니다.<br>
-                        • <code>begin_fill() / end_fill()</code> : 두 명령 사이에서 그린 닫힌 영역을 지정한 색으로 채웁니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📍 [5차시] 좌표와 펜 제어</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> turtle 화면의 가운데는 (0, 0) 좌표입니다. goto(x, y)를 사용하면 거북이를 원하는 좌표로 이동시킬 수 있습니다. 이때 이동하는 동안 선을 그리고 싶지 않다면 penup()으로 펜을 들고, 다시 그리기 시작할 때 pendown()으로 펜을 내립니다. 좌표를 이해하면 여러 도형을 원하는 위치에 배치할 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">700</span>, <span class="code-num">500</span>)
-shape(<span class="code-str">"turtle"</span>)
-speed(<span class="code-num">3</span>)
-<span class="code-comment">#첫 번째 원</span>
-penup()
-goto(-<span class="code-num">150</span>, <span class="code-num">0</span>)
-pendown()
-circle(<span class="code-num">60</span>)
-<span class="code-comment">#두 번째 원</span>
-penup()
-goto(<span class="code-num">100</span>, <span class="code-num">0</span>)
-pendown()
-circle(<span class="code-num">60</span>)
-<span class="code-comment">#시작점으로 이동</span>
-penup()
-goto(<span class="code-num">0</span>, <span class="code-num">0</span>)
-pendown()
-dot(<span class="code-num">12</span>, <span class="code-str">"red"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>penup()</code> : 펜을 들어 이동 경로에 선이 그려지지 않게 합니다.<br>
-                        • <code>goto(x, y)</code> : 현재 위치와 관계없이 지정한 좌표로 거북이를 이동시킵니다.<br>
-                        • <code>pendown()</code> : 펜을 다시 내려 이후 이동부터 선이 그려지도록 합니다.<br>
-                        • <code>circle(60)</code> : 반지름이 60인 원을 그립니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">⚙️ [6차시] 함수와 turtle</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 같은 도형을 여러 번 그려야 할 때는 함수로 만들어 두면 편리합니다. 함수의 매개변수로 위치와 크기를 전달하면 하나의 도형 함수를 여러 상황에서 재사용할 수 있습니다. 프로그래밍에서 복잡한 그림이나 시뮬레이션도 작은 기능을 함수로 나누어 만드는 것이 중요합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">700</span>, <span class="code-num">500</span>)
-speed(<span class="code-num">5</span>)
-<span class="code-comment">#정사각형을 그리는 함수</span>
-<span class="code-keyword">def</span> <span class="code-def">draw_square</span>(x, y, size):
-    penup()
-    goto(x, y)
-    pendown()
-    <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(<span class="code-num">4</span>):
-        forward(size)
-        left(<span class="code-num">90</span>)
-<span class="code-comment">#위치와 크기를 바꾸어 함수 호출</span>
-draw_square(-<span class="code-num">250</span>, -<span class="code-num">50</span>, <span class="code-num">80</span>)
-draw_square(-<span class="code-num">80</span>, <span class="code-num">50</span>, <span class="code-num">120</span>)
-draw_square(<span class="code-num">150</span>, -<span class="code-num">50</span>, <span class="code-num">160</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>def draw_square(x, y, size):</code> : 정사각형의 위치와 크기를 전달받는 함수를 정의합니다.<br>
-                        • <code>goto(x, y)</code> : 매개변수로 전달받은 위치로 이동한 뒤 그림을 시작합니다.<br>
-                        • <code>draw_square(...)</code> : 같은 함수를 위치와 크기만 다르게 하여 여러 번 재사용합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🌀 [7차시] 중첩 반복으로 패턴 만들기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 같은 도형을 조금씩 회전시키며 반복해서 그리면 규칙적인 패턴이 만들어집니다. 바깥쪽 반복문은 도형 전체의 반복 횟수를 정하고, 안쪽 반복문은 한 개의 도형을 그립니다. 이렇게 반복문 안에 또 다른 반복문이 들어 있는 구조를 중첩 반복이라고 합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-setup(<span class="code-num">700</span>, <span class="code-num">700</span>)
-bgcolor(<span class="code-str">"white"</span>)
-speed(<span class="code-num">0</span>)
-<span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(<span class="code-num">36</span>):
-    <span class="code-comment">#정사각형 1개 그리기</span>
-    <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(<span class="code-num">4</span>):
-        forward(<span class="code-num">140</span>)
-        left(<span class="code-num">90</span>)
-    <span class="code-comment">#다음 정사각형의 방향을 조금 회전</span>
-    left(<span class="code-num">10</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>for _ in range(36)</code> : 정사각형 전체를 36번 반복하여 원형 패턴을 만듭니다.<br>
-                        • <b>안쪽 for문</b> : 한 번 실행될 때 정사각형 한 개를 완성합니다.<br>
-                        • <code>left(10)</code> : 정사각형을 하나 그린 뒤 시작 방향을 10도씩 바꾸어 패턴을 만듭니다.<br>
-                        • <code>speed(0)</code> : 애니메이션 속도를 가장 빠르게 하여 반복 그림을 빠르게 확인합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🎲 [8차시] 무작위 움직임 시뮬레이션</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 시뮬레이션은 실제 현상이나 움직임을 컴퓨터에서 단순한 규칙으로 표현하여 관찰하는 방법입니다. 입자가 불규칙하게 움직이는 현상을 간단하게 표현하기 위해 random 모듈과 turtle을 함께 사용할 수 있습니다. 매 순간 여러 방향 중 하나를 무작위로 선택하여 이동시키면 예측하기 어려운 이동 경로가 만들어집니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">from</span> turtle <span class="code-keyword">import</span> *
-<span class="code-keyword">import</span> random
-setup(<span class="code-num">700</span>, <span class="code-num">700</span>)
-shape(<span class="code-str">"turtle"</span>)
-speed(<span class="code-num">0</span>)
-pensize(<span class="code-num">2</span>)
-angles = [<span class="code-num">0</span>, <span class="code-num">90</span>, <span class="code-num">180</span>, <span class="code-num">270</span>]
-<span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(<span class="code-num">150</span>):
-    direction = random.choice(angles)
-    setheading(direction)
-    forward(<span class="code-num">12</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>import random</code> : 무작위 값을 선택하기 위한 random 모듈을 불러옵니다.<br>
-                        • <code>random.choice(angles)</code> : 0도, 90도, 180도, 270도 중 하나를 무작위로 선택합니다.<br>
-                        • <code>setheading(direction)</code> : 거북이가 바라보는 절대 방향을 선택된 각도로 바꿉니다.<br>
-                        • <b>Random Walk</b> : 단순한 무작위 이동 규칙을 반복하여 불규칙한 움직임을 시뮬레이션합니다.
-                    </div>
-                `
-            },
-
-            // [02. 파이썬 리스트]
-            lesson2: {
-                title: "02. 리스트",
-                icon: "📋",
-                html: `
-                    <h1 class="article-title">파이썬 리스트(List)</h1>
-                    <div class="article-intro">
-                        데이터를 순서대로 여러 개 묶어서 관리하는 파이썬의 가장 기본적인 자료구조인 리스트를 생성하고, 값을 꺼내고 자르고 바꾸는 핵심 조작법을 학습합니다.
-                    </div>
-
-                    <h1 class="chapter-h1">🧺 [1차시] 리스트 생성과 데이터 묶기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 학생별 점수나 지역별 인구처럼 같은 종류의 데이터를 여러 개 다룰 때 변수를 하나씩 만들면 관리하기 어렵습니다. 리스트는 대괄호 안에 여러 값을 순서대로 담는 자료형입니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-comment"># 설문 점수를 순서대로 저장</span>
-scores = [<span class="code-num">82</span>, <span class="code-num">75</span>, <span class="code-num">90</span>, <span class="code-num">88</span>, <span class="code-num">75</span>]
-brands = [<span class="code-str">"세종우유"</span>, <span class="code-str">"한솔제과"</span>, <span class="code-str">"세종푸드"</span>]
-empty_data = []
-
-<span class="code-keyword">print</span>(<span class="code-str">"설문 점수:"</span>, scores)
-<span class="code-keyword">print</span>(<span class="code-str">"응답자 수:"</span>, len(scores))
-<span class="code-keyword">print</span>(<span class="code-str">"분석 대상:"</span>, brands)
-<span class="code-keyword">print</span>(<span class="code-str">"수집 전 데이터:"</span>, empty_data)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>대괄호[]</b> : 쉼표로 구분한 값들을 하나의 리스트로 만듭니다. 같은 값 75가 두 번 들어가도 각각의 원소로 저장됩니다.<br>
-                        • <code>len(scores)</code> : 리스트에 담긴 원소의 개수를 반환하므로 응답자 수는 5입니다.<br>
-                        • <b>빈 리스트</b> : []는 원소가 없는 리스트입니다. 이후 데이터를 추가하는 출발점으로 사용할 수 있습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔍 [2차시] 인덱싱으로 필요한 값 꺼내기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 리스트의 각 원소에는 위치를 나타내는 인덱스가 있습니다. 첫 번째 위치는 1이 아니라 0이며 음수 인덱스는 뒤에서부터 셉니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>visitors = [<span class="code-num">120</span>, <span class="code-num">135</span>, <span class="code-num">128</span>, <span class="code-num">160</span>]
-first_month = visitors[<span class="code-num">0</span>]
-last_month = visitors[-<span class="code-num">1</span>]
-change = last_month - first_month
-
-<span class="code-keyword">print</span>(<span class="code-str">"첫 달 방문자:"</span>, first_month)
-<span class="code-keyword">print</span>(<span class="code-str">"두 번째 달 방문자:"</span>, visitors[<span class="code-num">1</span>])
-<span class="code-keyword">print</span>(<span class="code-str">"마지막 달 방문자:"</span>, last_month)
-<span class="code-keyword">print</span>(<span class="code-str">"첫 달 대비 증가:"</span>, change)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>visitors[0]</code> : 첫 번째 값 120을 가져옵니다. 길이가 4인 리스트의 양수 인덱스는 0부터 3까지입니다.<br>
-                        • <code>visitors[-1]</code> : 마지막 값 160을 가져옵니다. 자료가 추가되어도 마지막 원소를 가리킵니다.<br>
-                        • <code>change</code> : 꺼낸 값은 일반 숫자처럼 계산할 수 있으며 증가량은 40입니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">✂️ [3차시] 슬라이싱으로 구간 추출하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 인덱싱이 값 하나를 꺼내는 방법이라면 슬라이싱은 원하는 구간을 새 리스트로 만드는 방법입니다. [시작:끝]에서 끝 위치는 포함되지 않습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>visitors = [<span class="code-num">120</span>, <span class="code-num">135</span>, <span class="code-num">128</span>, <span class="code-num">160</span>, <span class="code-num">175</span>, <span class="code-num">210</span>, <span class="code-num">190</span>]
-first_three = visitors[:<span class="code-num">3</span>]
-weekend = visitors[<span class="code-num">5</span>:<span class="code-num">7</span>]
-alternate = visitors[::<span class="code-num">2</span>]
-reversed_data = visitors[::-<span class="code-num">1</span>]
-
-<span class="code-keyword">print</span>(<span class="code-str">"첫 3일:"</span>, first_three)
-<span class="code-keyword">print</span>(<span class="code-str">"주말:"</span>, weekend)
-<span class="code-keyword">print</span>(<span class="code-str">"하루씩 건너뛴 자료:"</span>, alternate)
-<span class="code-keyword">print</span>(<span class="code-str">"역순 자료:"</span>, reversed_data)
-<span class="code-keyword">print</span>(<span class="code-str">"원본:"</span>, visitors)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>visitors[:3]</code> : 시작을 생략하면 처음부터 가져옵니다. 인덱스 3은 제외되어 120, 135, 128이 선택됩니다.<br>
-                        • <code>visitors[5:7]</code> : 인덱스 5와 6의 값을 새 리스트에 담습니다.<br>
-                        • <b>간격과 역순</b> : 세 번째 값은 이동 간격입니다. <code>::2</code>는 두 칸씩, <code>::-1</code>은 뒤에서 앞으로 이동하며 원본은 바뀌지 않습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🛠️ [4차시] 원소 수정과 데이터 추가</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 리스트는 만든 뒤에도 내용을 바꿀 수 있습니다. 인덱스로 기존 값을 수정하고 append로 값 하나를 마지막에 추가합니다. extend는 여러 원소를 풀어서 추가하고 insert는 지정한 위치에 값을 끼워 넣습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>scores = [<span class="code-num">70</span>, <span class="code-num">80</span>, <span class="code-num">90</span>]
-scores[<span class="code-num">0</span>] = <span class="code-num">75</span>
-scores.append(<span class="code-num">85</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"한 명 추가:"</span>, scores)
-
-scores.extend([<span class="code-num">88</span>, <span class="code-num">92</span>])
-<span class="code-keyword">print</span>(<span class="code-str">"두 명 추가:"</span>, scores)
-
-scores.insert(<span class="code-num">1</span>, <span class="code-num">78</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"두 번째 위치에 삽입:"</span>, scores)
-<span class="code-keyword">print</span>(<span class="code-str">"전체 응답자:"</span>, len(scores))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>scores[0] = 75</code> : 잘못 입력한 첫 점수 70을 75로 교체합니다.<br>
-                        • <code>append</code>와 <code>extend</code> : append(85)는 숫자 하나를 추가합니다. extend([88, 92])는 두 숫자를 각각 추가합니다.<br>
-                        • <code>insert(1, 78)</code> : 인덱스 1 앞에 78을 넣습니다. 뒤의 원소들은 한 칸씩 밀립니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🗑️ [5차시] 원소 삭제와 안전한 제거</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 자료를 정리할 때는 값으로 지우는 방법과 위치로 지우는 방법을 구분해야 합니다. remove는 처음 일치하는 값 하나를 삭제하고 pop은 지정한 위치의 값을 꺼내면서 삭제합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>scores = [<span class="code-num">80</span>, <span class="code-num">0</span>, <span class="code-num">75</span>, <span class="code-num">0</span>, <span class="code-num">90</span>]
-<span class="code-keyword">if</span> <span class="code-num">0</span> <span class="code-keyword">in</span> scores:
-    scores.remove(<span class="code-num">0</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"첫 번째 0 제거:"</span>, scores)
-
-last_score = scores.pop()
-<span class="code-keyword">print</span>(<span class="code-str">"꺼낸 마지막 점수:"</span>, last_score)
-<span class="code-keyword">print</span>(<span class="code-str">"남은 자료:"</span>, scores)
-
-<span class="code-keyword">del</span> scores[<span class="code-num">0</span>]
-<span class="code-keyword">print</span>(<span class="code-str">"첫 원소 삭제:"</span>, scores)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>0 in scores</code> : 리스트에 0이 있는지 확인합니다. 없는 값을 remove로 지우면 ValueError가 발생합니다.<br>
-                        • <code>remove(0)</code> : 처음 발견한 0만 제거합니다. 모든 0을 제거하는 명령이 아니므로 다른 0은 남습니다.<br>
-                        • <code>pop</code>과 <code>del</code> : pop()은 마지막 값을 반환하며 삭제합니다. del scores[0]은 해당 위치를 삭제합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📊 [6차시] 검색과 정렬로 자료 살펴보기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 특정 값이 몇 번 나오는지 확인하거나 크기순으로 정리하면 자료의 특징을 쉽게 파악할 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>scores = [<span class="code-num">82</span>, <span class="code-num">75</span>, <span class="code-num">90</span>, <span class="code-num">88</span>, <span class="code-num">75</span>]
-<span class="code-keyword">print</span>(<span class="code-str">"75점 인원:"</span>, scores.count(<span class="code-num">75</span>))
-
-<span class="code-keyword">if</span> <span class="code-num">90</span> <span class="code-keyword">in</span> scores:
-    <span class="code-keyword">print</span>(<span class="code-str">"90점의 첫 위치:"</span>, scores.index(<span class="code-num">90</span>))
-
-ranked = sorted(scores, reverse=<span class="code-keyword">True</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"내림차순 새 리스트:"</span>, ranked)
-<span class="code-keyword">print</span>(<span class="code-str">"정렬 전 원본:"</span>, scores)
-
-scores.sort()
-<span class="code-keyword">print</span>(<span class="code-str">"오름차순으로 바뀐 원본:"</span>, scores)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>count</code>와 <code>index</code> : 75는 두 번 나오고 90의 인덱스는 2입니다. 없는 값을 index로 찾으면 ValueError가 발생합니다.<br>
-                        • <code>sorted(..., reverse=True)</code> : 큰 값부터 정렬한 새 리스트를 만듭니다.<br>
-                        • <code>scores.sort()</code> : 원본을 오름차순으로 바꾸고 None을 반환합니다. 
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🧮 [7차시] 반복문으로 합계와 평균 구하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 리스트의 원소를 for 반복문으로 하나씩 꺼내면 같은 처리를 모든 자료에 적용할 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>populations = [<span class="code-num">18000</span>, <span class="code-num">32000</span>, <span class="code-num">25000</span>, <span class="code-num">15000</span>]
-total = <span class="code-num">0</span>
-<span class="code-keyword">for</span> population <span class="code-keyword">in</span> populations:
-    total = total + population
-
-<span class="code-keyword">print</span>(<span class="code-str">"직접 계산한 합계:"</span>, total)
-<span class="code-keyword">print</span>(<span class="code-str">"sum으로 구한 합계:"</span>, sum(populations))
-
-<span class="code-keyword">if</span> len(populations) > <span class="code-num">0</span>:
-    average = total / len(populations)
-    <span class="code-keyword">print</span>(<span class="code-str">"평균 인구:"</span>, average)
-    <span class="code-keyword">print</span>(<span class="code-str">"최대 인구:"</span>, max(populations))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>total = 0</code> : 반복문 밖에서 누적 변수를 초기화합니다. 반복문 안에서 0으로 만들면 이전 합계가 지워집니다.<br>
-                        • <b>빈 리스트 확인</b> : 자료가 없을 때 길이로 나누면 오류가 납니다. max도 빈 자료에는 바로 사용할 수 없습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">⚡ [8차시] 조건에 맞는 자료와 리스트 컴프리헨션</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 분석에서는 전체 자료 중 조건에 맞는 값만 골라야 할 때가 많습니다. 반복문과 조건문으로 새 리스트를 만들 수 단 짧은 처리라면 리스트 컴프리헨션으로 표현할 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>scores = [<span class="code-num">65</span>, <span class="code-num">82</span>, <span class="code-num">90</span>, <span class="code-num">73</span>, <span class="code-num">88</span>]
-high_scores = []
-<span class="code-keyword">for</span> score <span class="code-keyword">in</span> scores:
-    <span class="code-keyword">if</span> score >= <span class="code-num">80</span>:
-        high_scores.append(score)
-
-compact_scores = [s <span class="code-keyword">for</span> s <span class="code-keyword">in</span> scores <span class="code-keyword">if</span> s >= <span class="code-num">80</span>]
-adjusted_scores = [min(s + <span class="code-num">5</span>, <span class="code-num">100</span>) <span class="code-keyword">for</span> s <span class="code-keyword">in</span> scores]
-
-<span class="code-keyword">print</span>(<span class="code-str">"반복문으로 추출:"</span>, high_scores)
-<span class="code-keyword">print</span>(<span class="code-str">"컴프리헨션으로 추출:"</span>, compact_scores)
-<span class="code-keyword">print</span>(<span class="code-str">"5점 보정 결과:"</span>, adjusted_scores)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>조건과 append</b> : 80 이상인 값만 새 리스트에 추가하여 [82, 90, 88]을 얻습니다.<br>
-                        • <code>[s for s in scores if s >= 80]</code> : 원소를 꺼내고 조건을 확인한 뒤 결과에 넣는 작업을 한 줄로 표현합니다.<br>
-                        • <code>min(s+5, 100)</code> : 5점을 더하되 100을 넘지 않게 합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🥞 [9차시] 중첩 리스트와 복사 이해하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 리스트 안에 리스트를 넣으면 행과 열이 있는 표처럼 자료를 다룰 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>survey = [[<span class="code-num">80</span>, <span class="code-num">70</span>], [<span class="code-num">90</span>, <span class="code-num">85</span>], [<span class="code-num">75</span>, <span class="code-num">80</span>]]
-<span class="code-keyword">print</span>(<span class="code-str">"두 번째 응답자의 첫 점수:"</span>, survey[<span class="code-num">1</span>][<span class="code-num">0</span>])
-
-<span class="code-keyword">for</span> row <span class="code-keyword">in</span> survey:
-    <span class="code-keyword">print</span>(<span class="code-str">"응답자 평균:"</span>, sum(row) / len(row))
-
-<span class="code-keyword">print</span>(<span class="code-str">"원본 첫 행:"</span>, survey[<span class="code-num">0</span>])</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>survey[1][0]</code> : 두 번째 행의 첫 번째 값 90입니다. 행과 열의 인덱스가 모두 0부터 시작합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🏆 [10차시] 종합 미니 프로젝트 - 설문 점수 리포트</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 지금까지 배운 추가, 조건 추출, 정렬, 집계를 연결하여 설문 점수 분석 프로그램을 완성합니다. 0부터 100까지를 유효한 점수로 정하고 범위 밖의 값은 제외합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>raw_scores = [<span class="code-num">82</span>, <span class="code-num">95</span>, -<span class="code-num">1</span>, <span class="code-num">73</span>, <span class="code-num">88</span>, <span class="code-num">105</span>, <span class="code-num">90</span>]
-raw_scores.append(<span class="code-num">80</span>)
-
-valid_scores = [s <span class="code-keyword">for</span> s <span class="code-keyword">in</span> raw_scores <span class="code-keyword">if</span> <span class="code-num">0</span> <= s <= <span class="code-num">100</span>]
-
-<span class="code-keyword">print</span>(<span class="code-str">"=== 설문 점수 분석 리포트 ==="</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"전체 수집:"</span>, len(raw_scores))
-<span class="code-keyword">print</span>(<span class="code-str">"제외한 자료:"</span>, len(raw_scores) - len(valid_scores))
-
-<span class="code-keyword">if</span> valid_scores:
-    average = sum(valid_scores) / len(valid_scores)
-    top_three = sorted(valid_scores, reverse=<span class="code-keyword">True</span>)[:<span class="code-num">3</span>]
-    high_scores = [s <span class="code-keyword">for</span> s <span class="code-keyword">in</span> valid_scores <span class="code-keyword">if</span> s >= <span class="code-num">80</span>]
-
-    <span class="code-keyword">print</span>(<span class="code-str">"평균:"</span>, round(average, <span class="code-num">1</span>))
-    <span class="code-keyword">print</span>(<span class="code-str">"상위 3개 점수:"</span>, top_three)
-    <span class="code-keyword">print</span>(<span class="code-str">"80점 이상 응답 수:"</span>, len(high_scores))
-<span class="code-keyword">else</span>:
-    <span class="code-keyword">print</span>(<span class="code-str">"분석할 유효한 자료가 없습니다."</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>유효 범위 설정</b> : -1과 105를 제외합니다. 실제 조사에서는 제외 기준을 먼저 정하고 제외한 개수도 함께 기록해야 합니다.<br>
-                        • <b>집계와 정렬 연결</b> : 유효 자료는 6개, 평균은 84.7점, 상위 점수는 [95, 90, 88], 80점 이상은 5개입니다.
-                    </div>
-                `
-            },
-
-            // [03. 파이썬 함수]
-            lesson3: {
-                title: "03. 함수",
-                icon: "📦",
-                html: `
-                    <h1 class="article-title">파이썬 함수(Function)</h1>
-                    <div class="article-intro">
-                        자주 사용하는 코드를 하나로 묶는 함수의 정의부터 매개변수와 반환값, 지역/전역 변수의 유효 범위, 그리고 제어문(if, for)과의 결합을 거쳐 미니 프로젝트까지 단계별로 완벽히 정복합니다.
-                    </div>
-
-                    <h1 class="chapter-h1">🛠️ [1차시] 함수 정의와 호출 기초</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 자주 사용하는 안내문이나 코드를 매번 새롭게 작성하면 비효율적입니다. 파이썬에서는 자주 쓰는 동작을 <code>def</code> 키워드를 이용해 하나의 블록으로 묶어둘 수 있습니다. 이를 함수 정의라고 하며 정의된 함수는 이름을 호출해야만 비로소 실행됩니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">show_welcome</span>():
-    <span class="code-keyword">print</span>(<span class="code-str">"===================================="</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"데이터 분석 동아리에 오신 것을 환영합니다!"</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"===================================="</span>)
-
-<span class="code-comment"># 함수를 호출하여 화면에 출력하기</span>
-show_welcome()
-show_welcome()</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>def show_welcome():</code> : show_welcome이라는 이름의 함수를 새롭게 정의합니다. 뒤에 콜론을 붙여 블록의 시작을 알립니다.<br>
-                        • <b>들여쓰기 적용</b> : 콜론 다음 줄부터 들여쓰기된 모든 print 문장들은 하나의 함수 상자 안에 포장됩니다.<br>
-                        • <code>show_welcome()</code> : 포장해둔 함수 상자를 실행시키는 호출 명령어입니다. 두 번 적었으므로 안내문이 두 번 출력됩니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📥 [2차시] 매개변수(Parameter)를 통한 데이터 전달</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 언제나 똑같은 결과만 보여주는 함수보다 외부에서 데이터를 입력받아 상황에 맞게 동작하는 함수가 훨씬 유용합니다. 함수를 정의할 때 괄호 안에 매개변수라는 빈 그릇을 만들어두면 외부에서 인수라는 실제 데이터를 던져줄 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">analyze_ppl</span>(brand):
-    <span class="code-keyword">print</span>(brand, <span class="code-str">"브랜드의 PPL 광고 효과 분석을 시작합니다."</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"데이터 수집 및 전처리를 진행합니다."</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"-"</span> * <span class="code-num">30</span>)
-
-<span class="code-comment"># 실제 브랜드 이름을 인수로 전달하여 함수 호출</span>
-analyze_ppl(<span class="code-str">"세종우유"</span>)
-analyze_ppl(<span class="code-str">"한솔제과"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>brand</code> : 함수 외부에서 들어올 브랜드 이름을 담아두기 위해 준비된 매개변수입니다.<br>
-                        • <code>analyze_ppl("세종우유")</code> : 세종우유라는 실제 문자열 데이터 즉 인수를 함수로 전달하여 맞춤형 출력 결과를 만듭니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📤 [3차시] return을 이용한 계산 결과 반환</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 단순히 화면에 글자를 보여주고 끝나는 print와 달리 함수가 연산한 최종 결과값을 프로그램의 다른 부분에서 활용해야 할 때가 많습니다. 이때 return 키워드를 사용하면 계산된 수치를 함수 밖으로 꺼내어 변수에 저장할 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">calculate_total_score</span>(recognition, intent):
-    total = recognition + intent
-    <span class="code-keyword">return</span> total
-
-<span class="code-comment"># 계산 결과를 반환받아 변수에 저장</span>
-final_score = calculate_total_score(<span class="code-num">45</span>, <span class="code-num">38</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"PPL 광고 종합 평가 점수:"</span>, final_score)
-<span class="code-keyword">print</span>(<span class="code-str">"가중치 반영 점수:"</span>, final_score * <span class="code-num">1.5</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>return total</code> : recognition과 intent를 더한 값을 함수를 호출했던 위치로 돌려주고 함수를 즉시 종료합니다.<br>
-                        • <code>final_score = ...</code> : 함수가 돌려준 숫자 83이 final_score 변수에 저장되므로 이후 1.5를 곱하는 등 추가 연산에 바로 활용할 수 있습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🎯 [4차시] 위치 인수와 키워드 인수 활용</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 함수에 여러 개의 매개변수가 있을 때 값을 전달하는 방식은 두 가지입니다. 코드를 작성한 순서대로 들어가는 위치 인수 방식과 매개변수의 이름을 직접 지정하여 순서와 상관없이 전달하는 키워드 인수 방식입니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">population_info</span>(city, district, count):
-    <span class="code-keyword">print</span>(<span class="code-str">"지역:"</span>, city)
-    <span class="code-keyword">print</span>(<span class="code-str">"행정동:"</span>, district)
-    <span class="code-keyword">print</span>(<span class="code-str">"인구수:"</span>, count, <span class="code-str">"명"</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"-"</span> * <span class="code-num">20</span>)
-
-<span class="code-comment"># 1. 위치 인수: 작성된 순서대로 매핑됨</span>
-population_info(<span class="code-str">"세종특별자치시"</span>, <span class="code-str">"한솔동"</span>, <span class="code-num">18000</span>)
-
-<span class="code-comment"># 2. 키워드 인수: 이름표를 붙여 전달하므로 순서가 바뀌어도 안전함</span>
-population_info(count=<span class="code-num">32000</span>, city=<span class="code-str">"세종특별자치시"</span>, district=<span class="code-str">"보람동"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>위치 인수 호출</b> : 첫 번째 인수는 city 두 번째는 district 세 번째는 count에 순서대로 엄격하게 들어갑니다.<br>
-                        • <b>키워드 인수 호출</b> : 매개변수 이름을 명시하였으므로 count를 가장 먼저 적어도 정확하게 count 매개변수로 값이 들어갑니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">⚙️ [5차시] 기본값(Default) 매개변수의 적용</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 매번 동일한 값을 전달해야 하는 번거로움을 줄이기 위해 함수 정의 시 매개변수에 기본값을 미리 설정해 둘 수 있습니다. 호출할 때 값을 생략하면 이 기본값이 작동하며 새로운 값을 전달하면 기본값을 무시하고 덮어씁니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">report_activity</span>(name, club=<span class="code-str">"데이터마이닝"</span>):
-    <span class="code-keyword">print</span>(<span class="code-str">"이름:"</span>, name)
-    <span class="code-keyword">print</span>(<span class="code-str">"소속 동아리:"</span>, club)
-    <span class="code-keyword">print</span>(<span class="code-str">"-"</span> * <span class="code-num">20</span>)
-
-<span class="code-comment"># 두 번째 인수를 생략하여 기본값 적용</span>
-report_activity(<span class="code-str">"김학생"</span>)
-report_activity(<span class="code-str">"이학생"</span>)
-
-<span class="code-comment"># 두 번째 인수에 새로운 값을 전달하여 기본값 덮어쓰기</span>
-report_activity(<span class="code-str">"박학생"</span>, <span class="code-str">"로봇공학"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>club="데이터마이닝"</code> : 함수를 만들 때 기본 소속을 데이터마이닝으로 고정해 두었습니다.<br>
-                        • <code>report_activity("김학생")</code> : club 자리에 아무것도 넣지 않았으므로 파이썬이 알아서 데이터마이닝을 출력합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🏠 [6차시] 지역 변수와 전역 변수의 이해</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 함수 안에서 새롭게 만들어진 변수는 지역 변수라 불리며 함수가 종료되면 메모리에서 완전히 사라집니다. 반면 함수 밖에서 만들어진 변수는 전역 변수로 프로그램 전체에서 읽을 수 있습니다. 변수의 생명 주기와 유효 범위를 이해하는 것은 논리 오류를 막는 핵심입니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>base_population = <span class="code-num">380000</span> <span class="code-comment"># 전역 변수</span>
-
-<span class="code-keyword">def</span> <span class="code-def">add_new_residents</span>(new_people):
-    <span class="code-comment"># 함수 안에서 생성된 지역 변수 added</span>
-    added = base_population + new_people
-    <span class="code-keyword">print</span>(<span class="code-str">"새로운 인구 유입 후 계산 결과:"</span>, added)
-
-add_new_residents(<span class="code-num">5000</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"원래 기준 인구수:"</span>, base_population)
-<span class="code-comment"># print(added) # 주석을 풀면 NameError가 발생합니다. 함수가 끝나면 added는 사라집니다.</span></code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>base_population</code> : 함수 외부 최상단에 선언되었으므로 함수 내부에서도 접근하여 사용할 수 있는 전역 변수입니다.<br>
-                        • <code>added</code> : 함수 내부에서 태어난 지역 변수이므로 밖에서 출력하려 하면 정의되지 않았다는 NameError가 발생합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">⚖️ [7차시] 함수와 조건문(if)의 결합</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 입력받은 매개변수의 값을 if 조건문으로 검사하여 참(True) 또는 거짓(False)을 반환하는 판별 함수를 만들 수 있습니다. 데이터의 유효성을 검사하거나 조건에 따른 처리를 모듈화할 때 매우 유용합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">is_effective_ppl</span>(score):
-    <span class="code-comment"># 점수가 80점 이상이면 광고 효과가 높다고 판별</span>
-    <span class="code-keyword">if</span> score >= <span class="code-num">80</span>:
-        <span class="code-keyword">return</span> <span class="code-keyword">True</span>
-    <span class="code-keyword">else</span>:
-        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
-
-<span class="code-comment"># 메인 코드에서 함수 활용</span>
-current_score = <span class="code-num">85</span>
-<span class="code-keyword">if</span> is_effective_ppl(current_score):
-    <span class="code-keyword">print</span>(<span class="code-str">"광고 효과가 훌륭합니다. 캠페인을 유지하세요."</span>)
-<span class="code-keyword">else</span>:
-    <span class="code-keyword">print</span>(<span class="code-str">"광고 효과가 부족합니다. 매체를 변경하세요."</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>if score >= 80:</code> : 외부에서 전달받은 점수를 기준으로 내부에서 조건을 판별합니다.<br>
-                        • <code>return True</code> : 연산 결과에 따라 불리언(Boolean) 값을 반환하므로 메인 코드의 if문 조건식에 직관적으로 결합할 수 있습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔄 [8차시] 함수와 반복문(for)의 결합</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 여러 개의 데이터가 담긴 파이썬 리스트를 함수의 매개변수로 한 번에 넘겨줄 수 있습니다. 함수 내부의 for 반복문을 통해 리스트 원소를 하나씩 꺼내어 누적 합계를 구하거나 평균을 계산하는 등 대량의 데이터를 손쉽게 다룹니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">calculate_total_population</span>(pop_list):
-    total = <span class="code-num">0</span>
-    <span class="code-keyword">for</span> pop <span class="code-keyword">in</span> pop_list:
-        total = total + pop
-    <span class="code-keyword">return</span> total
-
-<span class="code-comment"># 4개 행정동의 인구 데이터 리스트</span>
-district_populations = [<span class="code-num">18000</span>, <span class="code-num">32000</span>, <span class="code-num">25000</span>, <span class="code-num">15000</span>]
-
-<span class="code-comment"># 리스트를 통째로 함수에 전달</span>
-total_pop = calculate_total_population(district_populations)
-<span class="code-keyword">print</span>(<span class="code-str">"행정동 전체 누적 인구수:"</span>, total_pop, <span class="code-str">"명"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>for pop in pop_list:</code> : 전달받은 리스트에서 데이터를 순차적으로 하나씩 꺼내어 반복문을 실행합니다.<br>
-                        • <code>total = total + pop</code> : 초기값이 0인 total 변수에 꺼낸 인구수를 계속해서 누적 합산합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔗 [9차시] 다중 함수의 파이프라인 연결</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 복잡한 코드를 하나의 거대한 함수에 몰아넣기보다는 역할이 하나로 분명한 여러 개의 작은 함수로 나누어 설계하는 것이 좋습니다. 한 함수가 연산하여 반환한 결과값을 다음 함수의 입력으로 전달하며 협업하는 구조를 익힙니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-comment"># 1단계: 평균을 구하는 전문 함수</span>
-<span class="code-keyword">def</span> <span class="code-def">get_average</span>(scores):
-    <span class="code-keyword">return</span> sum(scores) / len(scores)
-
-<span class="code-comment"># 2단계: 평균을 받아 등급을 매기는 전문 함수</span>
-<span class="code-keyword">def</span> <span class="code-def">rate_effectiveness</span>(avg_score):
-    <span class="code-keyword">if</span> avg_score >= <span class="code-num">80</span>:
-        <span class="code-keyword">return</span> <span class="code-str">"우수"</span>
-    <span class="code-keyword">elif</span> avg_score >= <span class="code-num">60</span>:
-        <span class="code-keyword">return</span> <span class="code-str">"보통"</span>
-    <span class="code-keyword">else</span>:
-        <span class="code-keyword">return</span> <span class="code-str">"미흡"</span>
-
-ppl_scores = [<span class="code-num">88</span>, <span class="code-num">92</span>, <span class="code-num">75</span>, <span class="code-num">80</span>]
-
-<span class="code-comment"># 함수들의 파이프라인 협업</span>
-average_val = get_average(ppl_scores)
-final_rating = rate_effectiveness(average_val)
-
-<span class="code-keyword">print</span>(<span class="code-str">"평균 인지도:"</span>, average_val)
-<span class="code-keyword">print</span>(<span class="code-str">"최종 광고 등급:"</span>, final_rating)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>get_average</code> / <code>rate_effectiveness</code> : 계산 기능과 판별 기능을 분리하여 코드를 수정하고 디버깅하기 훨씬 수월하게 설계했습니다.<br>
-                        • <code>rate_effectiveness(average_val)</code> : get_average가 계산해 낸 결과값을 변수에 잠시 담아둔 뒤 이를 그대로 다음 함수의 매개변수로 넘겨줍니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🏆 [10차시] 종합 미니 프로젝트 - 데이터 분석 리포트 완성</h1>
-                    <p class="section-desc"><b>핵심 개념 상세 설명:</b> 지금까지 배운 매개변수, 반환값, 조건문, 반복문, 함수 연결의 모든 개념을 조립하여 독립적인 기능을 수행하는 데이터 분석 미니 프로그램을 완성합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">def</span> <span class="code-def">calc_avg</span>(data_list):
-    <span class="code-keyword">return</span> sum(data_list) / len(data_list)
-
-<span class="code-keyword">def</span> <span class="code-def">judge_trend</span>(avg):
-    <span class="code-keyword">if</span> avg >= <span class="code-num">80</span>:
-        <span class="code-keyword">return</span> <span class="code-str">"상승세 뚜렷"</span>
-    <span class="code-keyword">elif</span> avg >= <span class="code-num">60</span>:
-        <span class="code-keyword">return</span> <span class="code-str">"유지 중"</span>
-    <span class="code-keyword">else</span>:
-        <span class="code-keyword">return</span> <span class="code-str">"하락세 주의"</span>
-
-<span class="code-keyword">def</span> <span class="code-def">generate_report</span>(brand_name, recent_data):
-    <span class="code-comment"># 앞서 만든 부품 함수들을 활용</span>
-    average = calc_avg(recent_data)
-    trend = judge_trend(average)
-    
-    <span class="code-keyword">print</span>(<span class="code-str">"="</span> * <span class="code-num">30</span>)
-    <span class="code-keyword">print</span>(<span class="code-str">"브랜드명:"</span>, brand_name)
-    <span class="code-keyword">print</span>(<span class="code-str">"최근 데이터 평균치:"</span>, round(average, <span class="code-num">1</span>))
-    <span class="code-keyword">print</span>(<span class="code-str">"현재 분석 트렌드:"</span>, trend)
-    <span class="code-keyword">print</span>(<span class="code-str">"="</span> * <span class="code-num">30</span>)
-
-<span class="code-comment"># --- 메인 실행 제어부 ---</span>
-target_brand = <span class="code-str">"세종푸드"</span>
-collected_data = [<span class="code-num">82</span>, <span class="code-num">85</span>, <span class="code-num">78</span>, <span class="code-num">90</span>, <span class="code-num">88</span>]
-
-<span class="code-comment"># 함수 단 하나만 호출하여 전체 분석 및 출력 로직을 수행</span>
-generate_report(target_brand, collected_data)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>부품 함수 분리</b> : 수학적 계산과 조건 판별을 각각 <code>calc_avg</code>와 <code>judge_trend</code>로 독립시켰습니다.<br>
-                        • <code>generate_report</code> : 마치 오케스트라의 지휘자처럼 부품 함수들을 호출해 결과를 취합하고 최종 화면 출력을 관장합니다.<br>
-                        • <b>메인 실행부의 간결함</b> : 데이터를 모아서 지휘자 함수 하나만 호출하면 모든 과정이 깔끔하게 처리되는 모듈화의 장점을 극대화했습니다.
-                    </div>
-                `
-            },
-
-            // [04. 딕셔너리]
-            lesson4: {
-                title: "04. 딕셔너리",
-                icon: "📖",
-                html: `
-                    <h1 class="article-title">파이썬 딕셔너리(Dictionary)</h1>
-                    <div class="article-intro">
-                        데이터를 키(Key)와 값(Value)의 쌍으로 저장하여, 직관적이고 효율적으로 데이터를 관리하고 검색하는 딕셔너리 자료형의 모든 것을 배웁니다.
-                    </div>
-
-                    <h1 class="chapter-h1">🏷️ [1차시] 키와 값으로 데이터 저장하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 리스트가 위치를 기준으로 값을 찾는다면 딕셔너리는 이름표인 키로 값을 찾습니다. 중괄호 안에 키와 값을 콜론으로 연결하여 저장합니다. 한 지역의 이름, 인구, 면적을 하나의 딕셔너리로 묶어 의미가 분명한 자료를 만듭니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>district = {
-    <span class="code-str">"name"</span>: <span class="code-str">"한솔동"</span>,
-    <span class="code-str">"population"</span>: <span class="code-num">18000</span>,
-    <span class="code-str">"area"</span>: <span class="code-num">2.8</span>
+<body>
+<!--
+  새 차시 추가 방법
+  1) 아래 <main> 맨 끝에 <section class="lesson" data-nav="🧪 6차시 제목"> ... </section> 를 하나 덧붙입니다.
+  2) 위쪽 메뉴 버튼은 자동으로 만들어집니다. 이전 차시 내용은 그대로 두세요.
+  3) 그래프는 아래 <script>의 plot(), knn() 함수를 그대로 가져다 쓸 수 있습니다.
+-->
+<header><div class="wrap"><h1>파이썬 인공지능</h1><p>인공지능 기초 · 1~7차시</p></div></header>
+<nav><div class="wrap" id="menu"></div></nav>
+<main class="wrap">
+
+<!-- ================= 1차시 ================= -->
+<section class="lesson" id="l1" data-nav="🗺️ 1차시 지도 vs 비지도" hidden>
+<h2>🗺️ 1차시. 지도학습과 비지도학습 — AI는 어떻게 배울까?</h2>
+<div class="box key"><b>핵심 개념</b><br>머신러닝은 문제집에 <b>정답(라벨 y)</b>이 있는지에 따라 크게 나뉩니다. 정답을 보며 배우는 <b>지도학습</b>은 종류를 고르는 <b>분류(Classification)</b>와 숫자를 맞히는 <b>회귀(Regression)</b>로 나뉘고, 정답 없이 데이터 스스로 규칙을 찾는 방법을 <b>비지도학습(Unsupervised Learning)</b>이라고 합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>정답(y)의 유무로 지도학습과 비지도학습을 구분할 수 있다.</li><li>지도학습 안에서 분류(범주 예측)와 회귀(숫자 예측)의 차이를 그래프로 설명한다.</li></ul></div>
+<h3>그래프로 이해하기</h3>
+<div class="three"><div class="fig"><b>① 지도학습 — 분류</b><div id="g1a"></div><p class="hint" style="text-align:center;margin:4px 0 0">정답(색깔)을 보고 경계선으로 종류를 나눠요.</p></div><div class="fig"><b>② 지도학습 — 회귀</b><div id="g1b"></div><p class="hint" style="text-align:center;margin:4px 0 0">정답(숫자)을 가장 잘 지나가는 직선으로 예측해요.</p></div><div class="fig"><b>③ 비지도학습 — 군집</b><div id="g1c"></div><p class="hint" style="text-align:center;margin:4px 0 0">정답 색깔 없이 가까운 점끼리 스스로 묶어요.</p></div></div>
+<div class="fig"><table><tr><th>학습 방식</th><th>정답(y) 유무</th><th>그래프로 하는 일</th><th>대표 파이썬 모델</th></tr><tr><td><b>지도학습 — 분류</b></td><td>있음 (이름·종류)</td><td>그룹 사이 경계선 긋기</td><td><code>KNeighborsClassifier</code>, <code>DecisionTreeClassifier</code></td></tr><tr><td><b>지도학습 — 회귀</b></td><td>있음 (연속 숫자)</td><td>추세 직선·곡선 맞추기</td><td><code>LinearRegression</code></td></tr><tr><td><b>비지도학습</b></td><td>없음 (X만 입력)</td><td>비슷한 점 묶기</td><td><code>KMeans</code></td></tr></table></div>
+<h3>전체 실습 코드 (scikit-learn)</h3>
+<pre>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.linear_model import LinearRegression
+from sklearn.cluster import KMeans
+
+# 예시 데이터 (2차시 공부시간·점수, 위 ③ 군집 그림의 점 8개)
+X_train = [[1], [2], [4], [5]]                 # 공부시간
+y_label = ["불합격", "불합격", "합격", "합격"]  # 정답: 종류
+y_score = [40, 55, 72, 84]                     # 정답: 숫자
+X_only  = [[2, 7], [3, 8], [2.5, 5.8], [4, 7], [7, 3], [8, 4], [6.5, 2], [8.5, 2.5]]
+
+# 1) 지도학습 - 분류: 문제(X)와 정답 라벨(y)을 함께 알려줌
+clf = KNeighborsClassifier(n_neighbors=3)
+clf.fit(X_train, y_label)
+print(clf.predict([[3]]))        # 출력: ['불합격']
+
+# 2) 지도학습 - 회귀: 문제(X)와 정답 숫자(y)를 함께 알려줌
+reg = LinearRegression()
+reg.fit(X_train, y_score)
+print(reg.predict([[3]]))        # 출력: [62.75]
+
+# 3) 비지도학습 - 군집: 정답 y 없이 X만 넣어 스스로 묶음
+km = KMeans(n_clusters=2, n_init=10, random_state=42)   # 그림처럼 2개 묶음
+km.fit(X_only)                   # y가 없어요!
+print(km.labels_)                # 출력 예: [0 0 0 0 1 1 1 1] (묶음 번호 0/1은 바뀔 수 있어요)
+</pre>
+<h3>코드 톺아보기</h3>
+<div class="box key"><ul style="margin:0;padding-left:20px"><li>scikit-learn의 모든 모델은 '모델 만들기 → <code>fit()</code>으로 학습 → <code>predict()</code>로 예측' 3단계로 사용합니다.</li><li>지도학습의 <code>fit(X, y)</code>에는 입력 데이터 X와 정답 y 두 개가 들어갑니다.</li><li>비지도학습의 <code>fit(X)</code>에는 정답이 없으므로 입력 데이터 X 하나만 넣습니다.</li><li>그래프로 보면 분류는 '영역을 나누는 선', 회귀는 '점들을 통과하는 직선', 비지도학습은 '비슷한 점들의 묶음'을 찾습니다.</li></ul></div>
+</section>
+
+
+<!-- ================= 2차시 ================= -->
+<section class="lesson" id="l2" data-nav="🎯 2차시 지도학습 기초" hidden>
+<h2>🎯 2차시. 지도학습 기초 — 분류와 회귀 구별</h2>
+<div class="box key"><b>핵심 개념</b><br>지도학습은 <b>입력 데이터와 정답을 함께 주고</b> 학습합니다. <b>분류</b>는 종류(예: 합격/불합격)를 맞히고, <b>회귀</b>는 연속된 숫자(예: 예측 점수)를 추정합니다. 같은 데이터라도 무엇을 맞히려는지에 따라 문제가 달라집니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>분류와 회귀의 출력 형태를 비교한다.</li><li>하나의 문제를 두 가지 예측 목표로 바꾸어 본다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two">
+<div class="fig"><b>분류: 종류를 맞힌다 (60점 기준)</b><div id="g3a"></div></div>
+<div class="fig"><b>회귀: 숫자를 맞힌다 (점수)</b><div id="g3b"></div></div>
+</div>
+<div class="fig"><table><tr><th>비교 항목</th><th>분류</th><th>회귀</th></tr><tr><td>영어 이름</td><td>Classification</td><td>Regression</td></tr><tr><td>입력 데이터(X)</td><td>공부시간</td><td>공부시간</td></tr><tr><td>정답 데이터(y)</td><td>합격 여부</td><td>시험점수</td></tr><tr><td>정답의 형태</td><td>범주, 종류</td><td>연속적인 숫자</td></tr><tr><td>정답 예시</td><td>PASS, FAIL</td><td>40, 55, 72, 84</td></tr><tr><td>예측 목적</td><td>어떤 종류에 해당하는가?</td><td>얼마인가?</td></tr></table></div>
+<h3>전체 실습 코드</h3>
+<pre>data = [
+    {"hours": 1, "score": 40},
+    {"hours": 2, "score": 55},
+    {"hours": 4, "score": 72},
+    {"hours": 5, "score": 84}
+]
+
+# 1. 분류(Classification)
+print("===== 분류 =====")
+for item in data:
+    hours = item["hours"]
+    score = item["score"]
+    label = "PASS" if score &gt;= 60 else "FAIL"
+    print(f"{hours}시간 → {label}")
+
+# 2. 회귀(Regression)
+print("\n===== 회귀 =====")
+for item in data:
+    hours = item["hours"]
+    score = item["score"]
+    print(f"{hours}시간 → {score}점")</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>label</code>은 “60점 이상이면 PASS”라는 가상 규칙으로 만든 분류 정답입니다. 사람이 정한 규칙이고, 모델이 학습한 것이 아닙니다.</li><li><code>score</code>는 연속된 숫자이므로 회귀의 정답으로 사용할 수 있습니다.</li><li>분류 결과를 0과 1로 표시해도, 숫자의 크기를 예측하는 회귀와는 다릅니다.</li><li>이 코드는 모델을 학습시키지 않고 정답의 형태만 비교하는 활동입니다.</li></ul></div>
+</section>
+
+<!-- ================= 3차시 ================= -->
+<section class="lesson" id="l3" data-nav="🏘️ 3차시 KNN 원리" hidden>
+<h2>🏘️ 3차시. KNN 원리 — 가장 가까운 이웃에게 물어보기</h2>
+<div class="box key"><b>핵심 개념</b><br>KNN(K-Nearest Neighbors)은 새 데이터와 기존 데이터 사이의 <b>거리</b>를 구하고, 가장 가까운 <b>K개의 이웃</b>이 어떤 정답인지 보고 <b>다수결</b>로 예측합니다. 데이터는 <code>[공부시간, 문제풀이 수]</code>처럼 길이 2인 리스트로 표현합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>유클리드 거리를 계산한다.</li><li>가까운 이웃 3개의 다수결로 분류를 수행한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two3" style="margin:14px 0"><div class="fig sm"><b>① 거리는 어떻게 구할까? 새 학생 (4, 6)과 A학생 (1, 2)</b><div id="g4a"></div>
+<p style="text-align:center;margin:6px 0 0">거리 = √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b></p></div>
+<div class="fig sm"><b>② 알고리즘 순서</b><div class="flow"><div>모든 학생과 새 학생의 거리 계산</div><i>↓</i><div>거리가 가까운 순서로 정렬</div><i>↓</i><div>가장 가까운 이웃 3명 선택 (K = 3)</div><i>↓</i><div>그중 PASS와 FAIL의 개수 세기</div><i>↓</i><div class="hl">다수결로 최종 예측</div></div></div></div>
+<div class="fig"><b>③ 직접 해 보기 — K 버튼을 누르고, 그래프를 클릭해 새 학생(★)을 옮겨 보세요</b><div id="k4"></div></div>
+<h3>전체 실습 코드</h3>
+<pre>from math import dist
+names = ["A", "B", "C", "D", "E", "F"]
+X = [[1, 2], [2, 3], [2, 5], [4, 7], [5, 8], [6, 9]]
+y = ["FAIL", "FAIL", "FAIL", "PASS", "PASS", "PASS"]
+new_student = [4, 6]
+neighbors = []
+
+# 1. 모든 학생과의 거리 계산
+print("\n===== 1. 거리 계산 =====")
+for name, features, label in zip(names, X, y):
+    distance = dist(features, new_student)
+    neighbors.append((name, distance, label))
+    print(f"{name}학생 : 거리 {distance:.2f}, {label}")
+
+# 2. 가까운 거리순으로 정렬
+neighbors.sort(key=lambda item: item[1])
+print("\n===== 2. 거리순 정렬 =====")
+for name, distance, label in neighbors:
+    print(f"{name}학생 : 거리 {distance:.2f}, {label}")
+
+# 3. 가장 가까운 이웃 3명 선택
+closest_three = neighbors[:3]
+print("\n===== 3. 가까운 이웃 3명 =====")
+for name, distance, label in closest_three:
+    print(f"{name}학생 : 거리 {distance:.2f}, {label}")
+
+# 4. PASS와 FAIL 개수 세기
+pass_count = 0
+fail_count = 0
+for name, distance, label in closest_three:
+    if label == "PASS":
+        pass_count += 1
+    else:
+        fail_count += 1
+print("\n===== 4. 다수결 =====")
+print("PASS:", pass_count)
+print("FAIL:", fail_count)
+
+# 5. 최종 예측
+print("\n===== 5. 예측 결과 =====")
+if pass_count &gt; fail_count:
+    print("PASS")
+else:
+    print("FAIL")</pre>
+<h4>그래프로 그리는 코드</h4>
+<pre>import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = 'Malgun Gothic'
+
+# 기존 학생 표시하기
+for name, features, label in zip(names, X, y):
+    if label == "PASS":
+        color = "seagreen"
+    else:
+        color = "tomato"
+    plt.scatter(features[0], features[1], color=color, s=100)
+    plt.text(features[0]+0.1, features[1], name + " " + label)
+
+# 새로운 학생 표시하기
+plt.scatter(new_student[0], new_student[1], color="orange", marker="*", s=250)
+
+# 가까운 이웃과 연결하기
+for name, distance, label in closest_three:
+    idx = names.index(name)
+    features = X[idx]
+    plt.plot([new_student[0], features[0]], [new_student[1], features[1]], "k--", alpha=0.5)
+    plt.text((new_student[0] + features[0]) / 2, (new_student[1] + features[1]) / 2, f"{distance:.2f}")
+
+plt.xlabel("공부시간")
+plt.ylabel("문제풀이 개수")
+plt.title("KNN - 가까운 이웃 3명")
+plt.xlim(0, 8)
+plt.ylim(0, 10)
+plt.gca().set_aspect('equal')
+plt.grid(alpha=0.3)
+plt.show()</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>dist(features, new_student)</code>는 두 점 사이의 직선거리(유클리드 거리)를 구합니다.</li><li><code>neighbors.append((name, distance, label))</code>로 이름·거리·정답을 한 묶음으로 저장합니다.</li><li><code>neighbors.sort(key=lambda item: item[1])</code>은 거리(두 번째 값)가 가까운 순서로 정렬합니다.</li><li><code>neighbors[:3]</code>은 맨 앞 3명만 잘라 가까운 이웃으로 씁니다.</li><li>PASS가 더 많으면 새 학생도 PASS로 예측합니다. 이웃이 2 : 1이면 2가 이깁니다.</li></ul></div>
+</section>
+
+<!-- ================= 4차시 ================= -->
+<section class="lesson" id="l4" data-nav="🤖 4차시 KNN 실습" hidden>
+<h2>🤖 4차시. KNN 실습 — scikit-learn으로 학습과 예측</h2>
+<div class="box key"><b>핵심 개념</b><br>3차시에는 거리 계산, 정렬, 다수결을 직접 코딩했습니다. 이번에는 <b>scikit-learn</b> 라이브러리가 대신 해 줍니다. <code>fit</code>으로 예제를 학습하고 <code>predict</code>로 새 데이터를 분류합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li><code>KNeighborsClassifier</code>로 모델을 만든다.</li><li>새 데이터를 <code>[[공부시간, 문제풀이 수]]</code> 형태로 넣어 예측한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two">
+<div class="fig"><b>① 입력 X와 정답 y는 짝이에요</b>
+<table><tr><th>학생</th><th>X (공부시간, 문제풀이)</th><th>y</th></tr>
+<tr class="nan"><td>A</td><td>[1, 2]</td><td>0 (FAIL)</td></tr><tr class="nan"><td>B</td><td>[1, 4]</td><td>0 (FAIL)</td></tr><tr class="nan"><td>C</td><td>[2, 3]</td><td>0 (FAIL)</td></tr><tr class="nan"><td>D</td><td>[2, 5]</td><td>0 (FAIL)</td></tr>
+<tr class="keep"><td>E</td><td>[4, 7]</td><td>1 (PASS)</td></tr><tr class="keep"><td>F</td><td>[4, 9]</td><td>1 (PASS)</td></tr><tr class="keep"><td>G</td><td>[5, 8]</td><td>1 (PASS)</td></tr><tr class="keep"><td>H</td><td>[6, 10]</td><td>1 (PASS)</td></tr></table></div>
+<div class="fig sm"><b>② fit()과 predict()가 하는 일</b><div class="flow"><div>X 8개×2 + y 8개</div><i>↓</i><div class="hl">model.fit(X, y)<br><small>예제 저장</small></div><i>↓</i><div>학습 완료된 KNN 모델</div><i>↓</i><div>새 학생 [4, 6]</div><i>↓</i><div class="hl">model.predict(new_data)<br><small>거리 계산 → 이웃 3명 → 다수결</small></div><i>↓</i><div>예측 결과: [1]</div></div></div>
+</div>
+<div class="fig sm"><b>③ 새 학생의 예측 결과 (점선은 가까운 이웃 3명)</b><div id="g5"></div></div>
+<div class="fig"><b>④ 확률로 보기 — predict_proba()</b>
+<div class="box" style="margin:6px 0"><b>새 학생 [4, 6]</b> : 이웃 E(PASS), G(PASS), D(FAIL)
+<div class="pb"><span style="width:66.7%;background:var(--pass)">PASS 0.67</span><span style="width:33.3%;background:var(--fail)">FAIL 0.33</span></div></div>
+<p class="hint" style="margin:0">PASS 0.67이라고 해서 실제 학생이 반드시 합격한다는 뜻은 아닙니다. 선택된 이웃 3명 중 PASS의 비율일 뿐이에요. D와 G는 거리가 같아서(2.24) 코드로 확인하면 이웃의 순서가 그림과 다르게 나올 수 있어요.</p></div>
+<div class="fig"><b>⑤ 직접 해 보기 — 8명의 학습 데이터에서 K를 바꾸고 새 학생(★)을 옮겨 보세요</b><div id="k5"></div>
+<p class="hint" style="margin:8px 0 0">새 학생 [4, 6]은 K를 1, 3, 5로 바꿔도 PASS예요. 그래프를 클릭해서 ★을 왼쪽 아래(FAIL 쪽)로 옮겨 보면 결과가 바뀌는 곳을 찾을 수 있어요.</p></div>
+<h3>전체 실습 코드</h3>
+<pre>from sklearn.neighbors import KNeighborsClassifier
+# 1. 학습 데이터 준비
+# X: [공부시간, 문제풀이 수]
+# y: 0=FAIL, 1=PASS
+X = [[1, 2], [1, 4], [2, 3], [2, 5], [4, 7], [4, 9], [5, 8], [6, 10]]
+y = [0, 0, 0, 0, 1, 1, 1, 1]
+
+# 2. 인공지능 모델 생성
+model = KNeighborsClassifier(n_neighbors=3)
+
+# 3. 인공지능 모델 학습
+model.fit(X, y)
+
+# 4. 새로운 학생 데이터
+new_data = [[4, 6]]
+
+# 5. 인공지능 예측
+predictions = model.predict(new_data)
+
+# 6. 예측 결과 출력
+for features, result in zip(new_data, predictions):
+    word = "PASS" if result == 1 else "FAIL"
+    symbol = "★" if result == 1 else "X"
+    print(features, symbol, word)
+
+# 7. 학습에 사용한 특성 개수 확인
+print("입력 특성 개수:", model.n_features_in_)</pre>
+<h4>가까운 이웃을 직접 확인하기 — kneighbors()</h4>
+<div class="fig"><b>학생 번호(인덱스)는 0부터 시작해요</b>
+<table><tr><th>인덱스</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>학생</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td></tr></table>
+<p class="hint" style="margin:8px 0 0">kneighbors()가 알려 주는 번호는 이 표의 인덱스예요. 인덱스가 4, 6, 3이면 E, G, D가 가까운 이웃입니다.</p></div>
+<pre>distances, indices = model.kneighbors(new_data)
+print("이웃과의 거리")
+print(distances)
+print("이웃의 인덱스")
+print(indices)
+
+# 이 인덱스를 이용하면 기존 학생의 좌표와 정답까지 알아낼 수 있습니다.
+for idx in indices[0]:
+    print(X[idx], y[idx])</pre>
+<div class="fig"><b>indices는 어떻게 생겼을까?</b>
+<p style="margin:0 0 8px"><code>indices</code>는 행이 새 학생, 열이 가까운 순서인 표예요. 새 학생이 한 명이라서 행이 1줄뿐입니다.</p>
+<table><tr><th></th><th>1번째 이웃</th><th>2번째 이웃</th><th>3번째 이웃</th></tr><tr><td>0번 새 학생</td><td>4</td><td>6</td><td>3</td></tr></table>
+<p class="hint" style="margin:8px 0 0"><code>indices[0]</code>은 이 표에서 0번 행을 통째로 가져오라는 뜻이에요. 그래서 <code>for idx in indices[0]</code>은 4, 6, 3을 차례로 꺼내 씁니다.</p></div>
+<h4>예측 결과를 그래프로 표현하기</h4>
+<pre>import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = 'Malgun Gothic'
+
+# 1. 기존 학습 데이터 표시
+for features, label in zip(X, y):
+    color = "seagreen" if label == 1 else "tomato"
+    plt.scatter(features[0], features[1], color=color, s=100)
+
+# 2. 가까운 이웃의 거리와 인덱스 구하기
+distances, indices = model.kneighbors(new_data)
+
+# 3. 새로운 학생 표시하기
+for i, features in enumerate(new_data):
+    result = predictions[i]
+    color = "seagreen" if result == 1 else "tomato"
+    marker = "*" if result == 1 else "X"
+    plt.scatter(features[0], features[1], color=color, marker=marker, s=250)
+    plt.text(features[0]+0.2, features[1], "PASS" if result == 1 else "FAIL")
+
+    # 4. 가까운 이웃과 점선으로 연결
+    for idx in indices[i]:
+        neighbor = X[idx]
+        plt.plot([features[0], neighbor[0]], [features[1], neighbor[1]], "k--", alpha=0.4)
+
+plt.xlabel("공부시간")
+plt.ylabel("문제풀이 수")
+plt.title("KNN 인공지능 예측 결과")
+plt.xlim(0, 8)
+plt.ylim(0, 11)
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.show()
+print(model.predict_proba(new_data))</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>KNeighborsClassifier</code>는 KNN 분류 모델을 만드는 클래스이고, <code>n_neighbors=3</code>은 가까운 이웃 3명을 기준으로 삼는다는 뜻입니다.</li><li><code>fit(X, y)</code>는 입력 데이터 X와 정답 y를 모델에 저장합니다.</li><li><code>predict([[4, 6]])</code>처럼 <b>대괄호 두 겹</b>으로 넣어야 합니다. <code>model.predict([[4]])</code>은 문제풀이 수가 없어서 오류가 납니다.</li><li><code>zip()</code>은 입력과 예측 결과를 짝지어 줍니다.</li><li><code>kneighbors()</code>는 가까운 이웃과의 거리와 번호(인덱스)를 알려 줍니다.</li></ul></div>
+</section>
+
+<section class="lesson" id="l5" data-nav="📈 5차시 선형회귀" hidden>
+<h2>📈 5차시. 선형회귀 — 점들을 가장 잘 지나가는 직선 찾기</h2>
+<div class="box key"><b>핵심 개념</b><br><b>선형회귀</b>는 점들을 가장 잘 지나가는 직선 <b>y = wx + b</b>를 찾아서 숫자를 예측합니다. <b>w</b>는 기울기(x가 1 늘 때 y가 얼마나 늘까?), <b>b</b>는 절편(x가 0일 때의 y)이에요. 직선이 실제 점에서 얼마나 떨어졌는지(오차)가 작을수록 좋은 직선입니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>y = wx + b에서 w와 b가 직선을 어떻게 바꾸는지 설명한다.</li><li>오차가 가장 작은 직선을 컴퓨터가 찾아 준다는 것을 안다.</li><li><code>LinearRegression</code>으로 새 학생의 점수를 예측한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="lr">
+<div class="fig"><b>직선 식 y = w·x + b 의 의미</b>
+<div class="box" style="margin:8px 0"><b>기울기 w</b> <code>coef_</code> : 1시간 더 공부하면 오르는 점수</div>
+<div class="box" style="margin:8px 0"><b>절편 b</b> <code>intercept_</code> : 0시간 공부했을 때의 시작 점수</div>
+<div class="box" style="margin:8px 0"><b>예측</b> <code>predict()</code> : 새 x를 직선에 넣어 y 읽기</div>
+<div class="box key" style="margin:8px 0">이 데이터로 찾은 직선<br><b>y = 9.82x + 29.89</b></div></div>
+<div class="fig"><b>① 오차(잔차)와 평균제곱오차(MSE)</b><svg viewBox="0 0 420 330" role="img" aria-label="회귀 직선과 오차"><line x1="48.0" y1="16" x2="48.0" y2="284" class="gl"/><text x="48.0" y="300" class="tk" text-anchor="middle">0</text><line x1="98.9" y1="16" x2="98.9" y2="284" class="gl"/><text x="98.9" y="300" class="tk" text-anchor="middle">1</text><line x1="149.7" y1="16" x2="149.7" y2="284" class="gl"/><text x="149.7" y="300" class="tk" text-anchor="middle">2</text><line x1="200.6" y1="16" x2="200.6" y2="284" class="gl"/><text x="200.6" y="300" class="tk" text-anchor="middle">3</text><line x1="251.4" y1="16" x2="251.4" y2="284" class="gl"/><text x="251.4" y="300" class="tk" text-anchor="middle">4</text><line x1="302.3" y1="16" x2="302.3" y2="284" class="gl"/><text x="302.3" y="300" class="tk" text-anchor="middle">5</text><line x1="353.1" y1="16" x2="353.1" y2="284" class="gl"/><text x="353.1" y="300" class="tk" text-anchor="middle">6</text><line x1="404.0" y1="16" x2="404.0" y2="284" class="gl"/><text x="404.0" y="300" class="tk" text-anchor="middle">7</text><line x1="48" y1="284.0" x2="404" y2="284.0" class="gl"/><text x="40" y="288.0" class="tk" text-anchor="end">30</text><line x1="48" y1="245.7" x2="404" y2="245.7" class="gl"/><text x="40" y="249.7" class="tk" text-anchor="end">40</text><line x1="48" y1="207.4" x2="404" y2="207.4" class="gl"/><text x="40" y="211.4" class="tk" text-anchor="end">50</text><line x1="48" y1="169.1" x2="404" y2="169.1" class="gl"/><text x="40" y="173.1" class="tk" text-anchor="end">60</text><line x1="48" y1="130.9" x2="404" y2="130.9" class="gl"/><text x="40" y="134.9" class="tk" text-anchor="end">70</text><line x1="48" y1="92.6" x2="404" y2="92.6" class="gl"/><text x="40" y="96.6" class="tk" text-anchor="end">80</text><line x1="48" y1="54.3" x2="404" y2="54.3" class="gl"/><text x="40" y="58.3" class="tk" text-anchor="end">90</text><line x1="48" y1="16.0" x2="404" y2="16.0" class="gl"/><text x="40" y="20.0" class="tk" text-anchor="end">100</text><text x="226" y="324" class="al" text-anchor="middle">공부시간(시간)</text><text transform="translate(13 150) rotate(-90)" class="al" text-anchor="middle">점수</text><line x1="48.0" y1="284.4" x2="404.0" y2="21.3" stroke="#f5a300" stroke-width="3.5"/><line x1="98.9" y1="245.7" x2="98.9" y2="246.8" stroke="#e5484d" stroke-width="2.5"/><line x1="149.7" y1="238.1" x2="149.7" y2="209.3" stroke="#e5484d" stroke-width="2.5"/><line x1="149.7" y1="188.3" x2="149.7" y2="209.3" stroke="#e5484d" stroke-width="2.5"/><line x1="200.6" y1="169.1" x2="200.6" y2="171.7" stroke="#e5484d" stroke-width="2.5"/><line x1="251.4" y1="123.2" x2="251.4" y2="134.1" stroke="#e5484d" stroke-width="2.5"/><line x1="302.3" y1="100.2" x2="302.3" y2="96.5" stroke="#e5484d" stroke-width="2.5"/><line x1="353.1" y1="61.9" x2="353.1" y2="58.9" stroke="#e5484d" stroke-width="2.5"/><circle cx="98.9" cy="245.7" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="149.7" cy="238.1" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="149.7" cy="188.3" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="200.6" cy="169.1" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="251.4" cy="123.2" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="302.3" cy="100.2" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="353.1" cy="61.9" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="149.7" cy="209.3" r="6" fill="#fff" stroke="#1d2b53" stroke-width="3"/><text x="161.7" y="250.7" class="pl" fill="#2f6fdd">실제 42점</text><text x="161.7" y="184.3" class="pl" fill="#2f6fdd">실제 55점</text><text x="136.7" y="213.3" class="pl" text-anchor="end">예측 ŷ 49.5점</text><text x="161.7" y="230.7" class="pl" fill="#e5484d">오차 −7.5</text><text x="281.9" y="147.5" class="pl" fill="#b87800">예측 직선 y=wx+b</text></svg>
+<p class="hint" style="text-align:center;margin:4px 0 0">오차 = 실제 값 − 예측 값 (빨간 세로선). 이 오차를 제곱해서 평균 낸 값이 MSE예요.<br>빨간 세로선이 전체로 가장 짧아지는 직선이 최적의 회귀선이에요.</p></div>
+</div>
+<h3>MSE는 이렇게 계산해요</h3>
+<div class="box key"><b>MSE(평균제곱오차) 계산 3단계</b><ul style="margin:4px 0 0;padding-left:20px"><li><b>① 오차 구하기</b> : 오차 = 실제 점수 − 예측 점수 (예측 = 9.82 × 공부시간 + 29.89)</li><li><b>② 제곱하기</b> : 오차를 제곱하면 음수(−)가 없어지고, 큰 오차는 더 크게 벌을 받아요.</li><li><b>③ 평균 내기</b> : 제곱한 값을 모두 더해서 학생 수(7명)로 나눠요.</li></ul></div>
+<div class="fig"><b>최적 직선 y = 9.82x + 29.89 로 MSE 직접 계산하기</b>
+<table><tr><th>학생</th><th>공부시간 x</th><th>실제 점수 y</th><th>예측 점수 ŷ</th><th>① 오차 (y − ŷ)</th><th>② 오차²</th></tr><tr><td>A</td><td>1</td><td>40</td><td>39.7</td><td>+0.3</td><td>0.1</td></tr><tr><td>B</td><td>2</td><td>42</td><td>49.5</td><td>-7.5</td><td>56.6</td></tr><tr><td>C</td><td>2</td><td>55</td><td>49.5</td><td>+5.5</td><td>30.0</td></tr><tr><td>D</td><td>3</td><td>60</td><td>59.3</td><td>+0.7</td><td>0.4</td></tr><tr><td>E</td><td>4</td><td>72</td><td>69.2</td><td>+2.8</td><td>8.1</td></tr><tr><td>F</td><td>5</td><td>78</td><td>79.0</td><td>-1.0</td><td>0.9</td></tr><tr><td>G</td><td>6</td><td>88</td><td>88.8</td><td>-0.8</td><td>0.6</td></tr>
+<tr style="font-weight:800"><td colspan="5">③ 오차² 합계</td><td>96.8</td></tr></table>
+<p style="text-align:center;margin:10px 0 0">MSE = 오차² 합계 ÷ 학생 수 = 96.8 ÷ 7 = <b>13.8</b></p>
+<p class="hint" style="text-align:center;margin:4px 0 0">오차를 그냥 더하면 +와 −가 서로 지워져 0에 가까워져요. 그래서 제곱해서 더해요. 표의 소수는 반올림한 값이에요.</p></div>
+<div class="fig"><b>② 직접 해 보기 — 최적 직선을 먼저 보고, w·b를 바꿔 비교해 보기</b>
+<div class="steps"><div><i>1</i>처음 직선은 컴퓨터가 찾은<br><b>최적 직선</b> (MSE 13.8)</div><div><i>2</i>w·b를 움직여 보면<br>오차선과 <b>MSE가 커져요</b></div><div><i>3</i>x=0의 ○ 점이<br><b>절편 b</b>예요</div><div><i>4</i><b>예측할 공부시간 x</b>를<br>바꿔 점수 예측하기</div></div>
+<div class="kg5"><div><div id="g6"></div></div>
+<div><div class="sl"><label for="sw">① 기울기 w</label><b id="vw"></b><input type="range" id="sw" min="0" max="20" step="0.01" value="9.82"><label for="sb">② 절편 b</label><b id="vb"></b><input type="range" id="sb" min="0" max="60" step="0.01" value="29.89"></div>
+<div class="mse"><div class="hint">MSE (오차의 크기) — 작을수록 좋아요</div><div class="mb"><i id="mbar"></i></div><div id="mtxt" style="font-weight:800"></div><div id="fb" style="font-weight:700;margin-top:4px"></div></div>
+<div class="ks" style="margin-top:10px"><button class="qb" id="best">✨ 최적 직선 다시 보기</button><button class="qb" id="eb">오차선 숨기기</button></div>
+<div class="sl" style="margin-top:8px"><label for="sx">③ 예측할 공부시간 x</label><b id="vx"></b><input type="range" id="sx" min="0" max="7" step="0.1" value="5.5"></div>
+</div></div>
+<div id="sm" style="background:var(--code);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font:700 15px Consolas,'D2Coding',monospace;margin-top:12px"></div>
+<p class="hint" style="text-align:center;margin:8px 0 0">MSE는 오차를 제곱해서 평균 낸 값, R²는 직선이 점들을 얼마나 잘 설명하는지(1에 가까울수록 좋아요)를 나타내요. 최적 직선의 MSE는 13.8이에요.</p></div>
+<div class="fig sm"><b>③ 선형회귀가 하는 일</b><div class="flow"><div>공부시간 X와 점수 y</div><i>↓</i><div class="hl"><code>model.fit(X, y)</code><br><small>오차가 가장 작은 w, b 찾기</small></div><i>↓</i><div>직선 y = wx + b 완성</div><i>↓</i><div class="hl"><code>model.predict([[5.5]])</code><br><small>직선에 x = 5.5를 넣어 점수 예측</small></div></div></div>
+<h3>전체 실습 코드</h3>
+<pre>from sklearn.linear_model import LinearRegression
+
+# 1. 학습 데이터 준비
+# X: [공부시간]
+# y: 시험 점수
+X = [[1], [2], [2], [3], [4], [5], [6]]
+y = [40, 42, 55, 60, 72, 78, 88]
+
+# 2. 인공지능 모델 생성
+model = LinearRegression()
+
+# 3. 인공지능 모델 학습
+model.fit(X, y)
+
+# 4. 새로운 학생 데이터
+new_data = [[5.5]]
+
+# 5. 인공지능 예측
+prediction = model.predict(new_data)
+print(prediction[0])            # 출력: 83.878... (약 83.9점)
+
+# 6. 직선의 기울기(w)와 절편(b) 확인
+print(&quot;w(기울기):&quot;, model.coef_[0])   # 출력: 9.816... (약 9.82)
+print(&quot;b(절편):&quot;, model.intercept_)     # 출력: 29.889... (약 29.89)
+
+# 7. MSE(평균제곱오차) 직접 계산하기
+pred = model.predict(X)          # 학습 데이터 7명의 예측 점수
+total = 0
+for real, p in zip(y, pred):
+    error = real - p             # ① 오차 = 실제 - 예측
+    total += error ** 2          # ② 제곱해서 더하기
+mse = total / len(y)             # ③ 학생 수로 나누기
+print("MSE:", mse)               # 출력: 13.825...
+
+# 같은 값을 scikit-learn 함수로 확인하기
+from sklearn.metrics import mean_squared_error
+print("MSE:", mean_squared_error(y, pred))
+</pre>
+<h3>코드 톺아보기</h3>
+<div class="box key"><ul style="margin:0;padding-left:20px"><li><code>y</code>는 합격/불합격이 아니라 <b>점수(숫자)</b>예요. 그래서 분류(KNN)가 아니라 회귀 모델을 써요.</li><li><code>X = [[1], [2], ...]</code> : 특성이 공부시간 하나뿐이어도 대괄호를 두 겹으로 써요. <code>[1]</code>이 학생 한 명이에요.</li><li><code>model.fit(X, y)</code> : 오차가 가장 작아지는 직선의 w, b를 찾아 저장해요.</li><li><code>model.coef_[0]</code>이 기울기 w, <code>model.intercept_</code>가 절편 b예요. 위 그래프의 w, b와 같은 값이에요.</li><li><code>model.predict(new_data)</code> : 직선에 x를 넣어 y를 계산해 줘요. 결과도 <code>[ ]</code> 안에 담겨 나오기 때문에 <code>prediction[0]</code>으로 꺼내요.</li></ul></div>
+</section>
+<section class="lesson" data-nav="🫧 6차시 비지도학습과 군집" hidden="" id="l6">
+<h2>🫧 6차시. 비지도학습 — 정답 없이 비슷한 친구끼리 묶어요</h2>
+<div class="box key"><b>핵심 개념</b><br/><b>비지도학습</b>은 <b>정답(이름표)이 없는 데이터</b>에서 컴퓨터가 스스로 규칙이나 무리를 찾아내는 학습입니다. 그중 <b>군집(clustering)</b>은 <b>서로 가까운(비슷한) 데이터끼리 한 무리로 묶는 것</b>이에요. 가장 유명한 방법인 <b>K-평균(K-means)</b>은 무리의 <b>중심</b>을 K개 놓고, "가까운 중심에 묶기 → 중심을 무리 한가운데로 옮기기"를 반복합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>지도학습과 비지도학습의 차이를 <b>정답이 있는지 없는지</b>로 설명한다.</li><li>K-평균이 군집을 만드는 두 단계(묶기, 중심 옮기기)를 직접 눌러 보며 설명한다.</li><li><code>KMeans</code>로 데이터를 군집으로 나누고 결과를 읽는다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<p>우리 반 친구 30명에게 일주일 동안 <b>운동한 시간</b>과 <b>책 읽은 시간</b>을 물어서 점으로 찍었어요. 같은 데이터인데, 이름표가 있을 때와 없을 때 할 수 있는 일이 달라집니다.</p>
+<div class="two">
+<div class="fig sm"><b>지도학습 — 이름표(정답)가 붙어 있어요</b><div id="g6a"></div><div class="lg"><span><i style="background:#2f6fdd"></i>독서 동아리</span><span><i style="background:#f5a300"></i>만능 동아리</span><span><i style="background:#1f9d55"></i>게임 동아리</span></div><p class="hint" style="margin:4px 0 0">선생님이 알려 준 정답을 보고 배워서, 새 친구 <b>?</b>의 동아리를 <b>맞혀요</b>.</p></div>
+<div class="fig sm"><b>비지도학습 — 이름표가 없어요</b><div id="g6b"></div><div class="lg"><span><i style="background:#9aa5bd"></i>누가 어느 동아리인지 몰라요</span></div><p class="hint" style="margin:4px 0 0">정답이 없으니 맞힐 수 없어요. 대신 가까이 모인 점끼리 <b>무리를 찾아요</b>.</p></div>
+</div>
+<table><tr><th></th><th>지도학습</th><th>비지도학습 (군집)</th></tr>
+<tr><td><b>데이터</b></td><td>문제 + <b>정답</b></td><td>문제만 (정답 없음)</td></tr>
+<tr><td><b>하는 일</b></td><td>새 데이터의 정답 맞히기</td><td>비슷한 것끼리 묶기</td></tr>
+<tr><td><b>결과</b></td><td>"이 친구는 독서 동아리"</td><td>"이 친구는 0번 무리"</td></tr>
+<tr><td><b>생활 속 예</b></td><td>스팸 메일 걸러내기</td><td>취향이 비슷한 손님끼리 묶기</td></tr></table>
+<div class="box">💡 군집은 무리에 <b>0번, 1번, 2번</b> 같은 번호만 붙여 줍니다. "운동을 좋아하는 무리"처럼 <b>뜻이 담긴 이름은 사람이 결과를 보고 붙여요.</b></div>
+<h3>K-평균은 이렇게 움직여요</h3>
+<div class="two">
+<div class="fig sm"><b>K-평균의 순서</b>
+<div class="flow"><div>🎯 무리 개수 K를 정한다</div><i>▼</i><div>🎲 중심 K개를 아무 데나 놓는다</div><i>▼</i><div class="hl">① 모든 점을 가장 가까운 중심에 묶는다</div><i>▼</i><div class="hl">② 중심을 자기 무리의 한가운데(평균)로 옮긴다</div><i>▼</i><div>🔁 중심이 안 움직일 때까지 ①, ② 반복</div></div></div>
+<div class="fig sm"><b>왜 이름이 K-평균일까?</b>
+<p style="margin:6px 0"><b>K</b>는 무리의 개수, <b>평균</b>은 중심을 옮기는 방법이에요.</p>
+<p style="margin:6px 0">한 무리에 점이 (2, 8), (3, 7), (4, 9) 세 개 있다면 새 중심은</p>
+<div class="out">x = (2 + 3 + 4) ÷ 3 = 3<br/>y = (8 + 7 + 9) ÷ 3 = 8</div>
+<p style="margin:8px 0 0">즉 (3, 8)로 옮겨 갑니다. 평균은 그 무리의 <b>한가운데</b>라서, 옮길 때마다 중심이 무리 속으로 점점 들어가요.</p></div>
+</div>
+<div class="fig"><b>직접 해 보기 — ①과 ②를 번갈아 눌러 군집을 완성해 보세요</b><div id="k6"></div></div>
+<div class="box"><b>해 보고 이야기 나누기</b><ul class="goal"><li>①과 ②를 몇 번 누르면 중심이 멈추나요?</li><li>🎲를 눌러 중심을 다른 곳에 놓고 다시 해 보세요. 항상 같은 결과가 나오나요?</li><li>K를 2나 5로 바꾸면 무리가 어떻게 나뉘나요? 자연스러워 보이나요?</li><li>그림 위를 클릭해 새 친구를 찍어 보세요. 그 친구는 어느 무리에 들어가나요?</li></ul></div>
+<h3>전체 실습 코드</h3>
+<pre>from sklearn.cluster import KMeans
+
+# [운동 시간, 독서 시간] — 정답(이름표)은 없어요!
+data = [
+    [2, 8], [3, 7], [2.5, 9], [1.5, 7.5],
+    [8, 7], [7, 8], [8.5, 6.5], [7.5, 7.5],
+    [5, 2], [4.5, 3], [6, 2.5], [5, 1.5],
+]
+
+# 무리를 3개로 나누는 K-평균 모델
+model = KMeans(n_clusters=3, n_init=10, random_state=0)
+model.fit(data)          # 정답 없이 data만 넣어요
+
+print("각 친구의 무리 번호:", model.labels_)
+print("무리의 중심:")
+print(model.cluster_centers_)
+
+# 새 친구 (운동 7시간, 독서 7시간)는 어느 무리일까?
+print("새 친구의 무리:", model.predict([[7, 7]]))</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>KMeans(n_clusters=3)</code>의 <code>n_clusters</code>가 바로 <b>K</b>입니다. 무리를 몇 개로 나눌지 우리가 정해 줘요.</li><li><code>model.fit(data)</code>에는 <b>data 하나만</b> 넣습니다. 지도학습에서는 정답도 함께 넣었지만, 여기에는 정답이 없으니까요.</li><li><code>model.labels_</code>에는 친구마다 붙은 무리 번호가 순서대로 들어 있습니다. 앞의 네 명, 가운데 네 명, 뒤의 네 명이 각각 같은 번호를 받는지 확인해 보세요.</li><li>번호 0, 1, 2는 <b>구별하려고 붙인 번호</b>일 뿐이에요. 0번이 1번보다 좋다는 뜻이 아닙니다.</li><li><code>model.cluster_centers_</code>는 다 끝난 뒤 중심의 위치입니다. 위에서 직접 옮겨 본 ◆가 멈춘 자리예요.</li><li><code>n_init=10</code>은 🎲를 10번 던져서 10번 해 보고 가장 잘 묶인 결과를 고르라는 뜻입니다. 처음 놓는 자리에 따라 결과가 달라질 수 있기 때문이에요.</li><li><code>random_state=0</code>을 쓰면 실행할 때마다 같은 결과가 나옵니다.</li></ul></div>
+</section>
+<section class="lesson" data-nav="💪 7차시 K 정하기와 그래프" hidden="" id="l7">
+<h2>💪 7차시. K는 몇 개가 좋을까? — 팔꿈치 찾기와 그래프 그리기</h2>
+<div class="box key"><b>핵심 개념</b><br/>K-평균은 무리 개수 <b>K를 사람이 정해 줘야</b> 합니다. 잘 묶였는지는 <b>inertia(이너셔)</b>로 잽니다. inertia는 <b>모든 점에서 자기 중심까지 거리를 제곱해서 더한 값</b>이라, 작을수록 점들이 중심에 꼭 붙어 있다는 뜻이에요. K를 늘리면 inertia는 계속 줄어들지만, <b>뚝 떨어지다가 갑자기 완만해지는 곳</b>이 있습니다. 팔을 굽힌 모양 같아서 <b>팔꿈치(elbow)</b>라고 부르고, 그곳의 K를 고릅니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>inertia가 무엇을 뜻하는지 설명한다.</li><li>K를 바꿔 가며 inertia 그래프를 그리고 팔꿈치에서 K를 고른다.</li><li>군집 결과를 색깔 산점도로 그려서 무리의 특징을 말로 설명한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two">
+<div class="fig sm"><b>inertia는 어떻게 구할까?</b><div id="g7a"></div><p class="hint" style="margin:4px 0 0">점선 길이를 하나씩 <b>제곱해서 모두 더한 값</b>이에요. 점선이 짧을수록 잘 묶인 거예요.</p></div>
+<div class="fig sm"><b>K를 마음대로 늘리면 안 되는 이유</b>
+<p style="margin:6px 0">K를 점의 개수만큼 늘리면 <b>점 하나가 무리 하나</b>가 됩니다. 그러면 거리가 전부 0이라 inertia도 0이에요.</p>
+<p style="margin:6px 0">하지만 30명을 30개 무리로 나누면 <b>묶은 의미가 없죠?</b></p>
+<div class="flow" style="margin-top:10px"><div>K가 너무 작으면 → 다른 친구들이 섞여요</div><i>▼</i><div class="hl">팔꿈치의 K → 딱 알맞아요</div><i>▲</i><div>K가 너무 크면 → 한 무리를 억지로 쪼개요</div></div></div>
+</div>
+<div class="fig"><b>직접 해 보기 — K를 바꿔 가며 팔꿈치를 찾아보세요</b><div id="k7"></div></div>
+<h3>전체 실습 코드</h3>
+<pre>import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+# [운동 시간, 독서 시간]
+data = [
+    [2, 8], [3, 7], [2.5, 9], [1.5, 7.5],
+    [8, 7], [7, 8], [8.5, 6.5], [7.5, 7.5],
+    [5, 2], [4.5, 3], [6, 2.5], [5, 1.5],
+]
+
+# 1) K를 1부터 6까지 바꿔 가며 inertia를 모아요
+inertias = []
+for k in range(1, 7):
+    model = KMeans(n_clusters=k, n_init=10, random_state=0)
+    model.fit(data)
+    inertias.append(model.inertia_)
+    print("K =", k, " inertia =", round(model.inertia_, 1))
+
+plt.plot(range(1, 7), inertias, marker="o")
+plt.xlabel("K")
+plt.ylabel("inertia")
+plt.title("Elbow")
+plt.show()
+
+# 2) 팔꿈치에서 고른 K = 3으로 다시 묶어요
+model = KMeans(n_clusters=3, n_init=10, random_state=0)
+model.fit(data)
+
+# 3) 무리 번호대로 색을 칠한 산점도
+xs = [p[0] for p in data]       # 운동 시간만 모으기
+ys = [p[1] for p in data]       # 독서 시간만 모으기
+plt.scatter(xs, ys, c=model.labels_)
+
+centers = model.cluster_centers_
+plt.scatter(centers[:, 0], centers[:, 1], marker="*", s=300, c="red")
+plt.xlabel("exercise (hours)")
+plt.ylabel("reading (hours)")
+plt.show()</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>for k in range(1, 7)</code>은 K를 1, 2, 3, 4, 5, 6으로 바꿔 가며 모델을 <b>여섯 번</b> 새로 만듭니다.</li><li><code>model.inertia_</code>는 학습이 끝난 뒤의 inertia 값입니다. <code>append</code>로 리스트에 차곡차곡 모아요.</li><li>첫 번째 그래프에서 선이 <b>꺾이는 곳</b>이 팔꿈치입니다. 이 데이터에서는 K = 3이에요.</li><li><code>plt.scatter(xs, ys, c=model.labels_)</code>의 <code>c</code>는 색(color)입니다. 무리 번호를 넣으면 <b>번호마다 다른 색</b>으로 칠해 줘요.</li><li><code>centers[:, 0]</code>은 중심들의 x좌표만, <code>centers[:, 1]</code>은 y좌표만 뽑은 것입니다. 별 모양(<code>marker="*"</code>)으로 크게 찍었어요.</li><li>그래프 글자를 영어로 쓴 것은 한글이 네모(□)로 깨져 보일 수 있기 때문이에요.</li><li>마지막 그래프를 보고 무리마다 <b>이름</b>을 붙여 보세요. 예: "책을 많이 읽는 무리", "운동도 독서도 많이 하는 무리".</li></ul></div>
+</section>
+</main>
+<footer>파이썬 인공지능 캠프 · 인공지능 기초 · 1~7차시</footer>
+
+<script>
+(function(){
+
+const $=s=>document.querySelector(s);
+const COL={P:'#1f9d55',F:'#e5484d',B:'#2f6fdd'};
+const star=(x,y,R,c)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1));}return `<polygon points="${p.join(' ')}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;};
+const dot=(x,y,c,r=7,ring)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${ring||'#fff'}" stroke-width="${ring?3:1.5}"/>`;
+const lab=(x,y,t)=>`<text x="${x+10}" y="${y-9}" class="pl">${t}</text>`;
+function plot(o,fn){
+ const m={l:48,r:16,t:16,b:46},u=o.u,y0=o.ymin||0,
+ iw=u?o.xmax*u:o.w-m.l-m.r,ih=u?(o.ymax-y0)*u:o.h-m.t-m.b,W=iw+m.l+m.r,H=ih+m.t+m.b,
+ X=v=>m.l+v/o.xmax*iw,Y=v=>m.t+ih-(v-y0)/(o.ymax-y0)*ih;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}">`;
+ for(let v=0;v<=o.xmax;v+=o.xs||1)s+=`<line x1="${X(v)}" y1="${m.t}" x2="${X(v)}" y2="${m.t+ih}" class="gl"/><text x="${X(v)}" y="${m.t+ih+16}" class="tk" text-anchor="middle">${v}</text>`;
+ for(let v=y0;v<=o.ymax;v+=o.ys||1)s+=`<line x1="${m.l}" y1="${Y(v)}" x2="${m.l+iw}" y2="${Y(v)}" class="gl"/><text x="${m.l-8}" y="${Y(v)+4}" class="tk" text-anchor="end">${v}</text>`;
+ s+=`<text x="${m.l+iw/2}" y="${H-6}" class="al" text-anchor="middle">${o.xl}</text><text transform="translate(13 ${m.t+ih/2}) rotate(-90)" class="al" text-anchor="middle">${o.yl}</text>`;
+ return s+fn(X,Y,{iw,ih,m})+'</svg>';
 }
+const near=(P,q)=>P.map((p,i)=>({...p,i,d:Math.hypot(p.x-q[0],p.y-q[1])})).sort((a,b)=>a.d-b.d||a.i-b.i);
 
-<span class="code-keyword">print</span>(<span class="code-str">"전체 지역 정보:"</span>, district)
-<span class="code-keyword">print</span>(<span class="code-str">"지역 이름:"</span>, district[<span class="code-str">"name"</span>])
-<span class="code-keyword">print</span>(<span class="code-str">"인구:"</span>, district[<span class="code-str">"population"</span>])
-<span class="code-keyword">print</span>(<span class="code-str">"정보 항목 수:"</span>, len(district))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>키: 값</b> : name은 키이고 한솔동은 값입니다. 문자열 키는 따옴표로 표시합니다.<br>
-                        • <code>district["population"]</code> : 인덱스 대신 키를 사용해 인구 18000을 가져옵니다.<br>
-                        • <code>len(district)</code> : 키와 값의 쌍을 세므로 결과는 3입니다. 같은 키를 중복 작성하면 뒤의 값이 앞의 값을 덮어씁니다.
-                    </div>
+// 2차시: 분류 vs 회귀
+const D3=[[1,40],[2,55],[4,72],[5,84]];
+$('#g3a').innerHTML=plot({w:420,h:330,xmax:6,ymin:30,ymax:100,ys:10,xl:'공부시간(시간)',yl:'점수',alt:'분류 그래프'},(X,Y,g)=>{
+ let s=`<rect x="${g.m.l}" y="${g.m.t}" width="${g.iw}" height="${Y(60)-g.m.t}" fill="#1f9d5522"/><rect x="${g.m.l}" y="${Y(60)}" width="${g.iw}" height="${g.m.t+g.ih-Y(60)}" fill="#e5484d22"/><line x1="${g.m.l}" x2="${g.m.l+g.iw}" y1="${Y(60)}" y2="${Y(60)}" stroke="#555" stroke-dasharray="5 4"/><text x="${g.m.l+6}" y="${Y(60)-6}" class="tk">기준 60점</text>`;
+ D3.forEach(([h,sc])=>{const ok=sc>=60;s+=dot(X(h),Y(sc),ok?COL.P:COL.F,8)+lab(X(h),Y(sc),ok?'PASS':'FAIL')});return s;});
+$('#g3b').innerHTML=plot({w:420,h:330,xmax:6,ymin:30,ymax:100,ys:10,xl:'공부시간(시간)',yl:'점수',alt:'회귀 그래프'},(X,Y)=>{
+ let s='';D3.forEach(([h,sc])=>{s+=dot(X(h),Y(sc),COL.B,8)+lab(X(h),Y(sc),sc+'점')});return s;});
 
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🛡️ [2차시] 안전한 조회와 키 존재 확인</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 자료마다 모든 항목이 들어 있는 것은 아닙니다. 존재하지 않는 키를 대괄호로 조회하면 KeyError가 발생합니다. get은 키가 없을 때 사용할 기본값을 지정할 수 있고 in은 키의 존재 여부를 확인합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>district = {<span class="code-str">"name"</span>: <span class="code-str">"한솔동"</span>, <span class="code-str">"population"</span>: <span class="code-num">18000</span>}
+// 3차시: 거리 삼각형 + K 조절 위젯
+$('#g4a').innerHTML=plot({u:34,xmax:8,ymax:10,xl:'공부시간',yl:'문제풀이 수',alt:'두 점 사이의 거리'},(X,Y)=>
+ `<polygon points="${X(1)},${Y(2)} ${X(4)},${Y(2)} ${X(4)},${Y(6)}" fill="#2f6fdd18"/><line x1="${X(1)}" y1="${Y(2)}" x2="${X(4)}" y2="${Y(6)}" stroke="#2f6fdd" stroke-width="3"/><line x1="${X(1)}" y1="${Y(2)}" x2="${X(4)}" y2="${Y(2)}" stroke="#555" stroke-dasharray="4 3"/><line x1="${X(4)}" y1="${Y(2)}" x2="${X(4)}" y2="${Y(6)}" stroke="#555" stroke-dasharray="4 3"/><text x="${X(2.5)}" y="${Y(2)+18}" text-anchor="middle" class="pl">4 − 1 = 3</text><text x="${X(4)+8}" y="${Y(4)}" class="pl">6 − 2 = 4</text><text x="${X(2.2)-18}" y="${Y(4.3)}" class="pl" fill="#2f6fdd">거리 = 5</text>`+dot(X(1),Y(2),COL.F,8)+lab(X(1),Y(2),'A(1, 2)')+star(X(4),Y(6),14,'#f5a300')+`<text x="${X(4)+16}" y="${Y(6)-6}" class="pl">새 학생(4, 6)</text>`);
 
-<span class="code-keyword">print</span>(<span class="code-str">"지역:"</span>, district.get(<span class="code-str">"name"</span>))
-<span class="code-keyword">print</span>(<span class="code-str">"면적:"</span>, district.get(<span class="code-str">"area"</span>, <span class="code-str">"미조사"</span>))
-<span class="code-keyword">print</span>(<span class="code-str">"별도 기본값이 없을 때:"</span>, district.get(<span class="code-str">"school"</span>))
-
-<span class="code-keyword">if</span> <span class="code-str">"population"</span> <span class="code-keyword">in</span> district:
-    <span class="code-keyword">print</span>(<span class="code-str">"인구 자료가 있습니다."</span>)
-
-<span class="code-keyword">print</span>(<span class="code-str">"한솔동이 키인가요?"</span>, <span class="code-str">"한솔동"</span> <span class="code-keyword">in</span> district)
-<span class="code-keyword">print</span>(<span class="code-str">"한솔동이 값인가요?"</span>, <span class="code-str">"한솔동"</span> <span class="code-keyword">in</span> district.values())</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>get(키, 기본값)</code> : area가 없으므로 미조사를 반환합니다. 기본값을 생략한 없는 키의 결과는 None입니다.<br>
-                        • <code>in district</code> : 값이 아니라 키를 검사합니다. population은 키이므로 조건이 참입니다.<br>
-                        • <code>values()</code> : 딕셔너리에 담긴 값들을 살펴봅니다. 한솔동이 값으로 있는지 확인하면 True가 나옵니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📝 [3차시] 항목 추가와 값 수정</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 딕셔너리의 키에 값을 대입하면 새 키는 추가되고 기존 키는 수정됩니다. 여러 항목을 한 번에 반영하려면 update를 사용합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>district = {<span class="code-str">"name"</span>: <span class="code-str">"한솔동"</span>, <span class="code-str">"population"</span>: <span class="code-num">18000</span>}
-
-district[<span class="code-str">"year"</span>] = <span class="code-num">2025</span>
-district[<span class="code-str">"population"</span>] = <span class="code-num">18500</span>
-<span class="code-keyword">print</span>(<span class="code-str">"추가와 수정:"</span>, district)
-
-district.update({<span class="code-str">"population"</span>: <span class="code-num">19000</span>, <span class="code-str">"schools"</span>: <span class="code-num">4</span>})
-<span class="code-keyword">print</span>(<span class="code-str">"여러 항목 반영:"</span>, district)
-<span class="code-keyword">print</span>(<span class="code-str">"최종 인구:"</span>, district[<span class="code-str">"population"</span>])
-<span class="code-keyword">print</span>(<span class="code-str">"전체 항목 수:"</span>, len(district))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>새 키에 대입</b> : year는 없던 키이므로 새 항목이 생깁니다. 키의 순서는 삽입 순서를 따릅니다.<br>
-                        • <b>기존 키에 대입</b> : population의 값이 바뀔 뿐 같은 이름의 항목이 추가되지는 않습니다.<br>
-                        • <code>update</code> : 기존 population은 19000으로 바꾸고 schools는 새로 추가합니다. 최종 항목 수는 4입니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🧹 [4차시] 항목 삭제와 기본값 등록</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 불필요한 항목을 없앨 때 pop은 삭제한 값을 돌려주고 del은 지정한 항목을 삭제합니다. 반대로 setdefault는 키가 없을 때만 기본값을 등록합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>record = {<span class="code-str">"brand"</span>: <span class="code-str">"세종우유"</span>, <span class="code-str">"score"</span>: <span class="code-num">85</span>, <span class="code-str">"memo"</span>: <span class="code-str">"임시"</span>}
-
-removed = record.pop(<span class="code-str">"memo"</span>, <span class="code-str">"없음"</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"삭제한 메모:"</span>, removed)
-<span class="code-keyword">print</span>(<span class="code-str">"없는 항목 삭제:"</span>, record.pop(<span class="code-str">"phone"</span>, <span class="code-str">"없음"</span>))
-
-record.setdefault(<span class="code-str">"responses"</span>, <span class="code-num">0</span>)
-record.setdefault(<span class="code-str">"score"</span>, <span class="code-num">0</span>)
-
-<span class="code-keyword">del</span> record[<span class="code-str">"brand"</span>]
-<span class="code-keyword">print</span>(<span class="code-str">"정리한 자료:"</span>, record)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>pop(키, 기본값)</code> : memo를 삭제하면서 임시를 반환합니다. 없는 phone은 기본값 없음을 반환하므로 오류가 나지 않습니다.<br>
-                        • <code>setdefault</code> : responses가 없어서 0을 저장합니다. score는 이미 있으므로 85를 유지합니다.<br>
-                        • <code>del record["brand"]</code> : brand 항목을 삭제합니다. 없는 키를 del로 삭제하면 오류가 납니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔄 [5차시] keys, values, items와 반복문</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 여러 지역을 한 번에 살펴보려면 딕셔너리의 키와 값을 순회해야 합니다. keys는 키, values는 값, items는 키와 값의 쌍을 제공합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>populations = {<span class="code-str">"한솔동"</span>: <span class="code-num">18000</span>, <span class="code-str">"보람동"</span>: <span class="code-num">32000</span>, <span class="code-str">"새롬동"</span>: <span class="code-num">25000</span>}
-
-<span class="code-keyword">print</span>(<span class="code-str">"지역 목록:"</span>, list(populations.keys()))
-<span class="code-keyword">print</span>(<span class="code-str">"인구 목록:"</span>, list(populations.values()))
-
-total = <span class="code-num">0</span>
-<span class="code-keyword">for</span> name, population <span class="code-keyword">in</span> populations.items():
-    <span class="code-keyword">print</span>(name, <span class="code-str">":"</span>, population, <span class="code-str">"명"</span>)
-    total = total + population
-
-<span class="code-keyword">print</span>(<span class="code-str">"전체 인구:"</span>, total)
-<span class="code-keyword">print</span>(<span class="code-str">"내장 함수 합계:"</span>, sum(populations.values()))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>keys</code>와 <code>values</code> : 키 또는 값만 골라 볼 수 있습니다. list로 변환하면 리스트 형태로 출력됩니다.<br>
-                        • <code>for name, population in populations.items():</code> : 각 쌍의 키를 name에, 값을 population에 나누어 저장합니다.<br>
-                        • <b>합계 계산</b> : 세 지역의 합계는 75,000입니다. 딕셔너리를 직접 반복하면 기본적으로 키가 나온다는 점에 주의합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📈 [6차시] get을 활용한 빈도 집계</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 같은 응답이 몇 번 나왔는지 집계할 때 딕셔너리가 유용합니다. 응답 내용을 키로 삼고 횟수를 값으로 저장합니다. 처음 나온 응답은 0에서 시작하고 이미 나온 응답은 기존 횟수에 1을 더하는 방식으로 선호 브랜드를 집계합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>responses = [<span class="code-str">"세종우유"</span>, <span class="code-str">"한솔제과"</span>, <span class="code-str">"세종우유"</span>, <span class="code-str">"세종푸드"</span>, <span class="code-str">"한솔제과"</span>, <span class="code-str">"세종우유"</span>]
-counts = {}
-
-<span class="code-keyword">for</span> brand <span class="code-keyword">in</span> responses:
-    counts[brand] = counts.get(brand, <span class="code-num">0</span>) + <span class="code-num">1</span>
-
-<span class="code-keyword">print</span>(<span class="code-str">"브랜드별 응답 수:"</span>, counts)
-
-<span class="code-keyword">for</span> brand, count <span class="code-keyword">in</span> counts.items():
-    ratio = count / len(responses) * <span class="code-num">100</span>
-    <span class="code-keyword">print</span>(brand, count, <span class="code-str">"명"</span>, round(ratio, <span class="code-num">1</span>), <span class="code-str">"%"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>빈 딕셔너리</b> : 집계를 시작하기 전에는 어떤 브랜드가 나올지 몰라도 됩니다. 발견한 브랜드를 차례로 추가합니다.<br>
-                        • <code>get(brand, 0) + 1</code> : 처음 나온 브랜드는 0+1, 다시 나온 브랜드는 기존 횟수 + 1이 저장됩니다.<br>
-                        • <b>빈도와 비율</b> : 전체 응답 수 6으로 나누어 비율을 구합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🗂️ [7차시] 중첩 딕셔너리로 지역 정보 관리</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 지역마다 인구와 면적을 함께 저장하려면 값 자리에 또 다른 딕셔너리를 넣을 수 있습니다. 바깥쪽 키는 지역을, 안쪽 키는 정보 항목을 구분합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code>districts = {
-    <span class="code-str">"한솔동"</span>: {<span class="code-str">"population"</span>: <span class="code-num">18000</span>, <span class="code-str">"area"</span>: <span class="code-num">2.8</span>},
-    <span class="code-str">"보람동"</span>: {<span class="code-str">"population"</span>: <span class="code-num">32000</span>, <span class="code-str">"area"</span>: <span class="code-num">3.5</span>}
+function knn(id,P,q0,Ks,xm,ym){
+ const el=$('#'+id),U=34,ML=48,MT=16;let q=[...q0],K=Ks[1];
+ el.innerHTML=`<div class="ks"><b>이웃 수 K</b>${Ks.map(k=>`<button data-k="${k}">${k}</button>`).join('')}<span class="hint">그래프를 클릭하면 새 학생이 이동합니다</span></div><div class="kg"><div class="kp"></div><div class="kr"></div></div>`;
+ const kp=el.querySelector('.kp'),kr=el.querySelector('.kr');
+ function draw(){
+  const d=near(P,q),nb=d.slice(0,K),np=nb.filter(p=>p.c=='P').length,nf=K-np,res=np>nf?'PASS':'FAIL',mx=d[d.length-1].d;
+  el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==K));
+  kp.innerHTML=plot({u:U,xmax:xm,ymax:ym,xl:'공부시간',yl:'문제풀이 수',alt:'KNN 직접 해 보기 그래프'},(X,Y)=>{
+   let s=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${nb[K-1].d*U}" class="rg"/>`;
+   nb.forEach(p=>s+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(p.x)}" y2="${Y(p.y)}" class="nl"/>`);
+   P.forEach((p,i)=>{const sel=nb.some(n=>n.i==i);s+=dot(X(p.x),Y(p.y),COL[p.c],sel?10:7,sel?'#1d2b53':null)+lab(X(p.x),Y(p.y),p.n)});
+   return s+star(X(q[0]),Y(q[1]),14,'#f5a300');});
+  kr.innerHTML=`<div class="hint" style="margin-bottom:6px">새 학생 ★ 위치 (${q[0]}, ${q[1]}) — 가까운 순서</div>`+d.map((p,r)=>`<div class="br${r<K?' sel':''}"><span>${p.n}</span><span class="bb"><i style="width:${p.d/mx*100}%;background:${COL[p.c]}"></i></span><span>${p.d.toFixed(2)}</span></div>`).join('')+`<div class="vote"><span class="vp">PASS ${np}명</span><span class="vf">FAIL ${nf}명</span><span class="res ${res}">예측: ${res}</span></div>`;
+ }
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=+b.dataset.k;draw()});
+ kp.onclick=e=>{const s=kp.querySelector('svg'),r=s.getBoundingClientRect(),vb=s.viewBox.baseVal,
+  px=(e.clientX-r.left)*vb.width/r.width,py=(e.clientY-r.top)*vb.height/r.height,
+  x=(px-ML)/U,y=ym-(py-MT)/U;if(x<0||y<0||x>xm||y>ym)return;q=[Math.round(x*2)/2,Math.round(y*2)/2];draw();};
+ draw();
 }
+const P4=[['A',1,2,'F'],['B',2,3,'F'],['C',2,5,'F'],['D',4,7,'P'],['E',5,8,'P'],['F',6,9,'P']].map(([n,x,y,c])=>({n,x,y,c}));
+const P5=[['A',1,2,'F'],['B',1,4,'F'],['C',2,3,'F'],['D',2,5,'F'],['E',4,7,'P'],['F',4,9,'P'],['G',5,8,'P'],['H',6,10,'P']].map(([n,x,y,c])=>({n,x,y,c}));
+knn('k4',P4,[4,6],[1,3,5],8,10);
+knn('k5',P5,[4,6],[1,3,5],8,11);
 
-<span class="code-keyword">print</span>(<span class="code-str">"한솔동 인구:"</span>, districts[<span class="code-str">"한솔동"</span>][<span class="code-str">"population"</span>])
+// 4차시: 새 학생 예측 그래프 (K=3)
+$('#g5').innerHTML=plot({u:34,xmax:8,ymax:11,xl:'공부시간',yl:'문제풀이 수',alt:'새 학생의 KNN 예측 결과'},(X,Y)=>{
+ let s='';const Q=[[4,6]],R=Q.map(q=>{const nb=near(P5,q).slice(0,3);return{q,nb,pass:nb.filter(p=>p.c=='P').length>=2}});
+ R.forEach(r=>r.nb.forEach(p=>s+=`<line x1="${X(r.q[0])}" y1="${Y(r.q[1])}" x2="${X(p.x)}" y2="${Y(p.y)}" class="nl"/>`));
+ P5.forEach(p=>s+=dot(X(p.x),Y(p.y),COL[p.c],7)+lab(X(p.x),Y(p.y),p.n));
+ R.forEach((r,i)=>{const c=r.pass?COL.P:COL.F;s+=star(X(r.q[0]),Y(r.q[1]),16,c)+`<text x="${X(r.q[0])+16}" y="${Y(r.q[1])+5}" class="pl" fill="${c}">새 학생 ${r.pass?'PASS':'FAIL'}</text>`});return s;});
 
-districts[<span class="code-str">"한솔동"</span>][<span class="code-str">"population"</span>] = <span class="code-num">18500</span>
+// 1차시: 분류/회귀/군집 미니 그래프
+const A1=[[2,7],[3,8],[2.5,5.5],[4,7.5]],B1=[[7,3],[8,4.5],[6.5,2],[8.5,2.5]],R1=[[1,2],[2,3.2],[3,3.8],[4,5.5],[5,6],[6,7.4],[7,8]];
+const mini=t=>plot({w:300,h:240,xmax:10,ymax:10,xs:2,ys:2,xl:t=='r'?'입력 x':'특성 1',yl:t=='r'?'정답 y':'특성 2',alt:'예시 그래프'},(X,Y)=>{let s='';
+ if(t=='c'){s+=`<line x1="${X(4.3)}" y1="${Y(.5)}" x2="${X(5.8)}" y2="${Y(9.5)}" stroke="#555" stroke-width="2.5" stroke-dasharray="6 4"/>`;A1.forEach(p=>s+=dot(X(p[0]),Y(p[1]),COL.B,7));B1.forEach(p=>s+=dot(X(p[0]),Y(p[1]),COL.F,7));s+=`<text x="${X(.6)}" y="${Y(9.4)}" class="pl" fill="${COL.B}">A 그룹</text><text x="${X(6.8)}" y="${Y(.9)}" class="pl" fill="${COL.F}">B 그룹</text>`}
+ if(t=='r'){s+=`<line x1="${X(0)}" y1="${Y(1.2)}" x2="${X(9)}" y2="${Y(9.3)}" stroke="#f5a300" stroke-width="3"/>`;R1.forEach(p=>s+=dot(X(p[0]),Y(p[1]),COL.B,7));s+=`<text x="${X(.4)}" y="${Y(9.2)}" class="pl" fill="#b87800">예측 직선 y=wx+b</text>`}
+ if(t=='u'){[[3,6.9],[7.5,2.9]].forEach(c=>s+=`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="${X(2.3)-X(0)}" class="rg"/>`);[[2,7],[3,8],[2.5,5.8],[4,7],[7,3],[8,4],[6.5,2],[8.5,2.5]].forEach(p=>s+=dot(X(p[0]),Y(p[1]),'#8a94ad',7));s+=`<text x="${X(.6)}" y="${Y(9.6)}" class="pl">묶음 1</text><text x="${X(6.8)}" y="${Y(.7)}" class="pl">묶음 2</text>`}
+ return s});
+$('#g1a').innerHTML=mini('c');$('#g1b').innerHTML=mini('r');$('#g1c').innerHTML=mini('u');
+// 5차시: 선형회귀 직선 맞추기 + 새 점수 예측
+const H6=[1,2,2,3,4,5,6],S6=[40,42,55,60,72,78,88],mx6=H6.reduce((a,b)=>a+b)/7,my6=S6.reduce((a,b)=>a+b)/7,BW=H6.reduce((a,h,i)=>a+(h-mx6)*(S6[i]-my6),0)/H6.reduce((a,h)=>a+(h-mx6)**2,0),BB=my6-BW*mx6;
+let eh=true;
+function r6(){const w=+$('#sw').value,b=+$('#sb').value,xp=+$('#sx').value,yh=w*xp+b;$('#vw').textContent=w.toFixed(1);$('#vb').textContent=b.toFixed(1);$('#vx').textContent=xp.toFixed(1)+'h';
+ $('#g6').innerHTML=plot({w:600,h:420,xmax:7,ymin:0,ymax:100,ys:20,xl:'하루 공부 시간 x (시간)',yl:'시험 점수 y (점)',alt:'선형회귀 직선 맞추기와 예측'},(X,Y,g)=>{
+  let s=`<clipPath id="c6"><rect x="${g.m.l}" y="${g.m.t}" width="${g.iw}" height="${g.ih}"/></clipPath><g clip-path="url(#c6)"><line x1="${X(0)}" y1="${Y(b)}" x2="${X(7)}" y2="${Y(w*7+b)}" stroke="#2f6fdd" stroke-width="3.5"/></g><rect x="${g.m.l}" y="${g.m.t}" width="${g.iw}" height="${g.ih}" fill="none" stroke="#1d2b53" stroke-width="2"/>`;if(b>=0&&b<=100)s+=`<circle cx="${X(0)}" cy="${Y(b)}" r="7" fill="#fff" stroke="#2f6fdd" stroke-width="3"/><text x="${X(0)+12}" y="${Y(b)+18}" class="pl" fill="#2f6fdd">절편 b = ${b.toFixed(1)}</text>`;
+  H6.forEach((h,i)=>{const yp=Math.min(100,Math.max(0,w*h+b));if(eh)s+=`<line x1="${X(h)}" y1="${Y(S6[i])}" x2="${X(h)}" y2="${Y(yp)}" stroke="#e5484d" stroke-width="2" stroke-dasharray="4 3"/>`;s+=dot(X(h),Y(S6[i]),'#1d2b53',7)});
+  if(yh>=0&&yh<=100){const r=xp>5;s+=`<line x1="${g.m.l}" y1="${Y(yh)}" x2="${X(xp)}" y2="${Y(yh)}" stroke="#8a94ad" stroke-dasharray="4 4"/><line x1="${X(xp)}" y1="${Y(yh)}" x2="${X(xp)}" y2="${g.m.t+g.ih}" stroke="#8a94ad" stroke-dasharray="4 4"/>`+dot(X(xp),Y(yh),'#f5a300',11,'#1d2b53')+`<text x="${X(xp)+(r?-16:16)}" y="${Y(yh)-12}" class="pl" text-anchor="${r?'end':'start'}">예측: ${yh.toFixed(1)}점</text>`}
+  return s});
+ const sse=H6.reduce((a,h,i)=>a+(S6[i]-(w*h+b))**2,0),sst=S6.reduce((a,v)=>a+(v-my6)**2,0);
+ const mse=sse/7,best=H6.reduce((a,h,i)=>a+(S6[i]-(BW*h+BB))**2,0)/7,pct=Math.min(100,Math.sqrt((mse-best)/400)*100),ok=mse-best<1;
+ $('#mbar').style.width=Math.max(4,pct)+'%';$('#mbar').style.background=ok?'var(--pass)':mse-best<30?'var(--star)':'var(--fail)';
+ $('#mtxt').textContent='지금 MSE = '+mse.toFixed(1)+'  (최적 '+best.toFixed(1)+')';
+ $('#fb').innerHTML=ok?'🎉 최적 직선과 거의 같아요!':mse-best<30?'👍 거의 다 왔어요. 조금만 더 조절해 보세요.':(w*3.3+b<62?'⬆ 직선이 점들보다 아래에 있어요. w나 b를 키워 보세요.':'⬇ 직선이 점들보다 위에 있어요. w나 b를 줄여 보세요.');$('#fb').style.color=ok?'var(--pass)':'var(--ink)';
+ $('#sm').textContent=`y = ${w.toFixed(1)}x + ${b.toFixed(1)} · MSE = ${(sse/7).toFixed(1)} · R² = ${(1-sse/sst).toFixed(2)} · model.predict([[${xp.toFixed(1)}]]) → ${yh.toFixed(1)}점`}
+['sw','sb','sx'].forEach(i=>$('#'+i).oninput=r6);
+$('#best').onclick=()=>{$('#sw').value=BW.toFixed(2);$('#sb').value=BB.toFixed(2);r6()};
+$('#eb').onclick=()=>{eh=!eh;$('#eb').textContent=eh?'오차선 숨기기':'오차선 보이기';r6()};
+r6();
 
-<span class="code-keyword">for</span> name, info <span class="code-keyword">in</span> districts.items():
-    density = info[<span class="code-str">"population"</span>] / info[<span class="code-str">"area"</span>]
-    <span class="code-keyword">print</span>(name, <span class="code-str">"인구 밀도:"</span>, round(density, <span class="code-num">1</span>), <span class="code-str">"명/km²"</span>)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>키를 두 번 사용</b> : districts["한솔동"]은 안쪽 딕셔너리이며 여기에 ["population"]을 붙여 숫자를 얻습니다.<br>
-                        • <b>안쪽 값 수정</b> : 한솔동의 인구만 18500으로 바꿉니다. 보람동의 자료에는 영향을 주지 않습니다.<br>
-                        • <b>밀도 계산</b> : 인구를 면적으로 나눕니다. 
-                    </div>
-                `
-            },
-            
-            // [05. 데이터 분석]
-            lesson5: {
-                title: "05. 데이터 분석",
-                icon: "📊",
-                html: `
-                    <h1 class="article-title">pandas를 활용한 데이터 분석</h1>
-                    <div class="article-intro">
-                        데이터 전처리부터 요약 통계, 그룹화, 데이터 병합 및 시각화까지 파이썬 데이터 분석의 핵심 도구인 pandas의 실전 활용법을 학습합니다.
-                    </div>
 
-                    <h1 class="chapter-h1">📊 [1차시] Series와 DataFrame 만들기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> pandas는 행과 열로 구성된 표 데이터를 다루는 파이썬 라이브러리입니다. Series는 이름표가 있는 1차원 자료이고 DataFrame은 여러 열로 이루어진 표입니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
 
-scores = pd.Series([<span class="code-num">82</span>, <span class="code-num">75</span>, <span class="code-num">90</span>], name=<span class="code-str">"score"</span>)
-data = {
-    <span class="code-str">"brand"</span>: [<span class="code-str">"세종우유"</span>, <span class="code-str">"한솔제과"</span>, <span class="code-str">"세종푸드"</span>],
-    <span class="code-str">"score"</span>: [<span class="code-num">82</span>, <span class="code-num">75</span>, <span class="code-num">90</span>],
-    <span class="code-str">"responses"</span>: [<span class="code-num">20</span>, <span class="code-num">18</span>, <span class="code-num">25</span>]
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const INK='#1d2b53',GRAY='#9aa5bd',CL=['#2f6fdd','#f5a300','#1f9d55','#e5484d','#8b5cf6','#0f8b8d','#d6409f'];
+const toSvg=(svg,e)=>{const s=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(e.clientX-s.left)*vb.width/s.width,(e.clientY-s.top)*vb.height/s.height]};
+const ML=46,MT=14;
+// pl(): 수학 좌표 격자(원점 왼쪽 아래, 0~10). fn(X,Y)로 도형 추가
+function pl(o,fn){
+ const w=o.w||400,X=v=>ML+v*w/10,Y=v=>MT+w-v*w/10,SW=ML+w+14,SH=MT+w+42;
+ let s=`<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${o.alt}"${o.click?' class="click"':''}><rect x="${ML}" y="${MT}" width="${w}" height="${w}" fill="#fff"/>`;
+ for(let v=0;v<=10;v+=2)s+=`<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(10)}" class="gl"/><line x1="${X(0)}" y1="${Y(v)}" x2="${X(10)}" y2="${Y(v)}" class="gl"/><text x="${X(v)}" y="${Y(0)+16}" class="tk" text-anchor="middle">${v}</text><text x="${ML-7}" y="${Y(v)+4}" class="tk" text-anchor="end">${v}</text>`;
+ s+=`<rect x="${ML}" y="${MT}" width="${w}" height="${w}" fill="none" stroke="${INK}" stroke-width="2"/><text x="${X(5)}" y="${SH-6}" class="al" text-anchor="middle">운동 시간 (시간)</text><text transform="translate(13 ${Y(5)}) rotate(-90)" class="al" text-anchor="middle">독서 시간 (시간)</text>`;
+ return s+fn(X,Y)+'</svg>';
 }
-df = pd.DataFrame(data)
+const dia=(x,y,c,n,r=12)=>`<path d="M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}z" fill="${c}" stroke="${INK}" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff">${n}</text>`;
 
-<span class="code-keyword">print</span>(<span class="code-str">"한 열의 자료:"</span>)
-<span class="code-keyword">print</span>(scores)
-<span class="code-keyword">print</span>(<span class="code-str">"전체 표:"</span>)
-<span class="code-keyword">print</span>(df)
-<span class="code-keyword">print</span>(<span class="code-str">"행과 열의 개수:"</span>, df.shape)</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>import pandas as pd</code> : pandas를 pd라는 짧은 이름으로 사용합니다.<br>
-                        • <code>pd.DataFrame(data)</code> : 딕셔너리의 키는 열 이름이 되고 각 리스트는 열의 값이 됩니다.<br>
-                        • <code>df.shape</code> : (3, 3)은 3행 3열이라는 뜻입니다. 왼쪽의 기본 인덱스 0, 1, 2는 별도 데이터 열이 아닙니다.
-                    </div>
+// ---- 데이터: 세 무리로 모인 30명 (항상 같은 점이 나오도록 고정) ----
+function rng(s){return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+const R0=rng(11),r5=v=>Math.min(9.5,Math.max(.5,Math.round(v*2)/2));
+const PTS=[];[[2.5,7.5],[7.5,7],[5,2.5]].forEach(([a,b])=>{for(let i=0;i<10;i++)PTS.push([r5(a+(R0()+R0()+R0()-1.5)*2),r5(b+(R0()+R0()+R0()-1.5)*2)])});
+const TRUE=PTS.map((_,i)=>Math.floor(i/10));
 
-                    <h1 class="chapter-h1" style="margin-top: 50px;">💾 [2차시] CSV 파일 저장과 불러오기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> CSV는 쉼표로 열을 구분하는 텍스트 파일 형식입니다. pandas의 read_csv로 파일을 표로 읽고 to_csv로 분석 결과를 저장할 수 있습니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+// ---- K-평균 계산 ----
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+const assign=(P,M)=>P.map(p=>{let b=0;M.forEach((m,i)=>{if(d2(p,m)<d2(p,M[b]))b=i});return b});
+const means=(P,A,M)=>M.map((m,i)=>{const q=P.filter((_,j)=>A[j]==i);return q.length?[q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length]:m});
+const inertia=(P,A,M)=>P.reduce((s,p,j)=>s+d2(p,M[A[j]]),0);
+const moved=(M,N)=>M.some((m,i)=>d2(m,N[i])>1e-9);
+function kmeans(P,K,rand){let best=null;
+ for(let t=0;t<25;t++){const idx=P.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  let M=idx.slice(0,K).map(i=>P[i].slice()),A=assign(P,M);
+  for(let it=0;it<50;it++){const N=means(P,A,M),go=moved(M,N);M=N;A=assign(P,M);if(!go)break}
+  const I=inertia(P,A,M);if(!best||I<best.I-1e-9)best={M,A,I}}
+ return best}
 
-sample = pd.DataFrame({
-    <span class="code-str">"brand"</span>: [<span class="code-str">"세종우유"</span>, <span class="code-str">"한솔제과"</span>, <span class="code-str">"세종푸드"</span>],
-    <span class="code-str">"score"</span>: [<span class="code-num">82</span>, <span class="code-num">75</span>, <span class="code-num">90</span>]
-})
-file_name = <span class="code-str">"lesson02_survey.csv"</span>
-sample.to_csv(file_name, index=<span class="code-keyword">False</span>, encoding=<span class="code-str">"utf-8"</span>)
+// 점·중심·연결선 그리기
+function scene(X,Y,P,A,M,o={}){let s='';
+ if(A&&M&&o.lines!==false)P.forEach((p,j)=>{const a=A[j];if(a>=0)s+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(M[a][0])}" y2="${Y(M[a][1])}" stroke="${CL[a]}" stroke-width="${o.lw||1}" ${o.dash?'stroke-dasharray="4 3"':''} opacity="${o.lo||.35}"/>`});
+ if(o.prev)o.prev.forEach((q,i)=>{const m=M[i];if(d2(q,m)>1e-9){const x=X(q[0]),y=Y(q[1]);s+=`<line x1="${x}" y1="${y}" x2="${X(m[0])}" y2="${Y(m[1])}" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/><path d="M${x},${y-10}L${x+10},${y}L${x},${y+10}L${x-10},${y}z" fill="#fff" stroke="${CL[i]}" stroke-width="2" stroke-dasharray="3 2"/>`}});
+ P.forEach((p,j)=>{const a=A?A[j]:-1;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${o.r||7}" fill="${a>=0?CL[a]:GRAY}" stroke="#fff" stroke-width="1.5"/>`});
+ if(M)M.forEach((m,i)=>s+=dia(X(m[0]),Y(m[1]),CL[i],i));
+ return s}
 
-df = pd.read_csv(file_name, encoding=<span class="code-str">"utf-8"</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"읽어 온 자료:"</span>)
-<span class="code-keyword">print</span>(df.head())
-<span class="code-keyword">print</span>(<span class="code-str">"열 이름:"</span>, df.columns)
-<span class="code-keyword">print</span>(<span class="code-str">"행 수:"</span>, len(df))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>to_csv</code>와 <code>index=False</code> : 표를 파일로 저장하면서 행 인덱스를 별도 열로 쓰지 않게 합니다.<br>
-                        • <code>encoding="utf-8"</code> : 한글 CSV의 인코딩을 지정합니다. 실제 파일은 저장된 인코딩에 맞추어 읽어야 합니다.<br>
-                        • <code>read_csv</code>와 경로 : 같은 작업 폴더의 파일을 읽습니다. head()는 기본적으로 처음 5행까지 보여줍니다.
-                    </div>
+// 6차시: 지도학습 vs 비지도학습
+$('#g6a').innerHTML=pl({w:260,alt:'이름표가 있는 데이터'},(X,Y)=>scene(X,Y,PTS,TRUE,null,{r:6})+`<circle cx="${X(6)}" cy="${Y(5.5)}" r="11" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="${X(6)}" y="${Y(5.5)+5}" text-anchor="middle" class="pl">?</text>`);
+$('#g6b').innerHTML=pl({w:260,alt:'이름표가 없는 데이터'},(X,Y)=>scene(X,Y,PTS,null,null,{r:6}));
 
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔍 [3차시] 자료 구조와 기초 통계 확인</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 분석을 시작하기 전에는 행과 열의 크기, 자료형, 누락값 유무를 먼저 살펴야 합니다. info는 열별 자료형과 값이 있는 개수를 보여주고 describe는 숫자 열의 기초 통계를 요약합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+// 6차시: K-평균 한 단계씩
+(function(){const el=$('#k6'),START=[[1.5,1.5],[5,9.5],[9,2]];
+ let P,K=3,M,A,prev,ph,n,done,timer=null;
+ el.innerHTML=`<div class="ks"><b>무리 개수 K</b>${[2,3,4,5].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<span class="hint">K를 바꾸면 중심(◆)을 새로 놓아요.</span></div><div class="kp"></div><div class="lg"><span><i style="background:${GRAY}"></i>친구 한 명</span><span><i class="d" style="background:${CL[0]}"></i>무리의 중심</span></div><div class="btns"><button id="b6a">① 가까운 중심에 묶기</button><button id="b6m">② 중심을 한가운데로 옮기기</button></div><div class="btns"><button id="b6p">▶ 자동으로 끝까지</button><button id="b6r">🎲 중심 다시 놓기</button><button id="b6c">↺ 처음으로</button></div><div class="msg"></div><div class="out"></div><p class="hint" style="text-align:center;margin:6px 0 0">그림 위를 클릭하면 새 친구(점)를 찍을 수 있어요.</p>`;
+ const rnd=()=>Math.round((1+Math.random()*8)*2)/2;
+ function fresh(M0){M=M0||Array.from({length:K},()=>[rnd(),rnd()]);A=null;prev=null;ph=0;n=0;done=false}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function stepA(){A=assign(P,M);prev=null;ph=1;n++}
+ function stepM(){const N=means(P,A,M);if(moved(M,N)){prev=M;M=N;ph=0}else{prev=null;done=true}n++}
+ function draw(){
+  el.querySelector('.kp').innerHTML=pl({click:1,alt:'K-평균 단계별 실습'},(X,Y)=>scene(X,Y,P,A,M,{prev}));
+  const svg=el.querySelector('svg');svg.onclick=e=>{const[a,b]=toSvg(svg,e),x=Math.round((a-ML)/40*2)/2,y=Math.round((MT+400-b)/40*2)/2;if(x<0||y<0||x>10||y>10)return;stop();P.push([x,y]);if(A)A.push(-1);ph=0;done=false;prev=null;draw()};
+  el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==K));
+  const ba=$('#b6a'),bm=$('#b6m');ba.disabled=done||ph!=0||!!timer;bm.disabled=done||ph!=1||!!timer;
+  ba.classList.toggle('next',!ba.disabled);bm.classList.toggle('next',!bm.disabled);
+  $('#b6p').textContent=timer?'⏸ 멈추기':'▶ 자동으로 끝까지';$('#b6p').disabled=done;
+  const m=el.querySelector('.msg');m.classList.toggle('done',done);
+  m.textContent=done?`중심이 더 이상 움직이지 않아요 → 군집 완성! 🎉 (${n}번 눌렀어요)`:ph==0?(n?(A&&A.includes(-1)?'새 친구가 왔어요. ①을 눌러 가까운 중심에 묶어 주세요.':'중심이 옮겨졌어요. 이제 더 가까운 중심이 생긴 점이 있을지 몰라요 → ①을 눌러 다시 묶어요.'):'①을 눌러 모든 점을 가장 가까운 중심(◆)에 묶어 보세요.'):'같은 색끼리 한 무리가 됐어요. ②를 눌러 중심을 무리의 한가운데로 옮겨요.';
+  el.querySelector('.out').textContent=A?M.map((_,i)=>`${i}번 무리: ${A.filter(a=>a==i).length}명`).join(' · '):`점 ${P.length}개 · 아직 무리가 없어요`;
+ }
+ function reset(){stop();P=PTS.map(p=>p.slice());K=3;fresh(START.map(p=>p.slice()));draw()}
+ $('#b6a').onclick=()=>{stepA();draw()};$('#b6m').onclick=()=>{stepM();draw()};
+ $('#b6r').onclick=()=>{stop();fresh();draw()};$('#b6c').onclick=reset;
+ $('#b6p').onclick=()=>{if(timer){stop();draw();return}timer=setInterval(()=>{if($('#l6').hidden||done){stop();draw();return}ph==0?stepA():stepM();if(done)stop();draw()},750);draw()};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{stop();K=+b.dataset.k;fresh();draw()});
+ reset();})();
 
-df = pd.DataFrame({
-    <span class="code-str">"brand"</span>: [<span class="code-str">"A"</span>, <span class="code-str">"B"</span>, <span class="code-str">"C"</span>, <span class="code-str">"D"</span>],
-    <span class="code-str">"score"</span>: [<span class="code-num">80</span>, <span class="code-num">90</span>, <span class="code-keyword">None</span>, <span class="code-num">70</span>],
-    <span class="code-str">"responses"</span>: [<span class="code-num">20</span>, <span class="code-num">30</span>, <span class="code-num">10</span>, <span class="code-num">20</span>]
-})
+// 7차시: inertia 그림
+(function(){const P=[[2,6.5],[4.5,8.5],[7,7],[3.5,3],[7,3.5]],M=means(P,P.map(()=>0),[[0,0]]),A=P.map(()=>0);
+ $('#g7a').innerHTML=pl({w:260,alt:'점에서 중심까지의 거리'},(X,Y)=>scene(X,Y,P,A,M,{lw:2.2,lo:.9,dash:1,r:8})+P.map(p=>{const d=Math.sqrt(d2(p,M[0])),ux=(p[0]-M[0][0])/d,uy=(p[1]-M[0][1])/d;return`<text x="${X(p[0])+ux*24}" y="${Y(p[1])-uy*20+4}" text-anchor="middle" class="tk" style="font-size:13px;font-weight:700;fill:${INK}">${d.toFixed(1)}</text>`}).join(''));})();
 
-<span class="code-keyword">print</span>(<span class="code-str">"자료 일부:"</span>)
-<span class="code-keyword">print</span>(df.head(<span class="code-num">3</span>))
-<span class="code-keyword">print</span>(<span class="code-str">"크기:"</span>, df.shape)
-
-df.info()
-
-<span class="code-keyword">print</span>(<span class="code-str">"숫자 열 통계:"</span>)
-<span class="code-keyword">print</span>(df.describe())
-<span class="code-keyword">print</span>(<span class="code-str">"열별 누락값 수:"</span>)
-<span class="code-keyword">print</span>(df.isna().sum())</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>df.info()</code> : 자료형과 Non-Null Count를 확인합니다.<br>
-                        • <code>describe()</code> : count, mean, std, min, 사분위수, max를 보여줍니다. score의 유효 개수는 3이고 평균은 80입니다.<br>
-                        • <code>isna().sum()</code> : 누락 여부를 True/False로 표시한 뒤 열별로 합산합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🎯 [4차시] 열 선택과 loc iloc 이해하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> DataFrame에서 필요한 부분을 고를 때는 이름표로 선택하는 loc와 정수 위치로 선택하는 iloc를 구분해야 합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
-
-df = pd.DataFrame({
-    <span class="code-str">"brand"</span>: [<span class="code-str">"세종우유"</span>, <span class="code-str">"한솔제과"</span>, <span class="code-str">"세종푸드"</span>],
-    <span class="code-str">"score"</span>: [<span class="code-num">82</span>, <span class="code-num">75</span>, <span class="code-num">90</span>],
-    <span class="code-str">"responses"</span>: [<span class="code-num">20</span>, <span class="code-num">18</span>, <span class="code-num">25</span>]
-}, index=[<span class="code-str">"a"</span>, <span class="code-str">"b"</span>, <span class="code-str">"c"</span>])
-
-<span class="code-keyword">print</span>(df[<span class="code-str">"score"</span>])
-<span class="code-keyword">print</span>(df[[<span class="code-str">"brand"</span>, <span class="code-str">"score"</span>]])
-
-<span class="code-keyword">print</span>(<span class="code-str">"이름표로 선택:"</span>)
-<span class="code-keyword">print</span>(df.loc[<span class="code-str">"a"</span>:<span class="code-str">"b"</span>, [<span class="code-str">"brand"</span>, <span class="code-str">"score"</span>]])
-
-<span class="code-keyword">print</span>(<span class="code-str">"위치로 선택:"</span>)
-<span class="code-keyword">print</span>(df.iloc[<span class="code-num">0</span>:<span class="code-num">2</span>, <span class="code-num">0</span>:<span class="code-num">2</span>])</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>한 겹과 두 겹 대괄호</b> : df["score"]는 Series입니다. 여러 열 이름을 리스트로 전달한 df[["brand", "score"]]는 DataFrame입니다.<br>
-                        • <code>loc["a":"b"]</code> : 이름표 범위의 끝 b를 포함합니다. 첫 두 행의 지정한 열을 선택합니다.<br>
-                        • <code>iloc[0:2, 0:2]</code> : 정수 위치의 끝 2는 제외합니다. 앞의 범위는 행, 뒤의 범위는 열입니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">⚡ [5차시] 조건 필터링과 정렬</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 분석 질문을 조건식으로 바꾸면 관심 있는 행만 추출할 수 있습니다. pandas의 여러 조건은 and 대신 & 또는 |로 결합하고 각 조건을 괄호로 감쌉니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
-
-df = pd.DataFrame({
-    <span class="code-str">"brand"</span>: [<span class="code-str">"A"</span>, <span class="code-str">"B"</span>, <span class="code-str">"C"</span>, <span class="code-str">"D"</span>],
-    <span class="code-str">"score"</span>: [<span class="code-num">85</span>, <span class="code-num">72</span>, <span class="code-num">90</span>, <span class="code-num">88</span>],
-    <span class="code-str">"responses"</span>: [<span class="code-num">25</span>, <span class="code-num">30</span>, <span class="code-num">12</span>, <span class="code-num">22</span>]
-})
-
-condition = (df[<span class="code-str">"score"</span>] >= <span class="code-num">80</span>) & (df[<span class="code-str">"responses"</span>] >= <span class="code-num">20</span>)
-selected = df.loc[condition, [<span class="code-str">"brand"</span>, <span class="code-str">"score"</span>, <span class="code-str">"responses"</span>]]
-ranked = selected.sort_values(<span class="code-str">"score"</span>, ascending=<span class="code-keyword">False</span>)
-
-<span class="code-keyword">print</span>(<span class="code-str">"조건에 맞는 행:"</span>)
-<span class="code-keyword">print</span>(ranked)
-<span class="code-keyword">print</span>(<span class="code-str">"선택한 행수:"</span>, len(ranked))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>조건식의 결과</b> : 각 행마다 참과 거짓이 담긴 Series를 만듭니다. &는 두 조건이 모두 참인 행을 고릅니다.<br>
-                        • <code>loc</code>로 필터링: 85점·25명인 A와 88점 22명인 D가 선택됩니다.<br>
-                        • <code>sort_values</code> : ascending=False는 내림차순입니다. 원래 df를 직접 바꾸지 않습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🧹 [6차시] 자료형 변환과 결측·중복 처리</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 실제 자료에는 숫자처럼 보이는 문자열, 잘못 입력한 값, 누락값, 중복 행이 섞여 있을 수 있습니다. 숫자로 변환할 수 없는 값을 결측으로 바꾸고 중복을 제거한 뒤 분석 가능한 행을 선택합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
-
-df = pd.DataFrame({
-    <span class="code-str">"id"</span>: [<span class="code-num">1</span>, <span class="code-num">2</span>, <span class="code-num">2</span>, <span class="code-num">3</span>, <span class="code-num">4</span>],
-    <span class="code-str">"score"</span>: [<span class="code-str">"80"</span>, <span class="code-str">"90"</span>, <span class="code-str">"90"</span>, <span class="code-str">"미응답"</span>, <span class="code-keyword">None</span>]
-})
-
-clean = df.drop_duplicates().copy()
-clean[<span class="code-str">"score"</span>] = pd.to_numeric(clean[<span class="code-str">"score"</span>], errors=<span class="code-str">"coerce"</span>)
-<span class="code-keyword">print</span>(<span class="code-str">"결측값 수:"</span>, clean[<span class="code-str">"score"</span>].isna().sum())
-
-valid = clean.dropna(subset=[<span class="code-str">"score"</span>]).copy()
-
-<span class="code-comment"># 평균 대체는 비교용</span>
-filled = clean[<span class="code-str">"score"</span>].fillna(clean[<span class="code-str">"score"</span>].mean())
-<span class="code-keyword">print</span>(<span class="code-str">"평균으로 대체한 경우:"</span>, filled.tolist())
-<span class="code-keyword">print</span>(<span class="code-str">"원본 행수:"</span>, len(df), <span class="code-str">"유효 행수:"</span>, len(valid))
-<span class="code-keyword">print</span>(<span class="code-str">"유효 점수 평균:"</span>, valid[<span class="code-str">"score"</span>].mean())</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>drop_duplicates</code> : 모든 열이 같은 중복 행 하나를 제거합니다.<br>
-                        • <code>to_numeric(..., errors="coerce")</code> : 미응답 같은 문자열을 결측값으로 바꿉니다. 비정상적인 값을 에러 대신 강제로 NaN(결측값)으로 변환합니다.<br>
-                        • <code>dropna</code>와 <code>fillna</code> : 분석에는 결측 행을 제외하고 평균을 구합니다. 평균 대체는 목적에 맞게 선택해야 합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🧮 [7차시] 파생 열 만들기와 요약 통계</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 기존 열을 계산하여 새 열을 만들면 원래 자료에 없던 비교 기준을 얻을 수 있습니다. 광고를 본 사람 중 구매 의사를 밝힌 사람의 비율을 계산하고 요약합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
-
-df = pd.DataFrame({
-    <span class="code-str">"brand"</span>: [<span class="code-str">"A"</span>, <span class="code-str">"B"</span>, <span class="code-str">"C"</span>, <span class="code-str">"D"</span>],
-    <span class="code-str">"viewers"</span>: [<span class="code-num">100</span>, <span class="code-num">80</span>, <span class="code-num">120</span>, <span class="code-num">0</span>],
-    <span class="code-str">"buyers"</span>: [<span class="code-num">25</span>, <span class="code-num">24</span>, <span class="code-num">30</span>, <span class="code-num">0</span>]
-})
-
-valid = df.loc[df[<span class="code-str">"viewers"</span>] > <span class="code-num">0</span>].copy()
-valid[<span class="code-str">"intent_rate"</span>] = valid[<span class="code-str">"buyers"</span>] / valid[<span class="code-str">"viewers"</span>] * <span class="code-num">100</span>
-valid[<span class="code-str">"intent_rate"</span>] = valid[<span class="code-str">"intent_rate"</span>].round(<span class="code-num">1</span>)
-<span class="code-keyword">print</span>(valid)
-
-<span class="code-keyword">print</span>(<span class="code-str">"브랜드별 비율의 단순 평균:"</span>, valid[<span class="code-str">"intent_rate"</span>].mean())
-weighted_rate = valid[<span class="code-str">"buyers"</span>].sum() / valid[<span class="code-str">"viewers"</span>].sum() * <span class="code-num">100</span>
-<span class="code-keyword">print</span>(<span class="code-str">"전체 응답자 기준 비율:"</span>, round(weighted_rate, <span class="code-num">1</span>))</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>열 단위 계산</b> : 각 행의 buyers를 같은 행의 viewers로 나눕니다. 별도 for 반복문 없이 전체 열을 계산합니다.<br>
-                        • <b>copy와 새열</b> : 필터링 결과를 복사한 뒤 intent_rate 열을 추가합니다.<br>
-                        • <b>평균의 해석</b> : 브랜드 비율의 단순 평균은 약 26.7%, 전체 응답자 기준 비율은 약 26.3% 입니다. 표본 수가 다르면 두 값은 다를 수 있습니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">📦 [8차시] groupby로 그룹별 분석하기</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 전체 평균만 보면 브랜드나 매체 사이의 차이를 놓칠 수 있습니다. groupby는 같은 값을 가진 행을 묶고 각 그룹에 집계 함수를 적용합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
-
-df = pd.DataFrame({
-    <span class="code-str">"brand"</span>: [<span class="code-str">"A"</span>, <span class="code-str">"A"</span>, <span class="code-str">"B"</span>, <span class="code-str">"B"</span>, <span class="code-str">"C"</span>, <span class="code-str">"C"</span>],
-    <span class="code-str">"media"</span>: [<span class="code-str">"영상"</span>, <span class="code-str">"포스터"</span>, <span class="code-str">"영상"</span>, <span class="code-str">"포스터"</span>, <span class="code-str">"영상"</span>, <span class="code-str">"포스터"</span>],
-    <span class="code-str">"score"</span>: [<span class="code-num">80</span>, <span class="code-num">90</span>, <span class="code-num">70</span>, <span class="code-num">80</span>, <span class="code-num">85</span>, <span class="code-num">95</span>]
-})
-
-summary = df.groupby(<span class="code-str">"brand"</span>, as_index=<span class="code-keyword">False</span>).agg(
-    responses=(<span class="code-str">"score"</span>, <span class="code-str">"count"</span>),
-    average=(<span class="code-str">"score"</span>, <span class="code-str">"mean"</span>),
-    highest=(<span class="code-str">"score"</span>, <span class="code-str">"max"</span>)
-)
-
-<span class="code-keyword">print</span>(<span class="code-str">"브랜드별 요약:"</span>)
-<span class="code-keyword">print</span>(summary)
-<span class="code-keyword">print</span>(<span class="code-str">"매체별 평균:"</span>)
-<span class="code-keyword">print</span>(df.groupby(<span class="code-str">"media"</span>)[<span class="code-str">"score"</span>].mean())</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <code>groupby("brand")</code> : 브랜드가 같은 행을 묶습니다. A의 평균은 85, B는 75, C는 90입니다.<br>
-                        • <code>agg</code>의 이름 지정 : 집계 결과 열 이름과 원본 열, 집계 함수를 함께 지정합니다.<br>
-                        • <code>as_index=False</code> : 브랜드를 일반 열로 남겨 결과를 다루기 쉽게 합니다.
-                    </div>
-
-                    <h1 class="chapter-h1" style="margin-top: 50px;">🔗 [9차시] 표 결합과 막대그래프 비교</h1>
-                    <p class="section-desc"><b>핵심 개념 설명:</b> 분석 자료와 설명 자료가 별도 표에 있을 때 공통 키를 기준으로 결합할 수 있습니다. merge로 브랜드별 점수와 분류를 연결한 뒤 막대그래프로 비교합니다.</p>
-                    <div class="code-block-wrapper">
-                        <div class="code-header"><span class="code-lang">PYTHON</span><span>전체 실습 코드</span></div>
-                        <pre><code><span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
-<span class="code-keyword">import</span> matplotlib.pyplot <span class="code-keyword">as</span> plt
-
-scores = pd.DataFrame({<span class="code-str">"brand"</span>: [<span class="code-str">"A"</span>, <span class="code-str">"B"</span>, <span class="code-str">"C"</span>], <span class="code-str">"average"</span>: [<span class="code-num">85</span>, <span class="code-num">75</span>, <span class="code-num">90</span>]})
-info = pd.DataFrame({<span class="code-str">"brand"</span>: [<span class="code-str">"A"</span>, <span class="code-str">"B"</span>, <span class="code-str">"C"</span>], <span class="code-str">"category"</span>: [<span class="code-str">"음료"</span>, <span class="code-str">"과자"</span>, <span class="code-str">"식품"</span>]})
-
-merged = scores.merge(info, on=<span class="code-str">"brand"</span>, how=<span class="code-str">"left"</span>, validate=<span class="code-str">"one_to_one"</span>)
-<span class="code-comment"># 데이터 연결의 공통 기준 열을 brand로, 기준이 되는 왼쪽 데이터인 scores의 모든 행은 무조건 보존,</span>
-<span class="code-comment"># validate=one_to_one은 데이터가 정확히 1대1 관계로 연결되는지 검증</span>
-
-plt.figure(figsize=(<span class="code-num">8</span>, <span class="code-num">5</span>))
-plt.bar(merged[<span class="code-str">'brand'</span>], merged[<span class="code-str">'average'</span>])
-plt.title(<span class="code-str">"Average survey score by brand"</span>)
-plt.xlabel(<span class="code-str">"Brand"</span>)
-plt.ylabel(<span class="code-str">"Score"</span>)
-plt.ylim(<span class="code-num">0</span>, <span class="code-num">100</span>)
-plt.tight_layout()
-plt.show()</code></pre>
-                    </div>
-                    <div class="result-box">
-                        <b>🔍 코드 톺아보기</b><br>
-                        • <b>left 결합</b> : 왼쪽 scores의 브랜드를 모두 유지합니다. 오른쪽에 대응하는 키가 없으면 category가 결측값이 됩니다.<br>
-                        • <code>validate="one_to_one"</code> : 두 표 모두 브랜드 키가 유일한지 검사합니다.<br>
-                        • <b>막대그래프 해석</b> : 세로축을 0~100으로 고정하여 평균 차이를 비교합니다.
-                    </div>
-                `
-            }
-        };
-
-        // 초기 화면에 lesson1 기본 렌더링
-        document.getElementById('lesson-content').innerHTML = lessons.lesson1.html;
-
-        function selectLesson(lessonKey, element) {
-            const lesson = lessons[lessonKey];
-            document.getElementById('topic-icon').innerText = lesson.icon;
-            document.getElementById('topic-title').innerText = lesson.title;
-            document.getElementById('lesson-content').innerHTML = lesson.html;
-
-            const menuItems = document.querySelectorAll('.menu-item');
-            menuItems.forEach(item => item.classList.remove('active'));
-            element.classList.add('active');
-
-            // 스크롤 맨 위로 초기화
-            document.getElementById('web-article-view').scrollTop = 0;
-        }
-    </script>
+// 7차시: K 바꾸기 + 팔꿈치 그래프
+(function(){const el=$('#k7'),rand=rng(3),RES=[];for(let k=1;k<=7;k++)RES[k]=kmeans(PTS,k,rand);
+ let K=1;const TIP={1:'모두 한 무리예요. 중심에서 먼 점이 많아 inertia가 아주 커요.',2:'많이 줄었지만, 서로 다른 친구들이 아직 한 무리에 섞여 있어요.',3:'여기가 팔꿈치! 눈에 보이는 세 무리와 딱 맞아요. 🎯',4:'inertia가 조금밖에 안 줄었어요. 멀쩡한 한 무리를 억지로 쪼갰기 때문이에요.'};
+ el.innerHTML=`<div class="ks"><b>무리 개수 K</b>${[1,2,3,4,5,6,7].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<span class="hint">1부터 차례로 눌러 보세요.</span></div><div class="kg"><div class="kp"></div><div><div class="el"></div><div class="vote" style="font-weight:600"></div></div></div>`;
+ function draw(){const r=RES[K],mx=RES[1].I;
+  el.querySelector('.kp').innerHTML=pl({w:360,alt:'K에 따른 군집 결과'},(X,Y)=>scene(X,Y,PTS,r.A,r.M,{r:6.5}));
+  const W=330,H=250,l=50,t=16,pw=W-l-14,ph=H-t-40,X=k=>l+20+(k-1)*(pw-40)/6,Y=v=>t+ph-v/mx*ph*.8;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="K에 따른 inertia 그래프" style="max-width:420px"><rect x="${l}" y="${t}" width="${pw}" height="${ph}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  for(let k=1;k<=7;k++)s+=`<line x1="${X(k)}" y1="${t}" x2="${X(k)}" y2="${t+ph}" class="gl"/><text x="${X(k)}" y="${t+ph+16}" class="tk" text-anchor="middle">${k}</text>`;
+  s+=`<text x="${l+pw/2}" y="${H-4}" class="al" text-anchor="middle">무리 개수 K</text><text transform="translate(14 ${t+ph/2}) rotate(-90)" class="al" text-anchor="middle">inertia</text><text x="${l-6}" y="${Y(0)+4}" class="tk" text-anchor="end">0</text><text x="${l-6}" y="${Y(mx)+4}" class="tk" text-anchor="end">${Math.round(mx)}</text>`;
+  s+=`<polyline points="${[1,2,3,4,5,6,7].map(k=>X(k)+','+Y(RES[k].I)).join(' ')}" fill="none" stroke="${GRAY}" stroke-width="2.5"/>`;
+  for(let k=1;k<=7;k++)s+=`<circle cx="${X(k)}" cy="${Y(RES[k].I)}" r="${k==K?8:5}" fill="${k==K?'#e5484d':k<K?INK:GRAY}" stroke="#fff" stroke-width="1.5"/>`;
+  s+=`<text x="${X(K)+(K>5?-10:10)}" y="${Y(r.I)-10}" class="pl" text-anchor="${K>5?'end':'start'}" style="fill:#e5484d">${r.I.toFixed(1)}</text>`;
+  el.querySelector('.el').innerHTML=s+'</svg>';
+  const drop=K>1?RES[K-1].I-r.I:0;
+  el.querySelector('.vote').innerHTML=`<span>K = ${K}</span><span>inertia = ${r.I.toFixed(1)}</span>${K>1?`<span class="${drop>mx*.12?'vp':'vf'}">K = ${K-1}일 때보다 ${drop.toFixed(1)} 줄었어요</span>`:''}<span style="flex-basis:100%;font-weight:700">${TIP[K]||'K를 더 늘려도 거의 줄지 않아요. 무리만 잘게 쪼개질 뿐이에요.'}</span>`;
+  el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==K));}
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=+b.dataset.k;draw()});draw();})();
+})();
+</script>
+<script>
+(function(){
+const L=[...document.querySelectorAll('.lesson')],menu=document.querySelector('#menu');
+L.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s.dataset.nav;b.onclick=()=>show(i);menu.appendChild(b);
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<button ${i?'':'style="visibility:hidden"'} data-go="${i-1}">◀ 이전 차시</button><button ${i<L.length-1?'':'style="visibility:hidden"'} data-go="${i+1}">다음 차시 ▶</button>`;
+ pg.querySelectorAll('button').forEach(x=>x.onclick=()=>show(+x.dataset.go));s.appendChild(pg);
+});
+function show(i){
+ if(i<0||i>=L.length)return;
+ L.forEach((s,j)=>s.hidden=j!=i);menu.querySelectorAll('button').forEach((b,j)=>(b.classList.toggle('on',j==i),b.setAttribute('aria-pressed',String(j==i))));
+ const mb=menu.children[i];menu.scrollLeft=mb.offsetLeft-menu.offsetLeft-(menu.clientWidth-mb.offsetWidth)/2;try{history.replaceState(null,'','#'+L[i].id)}catch(e){}window.scrollTo(0,0);
+}
+document.querySelectorAll('pre').forEach(p=>{const text=p.textContent;const b=document.createElement('button');b.className='cp';b.textContent='복사';
+ b.onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy')}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}catch{b.textContent='복사 실패';setTimeout(()=>b.textContent='복사',1200)}};p.appendChild(b)});
+show(Math.max(0,L.findIndex(s=>'#'+s.id==location.hash)));
+})();
+</script>
 </body>
 </html>
