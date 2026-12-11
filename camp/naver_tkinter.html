@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버 회원가입 만들기 · 1~10차시</title>
+<meta name="description" content="파이썬 tkinter로 네이버 회원가입 화면을 만들며 조건문, 리스트, 딕셔너리, 파일 다루기를 배우는 1~10차시 실습 자료">
+<style>
+:root{--ink:#1d2b53;--mut:#5b6785;--bg:#f3f6fb;--card:#fff;--line:#d9e0ee;--acc:#0f8b8d;--star:#f5a300;--code:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px)}
+header p{margin:6px 0 0;color:#b9c5e6}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ink);color:#fff}
+button:focus-visible,svg:focus-visible,[role=button]:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(23px,3.4vw,31px);margin:0 0 18px;line-height:1.35}
+.lesson h3{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.key{border-left:6px solid var(--acc);background:#e8f6f6}
+.tip{border-left:6px solid var(--star)}
+.goal{margin:4px 0 0;padding-left:22px}
+.goal li{margin:3px 0}
+pre{position:relative;background:var(--code);color:#e8eeff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 "D2Coding",Consolas,"Courier New",monospace;margin:10px 0}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#2c3d6b;color:#cfd9f5;font-size:12px;padding:4px 10px;cursor:pointer}
+code{background:#e5eaf5;border-radius:5px;padding:1px 6px;font:.9em Consolas,"D2Coding",monospace}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.fig>b{display:block;margin-bottom:4px}
+.try{margin:0 0 16px;padding-left:22px;color:var(--mut);font-size:15px}
+.hint{color:var(--mut);font-size:15px;margin:0 0 8px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+.pager button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+.qb{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:4px 12px;min-height:40px;cursor:pointer}
+.qb.on{background:var(--ink);color:#fff}
+.qb:disabled{opacity:.4;cursor:not-allowed}
+/* 가짜 tkinter 창 */
+.tkw{max-width:100%;margin:0 auto;border:1px solid #9aa3b5;border-radius:8px;overflow:hidden;background:#ececec;color:#1a1a1a;box-shadow:0 14px 34px -16px rgba(29,43,83,.45)}
+.tkt{display:flex;gap:8px;align-items:center;background:#dfe3ea;border-bottom:1px solid #9aa3b5;padding:4px 10px;font-size:13px;line-height:24px}
+.tkt .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkt .tc{font-size:12px;letter-spacing:.6em;color:var(--mut)}
+.tkw svg{display:block;width:100%;height:auto;user-select:none;font-family:Arial,"Pretendard","Malgun Gothic",sans-serif;font-size:13px}
+.tkb{display:flex;flex-direction:column;align-items:center;font-size:14px}
+.tkb input{margin:4px 0;width:160px;max-width:80%;border:1px solid #9aa3b5;border-radius:2px;padding:2px 6px;font:inherit}
+.tkb button{border:1px solid #9aa3b5;border-radius:3px;background:#e1e1e1;color:#1a1a1a;font:inherit;padding:2px 12px;margin:4px 0;cursor:pointer}
+.tkb button:active{transform:translateY(1px)}
+.tkb .lbl{margin:0;padding:2px 8px;text-align:center}
+.tkb .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;width:100%;padding:0 20px 2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.ctl:empty{display:none}
+.ctl .lab{font-size:14px;font-weight:600;color:var(--mut)}
+.ctl label{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px;font-family:Consolas,"D2Coding",monospace}
+.msg{max-width:576px;margin:12px auto 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;text-align:center;font-size:15px;font-weight:600}
+.mono{font-family:Consolas,"D2Coding",monospace}
+@media(max-width:760px){.pager button{font-size:14px;padding:10px} nav .wrap{padding-left:8px;padding-right:8px}}
+
+.tkb.f{align-items:stretch;padding:14px 20px;gap:2px;text-align:left}
+.tkb.f .lbl{text-align:left;padding:2px 0}
+.fr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fr>.k{width:92px;flex:none}
+.tkb.f input{width:auto;flex:1;max-width:none;min-width:120px}
+.tkb input[type=checkbox],.tkb input[type=radio]{flex:none;min-width:0;width:auto;margin:0 4px 0 0}
+.tkb select{font:inherit;border:1px solid #9aa3b5;padding:2px 4px}
+.tkb label{display:inline-flex;align-items:center;margin-right:12px;cursor:pointer}
+.big{font:700 30px Arial,sans-serif;color:#03C75A;text-align:center;margin:8px 0}
+.ok{color:green!important}.bad{color:red!important}
+.lb{border:1px solid #9aa3b5;background:#fff;min-height:96px;margin:4px 0;font-size:14px}
+.lb div{padding:1px 8px;cursor:pointer}.lb div.sel{background:#3874d8;color:#fff}
+.file{max-width:576px;margin:12px auto 0;border:1px dashed var(--mut);border-radius:10px;background:#fffdf3;padding:8px 14px;font:14px/1.6 Consolas,"D2Coding",monospace;white-space:pre-wrap;min-height:44px}
+.file b{font-family:"Pretendard",sans-serif;display:block;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<!--
+  수정 방법
+  · 글·코드: 아래 <main> 안의 각 <section class="lesson"> 내용을 고치면 됩니다.
+  · 새 차시: <main> 끝에 <section class="lesson" id="l11" data-nav="🧪 11차시 제목"> ... </section> 를 덧붙이면 메뉴와 이전/다음 버튼이 자동으로 생겨요.
+  · 실행 결과 창: 아래 <script>의 /* 번호 */ 부분을 고칩니다.
+-->
+<header><div class="wrap"><h1>회원가입 만들기 대작전</h1><p>파이썬 tkinter로 네이버 회원가입 완성하기 · 1~10차시</p></div></header>
+<nav><div class="wrap" id="menu"></div></nav>
+<main class="wrap">
+<!-- ================= 1차시 ================= -->
+<section class="lesson" id="l1" data-nav="🪟 1차시 첫 창 띄우기" hidden>
+<h2>🪟 1차시. 첫 창 띄우기 — 창과 Label</h2>
+<div class="box key"><b>핵심 개념</b><br>tkinter는 파이썬으로 ‘창’을 만드는 도구 상자예요. 창(Tk)을 하나 만들고, 그 위에 글씨 스티커(Label)를 붙여 회원가입 첫 화면을 만들어요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>tkinter 창을 띄우고 제목과 크기를 정할 수 있다.</li><li>Label로 창에 글씨를 붙이고 글꼴과 색을 바꿀 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>색 버튼을 눌러 NAVER 글씨 색(fg)을 바꿔 보세요.</li><li>아래 칸에 글을 써서 안내 문구(text)를 바꿔 보세요.</li></ul>
+<div class="demo" id="d1"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()                     # 창 만들기
+window.title("NAVER 회원가입")        # 창 제목
+window.geometry("360x200")           # 가로 360, 세로 200
+
+logo = tk.Label(window, text="NAVER", font=("Arial", 28, "bold"), fg="#03C75A")
+logo.pack(pady=20)                   # 창에 붙이기 (위아래 여백 20)
+
+guide = tk.Label(window, text="회원가입을 시작해요!")
+guide.pack()
+
+window.mainloop()                    # 창이 계속 떠 있게 하기</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>pack()을 빼먹으면 위젯을 만들어도 창에 보이지 않아요. 만들기 → pack() 붙이기, 꼭 세트로!</div>
+</section>
+<!-- ================= 2차시 ================= -->
+<section class="lesson" id="l2" data-nav="⌨️ 2차시 입력창과 버튼" hidden>
+<h2>⌨️ 2차시. 이름을 받아요 — Entry와 Button</h2>
+<div class="box key"><b>핵심 개념</b><br>Entry는 글자를 입력받는 칸, Button은 누르면 정해 둔 함수(def)를 실행하는 스위치예요. 입력칸의 글자는 <code>.get()</code>으로 꺼내고, Label 글자는 <code>.config()</code>로 바꿔요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>Entry로 입력을 받고 get()으로 값을 꺼낼 수 있다.</li><li>함수를 만들고 Button의 command로 연결할 수 있다.</li><li>문자열을 +로 이어 붙일 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>이름을 입력하고 ‘확인’을 눌러 보세요.</li><li>아무것도 안 쓰고 누르면 어떻게 될까요?</li></ul>
+<div class="demo" id="d2"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("NAVER 회원가입")
+window.geometry("360x220")
+
+def say_hello():
+    name = name_entry.get()                     # 입력칸 글자 꺼내기 → 변수에 담기
+    result.config(text=name + "님, 환영해요!")    # 문자열 이어 붙이기
+
+tk.Label(window, text="이름").pack(pady=(20, 0))
+name_entry = tk.Entry(window)
+name_entry.pack()
+
+tk.Button(window, text="확인", command=say_hello).pack(pady=8)
+
+result = tk.Label(window, text="")
+result.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>command=say_hello 에는 괄호()를 붙이지 않아요! 괄호를 붙이면 버튼을 누르기도 전에 바로 실행돼 버려요.</div>
+</section>
+<!-- ================= 3차시 ================= -->
+<section class="lesson" id="l3" data-nav="🔎 3차시 아이디 검사" hidden>
+<h2>🔎 3차시. 아이디 검사기 — if / elif / else</h2>
+<div class="box key"><b>핵심 개념</b><br>네이버 아이디는 5~20자, 영문과 숫자만 쓸 수 있어요. <code>if</code>로 조건을 하나씩 검사하고, <code>len()</code>으로 글자 수를 세요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>if, elif, else로 여러 조건을 차례로 검사할 수 있다.</li><li>len()으로 글자 수를 세고, 비교 연산자(&lt;, &gt;, ==)를 쓸 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>abc, naver_kim, 한글아이디, hong1234 를 차례로 넣어 보세요.</li><li>어떤 검사에서 걸렸는지 메시지 색을 확인해 보세요.</li></ul>
+<div class="demo" id="d3"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("아이디 검사기")
+window.geometry("360x200")
+
+def check_id():
+    user_id = id_entry.get()
+    if user_id == "":
+        msg.config(text="아이디를 입력해 주세요.", fg="red")
+    elif len(user_id) &lt; 5 or len(user_id) &gt; 20:
+        msg.config(text="5~20자로 입력해 주세요.", fg="red")
+    elif not (user_id.isascii() and user_id.isalnum()):
+        msg.config(text="영문과 숫자만 쓸 수 있어요.", fg="red")
+    else:
+        msg.config(text="멋진 아이디예요!", fg="green")
+
+tk.Label(window, text="아이디").pack(pady=(20, 0))
+id_entry = tk.Entry(window)
+id_entry.pack()
+tk.Button(window, text="검사하기", command=check_id).pack(pady=8)
+msg = tk.Label(window, text="")
+msg.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>isalnum()은 한글도 ‘글자’로 쳐 줘요. 그래서 isascii()(영어·숫자·기호만)와 함께 써야 영문+숫자만 골라낼 수 있어요.</div>
+</section>
+<!-- ================= 4차시 ================= -->
+<section class="lesson" id="l4" data-nav="🔒 4차시 비밀번호" hidden>
+<h2>🔒 4차시. 비밀번호 지키기 — show와 for 반복</h2>
+<div class="box key"><b>핵심 개념</b><br>비밀번호 칸은 <code>show="*"</code>로 글자를 가려요. 문자열은 글자들이 줄 선 것이라 <code>for 글자 in 비밀번호:</code>로 한 글자씩 꺼내 숫자가 들어 있는지 확인할 수 있어요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>Entry에 show 옵션을 써서 입력을 가릴 수 있다.</li><li>for 반복문으로 문자열을 한 글자씩 검사할 수 있다.</li><li>두 값이 같은지(==) 비교해 비밀번호 확인을 만들 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>비밀번호와 확인을 다르게 / 같게 넣어 보세요.</li><li>‘보기’ 를 눌러 가려진 글자를 확인해 보세요.</li></ul>
+<div class="demo" id="d4"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("비밀번호 설정")
+window.geometry("360x260")
+
+def check_pw():
+    pw = pw_entry.get()
+    pw2 = pw2_entry.get()
+
+    has_digit = False
+    for ch in pw:                 # 한 글자씩 꺼내 보기
+        if ch.isdigit():
+            has_digit = True
+
+    if len(pw) &lt; 8:
+        msg.config(text="8자 이상 입력해 주세요.", fg="red")
+    elif not has_digit:
+        msg.config(text="숫자를 1개 이상 넣어 주세요.", fg="red")
+    elif pw != pw2:
+        msg.config(text="비밀번호가 서로 달라요.", fg="red")
+    else:
+        msg.config(text="안전한 비밀번호예요!", fg="green")
+
+def toggle():
+    if pw_entry.cget("show") == "*":
+        pw_entry.config(show="")
+    else:
+        pw_entry.config(show="*")
+
+tk.Label(window, text="비밀번호").pack(pady=(15, 0))
+pw_entry = tk.Entry(window, show="*")
+pw_entry.pack()
+tk.Button(window, text="보기", command=toggle).pack()
+
+tk.Label(window, text="비밀번호 확인").pack()
+pw2_entry = tk.Entry(window, show="*")
+pw2_entry.pack()
+
+tk.Button(window, text="확인", command=check_pw).pack(pady=8)
+msg = tk.Label(window, text="")
+msg.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>show="*" 는 화면에서만 가리는 거예요. get()으로 꺼내면 진짜 글자가 그대로 나와요.</div>
+</section>
+<!-- ================= 5차시 ================= -->
+<section class="lesson" id="l5" data-nav="📋 5차시 리스트 중복확인" hidden>
+<h2>📋 5차시. 아이디 중복 확인 — 리스트</h2>
+<div class="box key"><b>핵심 개념</b><br>리스트는 여러 값을 한 줄로 담는 상자 기차예요. 이미 쓰고 있는 아이디들을 리스트에 담아 두고, <code>in</code>으로 들어 있는지 확인하고, <code>append()</code>로 새 아이디를 뒤에 붙여요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>리스트를 만들고 in으로 값이 있는지 확인할 수 있다.</li><li>append()로 리스트에 값을 추가하고 len()으로 개수를 셀 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>naver 를 넣고 ‘중복 확인’을 눌러 보세요.</li><li>새 아이디를 ‘사용하기’로 등록한 뒤, 같은 아이디를 다시 확인해 보세요.</li></ul>
+<div class="demo" id="d5"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("아이디 중복 확인")
+window.geometry("380x240")
+
+used_ids = ["naver", "hong123", "kimcoding"]     # 이미 쓰는 아이디들
+
+def check():
+    user_id = id_entry.get()
+    if user_id in used_ids:
+        msg.config(text="이미 사용 중인 아이디예요.", fg="red")
+    else:
+        msg.config(text="사용할 수 있는 아이디예요!", fg="green")
+
+def use():
+    user_id = id_entry.get()
+    if user_id != "" and user_id not in used_ids:
+        used_ids.append(user_id)                  # 리스트 뒤에 붙이기
+        msg.config(text=user_id + " 등록 완료!", fg="blue")
+    count.config(text="가입한 아이디: " + str(len(used_ids)) + "개")
+
+tk.Label(window, text="아이디").pack(pady=(15, 0))
+id_entry = tk.Entry(window)
+id_entry.pack()
+tk.Button(window, text="중복 확인", command=check).pack(pady=4)
+tk.Button(window, text="사용하기", command=use).pack()
+msg = tk.Label(window, text="")
+msg.pack(pady=4)
+count = tk.Label(window, text="가입한 아이디: 3개")
+count.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>리스트 번호(인덱스)는 0부터 시작해요. used_ids[0]은 "naver", used_ids[-1]은 맨 마지막 아이디예요.</div>
+</section>
+<!-- ================= 6차시 ================= -->
+<section class="lesson" id="l6" data-nav="✅ 6차시 약관 동의" hidden>
+<h2>✅ 6차시. 약관 동의 — 리스트와 for로 체크박스 만들기</h2>
+<div class="box key"><b>핵심 개념</b><br>약관이 여러 개일 때 Checkbutton을 하나하나 쓰지 않고, 약관 문장을 리스트에 담아 <code>for</code>로 한 번에 만들어요. 체크 여부는 <code>BooleanVar</code>(참/거짓 상자)에 담겨요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>리스트와 for 반복문으로 위젯을 여러 개 만들 수 있다.</li><li>BooleanVar로 체크 상태를 읽고(get) 바꿀(set) 수 있다.</li><li>and로 두 조건을 함께 검사할 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>‘전체 동의’를 눌러 보세요. 아래 체크박스가 모두 바뀌나요?</li><li>[선택] 하나만 체크하고 ‘다음’을 누르면?</li></ul>
+<div class="demo" id="d6"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("약관 동의")
+window.geometry("380x240")
+
+terms = ["[필수] 네이버 이용약관 동의",
+         "[필수] 개인정보 수집 및 이용 동의",
+         "[선택] 이벤트·혜택 알림 받기"]
+checks = []                                  # BooleanVar들을 담을 리스트
+
+def toggle_all():
+    for var in checks:
+        var.set(all_var.get())               # 전체 동의 값으로 모두 맞추기
+
+def next_step():
+    if checks[0].get() and checks[1].get():
+        msg.config(text="다음 단계로 이동!", fg="green")
+    else:
+        msg.config(text="필수 약관에 동의해 주세요.", fg="red")
+
+all_var = tk.BooleanVar()
+tk.Checkbutton(window, text="전체 동의하기", variable=all_var,
+               command=toggle_all).pack(anchor="w", padx=20, pady=(15, 0))
+
+for term in terms:
+    var = tk.BooleanVar()
+    tk.Checkbutton(window, text=term, variable=var).pack(anchor="w", padx=40)
+    checks.append(var)
+
+tk.Button(window, text="다음", command=next_step).pack(pady=8)
+msg = tk.Label(window, text="")
+msg.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>약관을 하나 더 넣고 싶다면? terms 리스트에 문장 하나만 추가하면 체크박스가 저절로 하나 더 생겨요. 이게 리스트+반복의 힘!</div>
+</section>
+<!-- ================= 7차시 ================= -->
+<section class="lesson" id="l7" data-nav="🗂️ 7차시 딕셔너리" hidden>
+<h2>🗂️ 7차시. 회원 정보 카드 — 딕셔너리</h2>
+<div class="box key"><b>핵심 개념</b><br>딕셔너리는 <b>이름표(key) : 값(value)</b> 짝으로 정보를 담는 서랍장이에요. 한 사람의 아이디, 이름, 성별, 생일을 <code>{"id": "...", "name": "..."}</code>처럼 하나로 묶을 수 있어요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>딕셔너리를 만들고 key로 값을 넣고 꺼낼 수 있다.</li><li>Radiobutton과 StringVar로 여러 개 중 하나를 고를 수 있다.</li><li>f-string으로 변수를 문장 속에 넣을 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>정보를 채우고 ‘카드 만들기’를 눌러 딕셔너리를 확인해 보세요.</li><li>성별을 바꾸면 딕셔너리의 어느 부분이 바뀌나요?</li></ul>
+<div class="demo" id="d7"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("회원 정보 카드")
+window.geometry("380x280")
+
+def make_card():
+    user = {}                              # 빈 서랍장
+    user["id"] = id_entry.get()            # 이름표 "id" 칸에 넣기
+    user["name"] = name_entry.get()
+    user["gender"] = gender.get()
+    user["birth"] = birth_entry.get()
+    print(user)
+    card.config(text=f"{user['name']}님 ({user['gender']})\n"
+                     f"아이디: {user['id']}\n생일: {user['birth']}")
+
+tk.Label(window, text="아이디").pack(pady=(10, 0))
+id_entry = tk.Entry(window); id_entry.pack()
+tk.Label(window, text="이름").pack()
+name_entry = tk.Entry(window); name_entry.pack()
+tk.Label(window, text="생년월일 (8자리)").pack()
+birth_entry = tk.Entry(window); birth_entry.pack()
+
+gender = tk.StringVar(value="선택안함")
+frame = tk.Frame(window); frame.pack(pady=4)
+for g in ["남자", "여자", "선택안함"]:
+    tk.Radiobutton(frame, text=g, value=g, variable=gender).pack(side="left")
+
+tk.Button(window, text="카드 만들기", command=make_card).pack()
+card = tk.Label(window, text="", justify="left")
+card.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>리스트는 번호(0, 1, 2…)로, 딕셔너리는 이름표("id", "name"…)로 꺼내요. 무엇이 들어 있는지 이름으로 알 수 있어 훨씬 읽기 쉬워요.</div>
+</section>
+<!-- ================= 8차시 ================= -->
+<section class="lesson" id="l8" data-nav="👥 8차시 회원 명단" hidden>
+<h2>👥 8차시. 회원 명단 — 딕셔너리가 든 리스트</h2>
+<div class="box key"><b>핵심 개념</b><br>회원 한 명은 딕셔너리, 회원 여러 명은 그 딕셔너리들을 담은 <b>리스트</b>예요. <code>members[0]["name"]</code>처럼 ‘몇 번째 사람의 어떤 정보’를 꺼낼 수 있어요. Listbox로 명단을 보여 줘요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>딕셔너리를 리스트에 담아 여러 명의 정보를 관리할 수 있다.</li><li>Listbox에 항목을 넣고, 고른 항목의 번호를 알아낼 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>새 회원을 추가해 보세요.</li><li>명단에서 한 사람을 눌러 자세한 정보를 확인해 보세요.</li></ul>
+<div class="demo" id="d8"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("회원 명단")
+window.geometry("380x320")
+
+members = [
+    {"id": "naver", "name": "김네이", "gender": "여자"},
+    {"id": "hong123", "name": "홍길동", "gender": "남자"},
+]
+
+def refresh():
+    listbox.delete(0, tk.END)                  # 다 지우고
+    for m in members:                           # 다시 채우기
+        listbox.insert(tk.END, f"{m['id']} ({m['name']})")
+
+def add():
+    new = {"id": id_entry.get(), "name": name_entry.get(), "gender": "선택안함"}
+    members.append(new)
+    refresh()
+
+def show(event):
+    i = listbox.curselection()[0]               # 고른 줄 번호
+    m = members[i]
+    info.config(text=f"{m['name']}님 · 아이디 {m['id']} · {m['gender']}")
+
+tk.Label(window, text="아이디 / 이름").pack(pady=(10, 0))
+id_entry = tk.Entry(window); id_entry.pack()
+name_entry = tk.Entry(window); name_entry.pack()
+tk.Button(window, text="추가", command=add).pack(pady=4)
+
+listbox = tk.Listbox(window, height=6)
+listbox.pack()
+listbox.bind("&lt;&lt;ListboxSelect&gt;&gt;", show)
+info = tk.Label(window, text="명단을 눌러 보세요")
+info.pack()
+
+refresh()
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>len(members)로 회원 수를, for m in members: 로 한 명씩 꺼내 볼 수 있어요. 5차시 리스트 + 7차시 딕셔너리가 합쳐진 모습이에요.</div>
+</section>
+<!-- ================= 9차시 ================= -->
+<section class="lesson" id="l9" data-nav="💾 9차시 파일 저장" hidden>
+<h2>💾 9차시. 꺼도 남아 있게 — 파일 저장과 불러오기</h2>
+<div class="box key"><b>핵심 개념</b><br>프로그램을 끄면 리스트 속 회원들은 사라져요. 그래서 <b>파일</b>에 적어 둬요. <code>open("members.txt", "a")</code>로 이어 쓰고, <code>"r"</code>로 읽고, 한 줄씩 <code>split(",")</code>으로 잘라 다시 딕셔너리로 만들어요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>open()과 with로 파일을 쓰고(w/a) 읽을(r) 수 있다.</li><li>한 줄의 글자를 split()으로 잘라 딕셔너리로 바꿀 수 있다.</li><li>파일 모드 w(새로 쓰기)와 a(이어 쓰기)의 차이를 안다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>회원을 두세 명 저장해 보고 아래 members.txt 내용을 보세요.</li><li>‘프로그램 껐다 켜기’로 리스트를 비운 뒤 ‘불러오기’를 눌러 보세요.</li></ul>
+<div class="demo" id="d9"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+window.title("회원 저장소")
+window.geometry("380x300")
+
+members = []
+
+def save():
+    uid = id_entry.get()
+    name = name_entry.get()
+    with open("members.txt", "a", encoding="utf-8") as f:   # a = 이어 쓰기
+        f.write(uid + "," + name + "\n")                    # 한 줄에 한 명
+    members.append({"id": uid, "name": name})
+    msg.config(text=f"{name}님을 파일에 저장했어요.")
+
+def load():
+    members.clear()
+    try:
+        with open("members.txt", "r", encoding="utf-8") as f:
+            for line in f:
+                uid, name = line.strip().split(",")         # "naver,김네이" → 두 조각
+                members.append({"id": uid, "name": name})
+        msg.config(text=f"{len(members)}명을 불러왔어요.")
+    except FileNotFoundError:
+        msg.config(text="아직 저장된 파일이 없어요.")
+
+tk.Label(window, text="아이디 / 이름").pack(pady=(10, 0))
+id_entry = tk.Entry(window); id_entry.pack()
+name_entry = tk.Entry(window); name_entry.pack()
+tk.Button(window, text="저장", command=save).pack(pady=4)
+tk.Button(window, text="불러오기", command=load).pack()
+msg = tk.Label(window, text="")
+msg.pack(pady=6)
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>"w" 모드로 열면 원래 내용이 싹 지워지고 새로 써져요! 회원을 계속 쌓으려면 "a" 모드를 써야 해요. 한글이 깨지지 않게 encoding="utf-8"도 꼭 함께.</div>
+</section>
+<!-- ================= 10차시 ================= -->
+<section class="lesson" id="l10" data-nav="🏁 10차시 최종 회원가입" hidden>
+<h2>🏁 10차시. 최종 프로젝트 — 네이버 회원가입 완성!</h2>
+<div class="box key"><b>핵심 개념</b><br>지금까지 배운 것을 모두 합쳐요. 창과 입력칸(1~2차시), 조건 검사(3~4차시), 리스트 중복 확인과 약관(5~6차시), 딕셔너리 회원 정보(7~8차시), 파일 저장(9차시)까지!</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>배운 위젯과 자료구조(리스트, 딕셔너리), 파일을 합쳐 하나의 프로그램을 만들 수 있다.</li><li>입력값을 차례로 검사하고 알맞은 안내를 보여 줄 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>일부러 틀리게 넣어 보며 어떤 안내가 나오는지 확인해 보세요.</li><li>가입에 성공하면 members.txt 에 한 줄이 늘어나요. 같은 아이디로 다시 가입해 보세요.</li></ul>
+<div class="demo" id="d10"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+from tkinter import messagebox
+
+FILE = "members.txt"
+
+# ---------- 파일에서 회원 불러오기 ----------
+def load_members():
+    result = []
+    try:
+        with open(FILE, "r", encoding="utf-8") as f:
+            for line in f:
+                uid, pw, name, birth, gender = line.strip().split(",")
+                result.append({"id": uid, "pw": pw, "name": name,
+                               "birth": birth, "gender": gender})
+    except FileNotFoundError:
+        pass
+    return result
+
+def save_member(m):
+    with open(FILE, "a", encoding="utf-8") as f:
+        f.write(f"{m['id']},{m['pw']},{m['name']},{m['birth']},{m['gender']}\n")
+
+members = load_members()
+
+# ---------- 검사하고 가입하기 ----------
+def join():
+    uid = id_entry.get()
+    pw = pw_entry.get()
+    name = name_entry.get()
+    birth = birth_entry.get()
+    used_ids = [m["id"] for m in members]          # 아이디만 모은 리스트
+
+    has_digit = False
+    for ch in pw:
+        if ch.isdigit():
+            has_digit = True
+
+    if not (5 &lt;= len(uid) &lt;= 20 and uid.isascii() and uid.isalnum()):
+        msg.config(text="아이디: 5~20자 영문, 숫자만 가능해요.")
+    elif uid in used_ids:
+        msg.config(text="이미 사용 중인 아이디예요.")
+    elif len(pw) &lt; 8 or not has_digit:
+        msg.config(text="비밀번호: 8자 이상, 숫자를 포함해 주세요.")
+    elif pw != pw2_entry.get():
+        msg.config(text="비밀번호 확인이 일치하지 않아요.")
+    elif name == "":
+        msg.config(text="이름을 입력해 주세요.")
+    elif not (len(birth) == 8 and birth.isdigit()):
+        msg.config(text="생년월일은 8자리 숫자예요. 예) 20120305")
+    elif not (checks[0].get() and checks[1].get()):
+        msg.config(text="필수 약관에 동의해 주세요.")
+    else:
+        m = {"id": uid, "pw": pw, "name": name, "birth": birth, "gender": gender.get()}
+        members.append(m)
+        save_member(m)
+        msg.config(text="")
+        messagebox.showinfo("가입 완료", f"{name}님, 네이버 가입을 환영합니다!\n지금까지 {len(members)}명이 가입했어요.")
+
+# ---------- 화면 만들기 ----------
+window = tk.Tk()
+window.title("NAVER 회원가입")
+window.geometry("400x560")
+
+tk.Label(window, text="NAVER", font=("Arial", 26, "bold"), fg="#03C75A").pack(pady=10)
+
+def field(label, show=""):
+    tk.Label(window, text=label).pack(anchor="w", padx=40)
+    e = tk.Entry(window, show=show, width=36)
+    e.pack(padx=40)
+    return e
+
+id_entry = field("아이디")
+pw_entry = field("비밀번호", "*")
+pw2_entry = field("비밀번호 확인", "*")
+name_entry = field("이름")
+birth_entry = field("생년월일 8자리")
+
+gender = tk.StringVar(value="선택안함")
+frame = tk.Frame(window); frame.pack(pady=6)
+for g in ["남자", "여자", "선택안함"]:
+    tk.Radiobutton(frame, text=g, value=g, variable=gender).pack(side="left")
+
+terms = ["[필수] 이용약관 동의", "[필수] 개인정보 수집 동의", "[선택] 이벤트 알림 받기"]
+checks = []
+for t in terms:
+    var = tk.BooleanVar()
+    tk.Checkbutton(window, text=t, variable=var).pack(anchor="w", padx=40)
+    checks.append(var)
+
+tk.Button(window, text="가입하기", bg="#03C75A", fg="white", width=30,
+          command=join).pack(pady=10)
+msg = tk.Label(window, text="", fg="red")
+msg.pack()
+
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>🚀 도전 과제: 아이디와 비밀번호를 입력받아 members.txt에서 찾아 보는 ‘로그인’ 창을 만들어 보세요. for m in members: 로 하나씩 비교하면 돼요!</div>
+</section>
+
+</main>
+<footer>회원가입 만들기 대작전 · 파이썬 tkinter 10차시 수업</footer>
+<script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function win(n,title,w,body,extra){const el=document.getElementById('d'+n);
+ el.innerHTML=`<div class="tkw" style="width:${w}px"><div class="tkt"><span>🪶</span><span class="tt">${title}</span><span class="tc">─☐✕</span></div><div class="tkb f">${body}</div></div>${extra||''}`;
+ return s=>el.querySelector(s);}
+const say=(el,t,ok)=>{el.textContent=t;el.className='lbl '+(ok===true?'ok':ok===false?'bad':'')};
+const pyl=a=>'['+a.map(x=>typeof x=='string'?`"${esc(x)}"`:x).join(', ')+']';
+const pyd=o=>'{'+Object.entries(o).map(([k,v])=>`"${k}": "${esc(v)}"`).join(', ')+'}';
+
+/* 1 */
+(function(){const q=win(1,'NAVER 회원가입',360,'<div class="big" id="lg1">NAVER</div><p class="lbl" id="g1" style="text-align:center">회원가입을 시작해요!</p>',
+ '<div class="ctl"><span class="lab">fg =</span>'+['#03C75A','tomato','royalblue','black'].map(c=>`<button class="qb" data-c="${c}">"${c}"</button>`).join('')+'<label>text = <input id="t1" value="회원가입을 시작해요!" aria-label="안내 문구" style="font:inherit;width:180px"></label></div>');
+ document.querySelectorAll('#d1 [data-c]').forEach(b=>b.onclick=()=>{q('#lg1').style.color=b.dataset.c});
+ q('#t1').oninput=e=>q('#g1').textContent=e.target.value;})();
+
+/* 2 */
+(function(){const q=win(2,'NAVER 회원가입',360,'<p class="lbl" style="text-align:center">이름</p><input id="n2" aria-label="이름"><button id="b2" style="align-self:center">확인</button><p class="lbl" id="r2" style="text-align:center"></p>');
+ q('#n2').style.alignSelf='center';q('#b2').onclick=()=>q('#r2').textContent=q('#n2').value+'님, 환영해요!';})();
+
+/* 3 */
+(function(){const q=win(3,'아이디 검사기',360,'<p class="lbl">아이디</p><input id="i3" aria-label="아이디"><button id="b3" style="align-self:flex-start">검사하기</button><p class="lbl" id="m3"></p>');
+ q('#b3').onclick=()=>{const v=q('#i3').value,m=q('#m3');
+  if(v=='')say(m,'아이디를 입력해 주세요.',false);
+  else if(v.length<5||v.length>20)say(m,`5~20자로 입력해 주세요. (지금 len = ${v.length})`,false);
+  else if(!/^[A-Za-z0-9]+$/.test(v))say(m,'영문과 숫자만 쓸 수 있어요.',false);
+  else say(m,'멋진 아이디예요!',true);};})();
+
+/* 4 */
+(function(){const q=win(4,'비밀번호 설정',360,'<p class="lbl">비밀번호</p><div class="fr"><input id="p4" type="password" aria-label="비밀번호"><button id="s4">보기</button></div><p class="lbl">비밀번호 확인</p><input id="q4" type="password" aria-label="비밀번호 확인"><button id="b4" style="align-self:flex-start">확인</button><p class="lbl" id="m4"></p>','<div class="msg mono" id="x4">has_digit = False</div>');
+ q('#s4').onclick=()=>{const p=q('#p4');p.type=p.type=='password'?'text':'password'};
+ q('#b4').onclick=()=>{const pw=q('#p4').value,m=q('#m4'),d=/\d/.test(pw);
+  document.querySelector('#x4').textContent=`pw의 글자 ${pw.length}개를 for로 확인 → has_digit = ${d?'True':'False'}`;
+  if(pw.length<8)say(m,'8자 이상 입력해 주세요.',false);else if(!d)say(m,'숫자를 1개 이상 넣어 주세요.',false);
+  else if(pw!=q('#q4').value)say(m,'비밀번호가 서로 달라요.',false);else say(m,'안전한 비밀번호예요!',true);};})();
+
+/* 5 */
+(function(){const ids=['naver','hong123','kimcoding'];
+ const q=win(5,'아이디 중복 확인',380,'<p class="lbl">아이디</p><input id="i5" aria-label="아이디"><div class="fr"><button id="c5">중복 확인</button><button id="u5">사용하기</button></div><p class="lbl" id="m5"></p><p class="lbl" id="n5"></p>','<div class="msg mono" id="x5"></div>');
+ const draw=()=>{q('#n5').textContent=`가입한 아이디: ${ids.length}개`;document.querySelector('#x5').innerHTML='used_ids = '+pyl(ids)};
+ q('#c5').onclick=()=>{const v=q('#i5').value;ids.includes(v)?say(q('#m5'),'이미 사용 중인 아이디예요.',false):say(q('#m5'),'사용할 수 있는 아이디예요!',true)};
+ q('#u5').onclick=()=>{const v=q('#i5').value;if(v&&!ids.includes(v)){ids.push(v);say(q('#m5'),v+' 등록 완료!');q('#m5').style.color='blue'}draw()};
+ draw();})();
+
+/* 6 */
+(function(){const terms=['[필수] 네이버 이용약관 동의','[필수] 개인정보 수집 및 이용 동의','[선택] 이벤트·혜택 알림 받기'];
+ const q=win(6,'약관 동의',380,'<label><input type="checkbox" id="a6"><b>전체 동의하기</b></label>'+terms.map((t,i)=>`<label style="margin-left:22px"><input type="checkbox" data-t="${i}">${t}</label>`).join('')+'<button id="b6" style="align-self:center">다음</button><p class="lbl" id="m6" style="text-align:center"></p>','<div class="msg mono" id="x6"></div>');
+ const cs=[...document.querySelectorAll('#d6 [data-t]')];
+ const draw=()=>document.querySelector('#x6').textContent='checks = ['+cs.map(c=>c.checked?'True':'False').join(', ')+']';
+ q('#a6').onchange=e=>{cs.forEach(c=>c.checked=e.target.checked);draw()};cs.forEach(c=>c.onchange=draw);
+ q('#b6').onclick=()=>cs[0].checked&&cs[1].checked?say(q('#m6'),'다음 단계로 이동!',true):say(q('#m6'),'필수 약관에 동의해 주세요.',false);draw();})();
+
+/* 7 */
+(function(){const q=win(7,'회원 정보 카드',380,'<div class="fr"><span class="k">아이디</span><input id="i7" value="codingkim" aria-label="아이디"></div><div class="fr"><span class="k">이름</span><input id="n7" value="김코딩" aria-label="이름"></div><div class="fr"><span class="k">생년월일</span><input id="y7" value="20120305" aria-label="생년월일"></div><div class="fr">'+['남자','여자','선택안함'].map(g=>`<label><input type="radio" name="g7" value="${g}" ${g=='선택안함'?'checked':''}>${g}</label>`).join('')+'</div><button id="b7" style="align-self:center">카드 만들기</button><p class="lbl" id="c7" style="white-space:pre-line"></p>','<div class="msg mono" id="x7">user = {}</div>');
+ q('#b7').onclick=()=>{const u={id:q('#i7').value,name:q('#n7').value,gender:q('[name=g7]:checked').value,birth:q('#y7').value};
+  q('#c7').textContent=`${u.name}님 (${u.gender})\n아이디: ${u.id}\n생일: ${u.birth}`;document.querySelector('#x7').innerHTML='user = '+pyd(u)};})();
+
+/* 8 */
+(function(){const M=[{id:'naver',name:'김네이',gender:'여자'},{id:'hong123',name:'홍길동',gender:'남자'}];
+ const q=win(8,'회원 명단',380,'<p class="lbl">아이디 / 이름</p><input id="i8" aria-label="아이디"><input id="n8" aria-label="이름"><button id="b8" style="align-self:center">추가</button><div class="lb" id="l8"></div><p class="lbl" id="m8">명단을 눌러 보세요</p>','<div class="msg mono" id="x8" style="text-align:left"></div>');
+ function draw(sel){q('#l8').innerHTML=M.map((m,i)=>`<div data-i="${i}" class="${i===sel?'sel':''}" role="button" tabindex="0">${esc(m.id)} (${esc(m.name)})</div>`).join('');
+  document.querySelector('#x8').innerHTML='members = [<br>'+M.map(m=>'&nbsp;&nbsp;'+pyd(m)).join(',<br>')+'<br>]'+(sel!=null?`<br>members[${sel}]["name"] → "${esc(M[sel].name)}"`:'')}
+ const pick=i=>{const m=M[i];q('#m8').textContent=`${m.name}님 · 아이디 ${m.id} · ${m.gender}`;draw(i)};
+ q('#l8').onclick=e=>{const t=e.target.closest('[data-i]');if(t)pick(+t.dataset.i)};
+ q('#l8').onkeydown=e=>{const t=e.target.closest('[data-i]');if(t&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(+t.dataset.i)}};
+ q('#b8').onclick=()=>{const id=q('#i8').value.trim(),n=q('#n8').value.trim();if(!id||!n)return;M.push({id,name:n,gender:'선택안함'});q('#i8').value=q('#n8').value='';draw()};draw();})();
+
+/* 9 */
+(function(){let file=null,M=[];
+ const q=win(9,'회원 저장소',380,'<p class="lbl">아이디 / 이름</p><input id="i9" aria-label="아이디"><input id="n9" aria-label="이름"><div class="fr" style="justify-content:center"><button id="s9">저장</button><button id="l9">불러오기</button></div><p class="lbl" id="m9" style="text-align:center"></p>',
+ '<div class="ctl"><button class="qb" id="r9">⏻ 프로그램 껐다 켜기</button><button class="qb" id="w9">🗑 파일 지우기</button></div><div class="msg mono" id="x9"></div><div class="file" id="f9"></div>');
+ const $=s=>document.querySelector(s);
+ const draw=()=>{$('#x9').innerHTML='members = '+(M.length?'['+M.map(pyd).join(', ')+']':'[]');$('#f9').innerHTML='<b>📄 members.txt (컴퓨터에 저장된 파일)</b>'+(file===null?'(파일 없음)':esc(file)||'(빈 파일)')};
+ q('#s9').onclick=()=>{const id=q('#i9').value.trim(),n=q('#n9').value.trim();if(!id||!n){say(q('#m9'),'아이디와 이름을 모두 써 주세요.',false);return}
+  if(/,/.test(id+n)){say(q('#m9'),'쉼표(,)는 쓸 수 없어요. 파일에서 칸을 나누는 기호예요!',false);return}
+  file=(file||'')+id+','+n+'\n';M.push({id,name:n});say(q('#m9'),n+'님을 파일에 저장했어요.');q('#i9').value=q('#n9').value='';draw()};
+ q('#l9').onclick=()=>{M=[];if(file===null){say(q('#m9'),'아직 저장된 파일이 없어요.',false)}else{file.split('\n').filter(Boolean).forEach(l=>{const[id,name]=l.split(',');M.push({id,name})});say(q('#m9'),M.length+'명을 불러왔어요.',true)}draw()};
+ $('#r9').onclick=()=>{M=[];say(q('#m9'),'프로그램을 다시 켰어요. 리스트는 비었지만 파일은 남아 있어요!');draw()};
+ $('#w9').onclick=()=>{file=null;draw()};draw();})();
+
+/* 10 */
+(function(){let file='naver,naver1234,김네이,20100101,여자\n';const load=()=>file.split('\n').filter(Boolean).map(l=>{const[id,pw,name,birth,gender]=l.split(',');return{id,pw,name,birth,gender}});
+ const F=(k,id,t)=>`<p class="lbl" style="padding-top:4px">${k}</p><input id="${id}" type="${t||'text'}" aria-label="${k}">`;
+ const terms=['[필수] 이용약관 동의','[필수] 개인정보 수집 동의','[선택] 이벤트 알림 받기'];
+ const q=win(10,'NAVER 회원가입',400,'<div class="big">NAVER</div>'+F('아이디','a')+F('비밀번호','p','password')+F('비밀번호 확인','p2','password')+F('이름','n')+F('생년월일 8자리','b')+
+ '<div class="fr" style="justify-content:center;padding:6px 0">'+['남자','여자','선택안함'].map(g=>`<label><input type="radio" name="g10" value="${g}" ${g=='선택안함'?'checked':''}>${g}</label>`).join('')+'</div>'+
+ terms.map((t,i)=>`<label><input type="checkbox" data-t10="${i}">${t}</label>`).join('')+
+ '<button id="j10" style="background:#03C75A;color:#fff;border-color:#02a84b;margin-top:10px;padding:6px">가입하기</button><p class="lbl bad" id="m10" style="text-align:center"></p>',
+ '<div class="msg" id="ok10" hidden></div><div class="file" id="f10"></div>');
+ const $=s=>document.querySelector(s),v=id=>q('#'+id).value;
+ const draw=()=>$('#f10').innerHTML='<b>📄 members.txt</b>'+esc(file);
+ q('#j10').onclick=()=>{const M=load(),uid=v('a'),pw=v('p'),name=v('n'),b=v('b'),c=[...document.querySelectorAll('[data-t10]')].map(x=>x.checked),m=q('#m10');let t='';
+  if(!(uid.length>=5&&uid.length<=20&&/^[A-Za-z0-9]+$/.test(uid)))t='아이디: 5~20자 영문, 숫자만 가능해요.';
+  else if(M.some(x=>x.id==uid))t='이미 사용 중인 아이디예요.';
+  else if(pw.length<8||!/\d/.test(pw))t='비밀번호: 8자 이상, 숫자를 포함해 주세요.';
+  else if(/,/.test(pw+name))t='쉼표(,)는 쓸 수 없어요.';
+  else if(pw!=v('p2'))t='비밀번호 확인이 일치하지 않아요.';
+  else if(!name)t='이름을 입력해 주세요.';
+  else if(!/^\d{8}$/.test(b))t='생년월일은 8자리 숫자예요. 예) 20120305';
+  else if(!(c[0]&&c[1]))t='필수 약관에 동의해 주세요.';
+  m.textContent=t;const ok=$('#ok10');
+  if(!t){file+=[uid,pw,name,b,q('[name=g10]:checked').value].join(',')+'\n';ok.hidden=false;ok.innerHTML=`ℹ️ <b>가입 완료</b> — ${esc(name)}님, 네이버 가입을 환영합니다!<br>지금까지 ${M.length+1}명이 가입했어요.`;
+   ['a','p','p2','n','b'].forEach(i=>q('#'+i).value='');draw()}else ok.hidden=true;};
+ draw();})();
+})();
+</script>
+<script>
+/* ============ 차시 메뉴 · 이전/다음 · 코드 복사 ============ */
+(function(){
+const L=[...document.querySelectorAll('.lesson')],menu=document.querySelector('#menu');
+L.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s.dataset.nav;b.onclick=()=>show(i);menu.appendChild(b);
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<button ${i?'':'style="visibility:hidden"'} data-go="${i-1}">◀ 이전 차시</button><button ${i<L.length-1?'':'style="visibility:hidden"'} data-go="${i+1}">다음 차시 ▶</button>`;
+ pg.querySelectorAll('button').forEach(x=>x.onclick=()=>show(+x.dataset.go));s.appendChild(pg);
+});
+function show(i){
+ if(i<0||i>=L.length)return;
+ L.forEach((s,j)=>s.hidden=j!=i);menu.querySelectorAll('button').forEach((b,j)=>(b.classList.toggle('on',j==i),b.setAttribute('aria-pressed',String(j==i))));
+ const mb=menu.children[i];menu.scrollLeft=mb.offsetLeft-menu.offsetLeft-(menu.clientWidth-mb.offsetWidth)/2;try{history.replaceState(null,'','#'+L[i].id)}catch(e){}window.scrollTo(0,0);
+}
+document.querySelectorAll('pre').forEach(p=>{const text=p.textContent;const b=document.createElement('button');b.className='cp';b.textContent='복사';
+ b.onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy')}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}catch{b.textContent='복사 실패';setTimeout(()=>b.textContent='복사',1200)}};p.appendChild(b)});
+show(Math.max(0,L.findIndex(s=>'#'+s.id==location.hash)));
+})();
+</script>
+</body>
+</html>
