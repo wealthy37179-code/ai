@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캔버스 모험대 · 1~10차시</title>
+<meta name="description" content="실행 결과를 먼저 만져 보고 코드를 배우는 파이썬 tkinter Canvas 1~10차시 실습 자료">
+<style>
+:root{--ink:#1d2b53;--mut:#5b6785;--bg:#f3f6fb;--card:#fff;--line:#d9e0ee;--acc:#0f8b8d;--star:#f5a300;--code:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px)}
+header p{margin:6px 0 0;color:#b9c5e6}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ink);color:#fff}
+button:focus-visible,svg:focus-visible,[role=button]:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(23px,3.4vw,31px);margin:0 0 18px;line-height:1.35}
+.lesson h3{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.key{border-left:6px solid var(--acc);background:#e8f6f6}
+.tip{border-left:6px solid var(--star)}
+.goal{margin:4px 0 0;padding-left:22px}
+.goal li{margin:3px 0}
+pre{position:relative;background:var(--code);color:#e8eeff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 "D2Coding",Consolas,"Courier New",monospace;margin:10px 0}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#2c3d6b;color:#cfd9f5;font-size:12px;padding:4px 10px;cursor:pointer}
+code{background:#e5eaf5;border-radius:5px;padding:1px 6px;font:.9em Consolas,"D2Coding",monospace}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.fig>b{display:block;margin-bottom:4px}
+.try{margin:0 0 16px;padding-left:22px;color:var(--mut);font-size:15px}
+.hint{color:var(--mut);font-size:15px;margin:0 0 8px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+.pager button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+.qb{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:4px 12px;min-height:40px;cursor:pointer}
+.qb.on{background:var(--ink);color:#fff}
+.qb:disabled{opacity:.4;cursor:not-allowed}
+/* 가짜 tkinter 창 */
+.tkw{max-width:100%;margin:0 auto;border:1px solid #9aa3b5;border-radius:8px;overflow:hidden;background:#ececec;color:#1a1a1a;box-shadow:0 14px 34px -16px rgba(29,43,83,.45)}
+.tkt{display:flex;gap:8px;align-items:center;background:#dfe3ea;border-bottom:1px solid #9aa3b5;padding:4px 10px;font-size:13px;line-height:24px}
+.tkt .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkt .tc{font-size:12px;letter-spacing:.6em;color:var(--mut)}
+.tkw svg{display:block;width:100%;height:auto;user-select:none;font-family:Arial,"Pretendard","Malgun Gothic",sans-serif;font-size:13px}
+.tkb{display:flex;flex-direction:column;align-items:center;font-size:14px}
+.tkb input{margin:4px 0;width:160px;max-width:80%;border:1px solid #9aa3b5;border-radius:2px;padding:2px 6px;font:inherit}
+.tkb button{border:1px solid #9aa3b5;border-radius:3px;background:#e1e1e1;color:#1a1a1a;font:inherit;padding:2px 12px;margin:4px 0;cursor:pointer}
+.tkb button:active{transform:translateY(1px)}
+.tkb .lbl{margin:0;padding:2px 8px;text-align:center}
+.tkb .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;width:100%;padding:0 20px 2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.ctl:empty{display:none}
+.ctl .lab{font-size:14px;font-weight:600;color:var(--mut)}
+.ctl label{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px;font-family:Consolas,"D2Coding",monospace}
+.msg{max-width:576px;margin:12px auto 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;text-align:center;font-size:15px;font-weight:600}
+.mono{font-family:Consolas,"D2Coding",monospace}
+@media(max-width:760px){.pager button{font-size:14px;padding:10px} nav .wrap{padding-left:8px;padding-right:8px}}
+</style>
+</head>
+<body>
+<!--
+  수정 방법
+  · 글·코드: 아래 <main> 안의 각 <section class="lesson"> 내용을 그대로 고치면 됩니다.
+  · 새 차시: <main> 맨 끝에 <section class="lesson" id="l11" data-nav="🧪 11차시 제목"> ... </section> 를 덧붙이면
+    위쪽 메뉴 버튼과 이전/다음 버튼은 자동으로 만들어집니다.
+  · 실행 결과 창: 맨 아래 <script>에서 차시별로 demo(번호, ...) 부분을 고칩니다. <div class="demo" id="d번호">에 그려집니다.
+-->
+<header><div class="wrap"><h1>캔버스 모험대</h1><p>파이썬 tkinter Canvas · 1~10차시</p></div></header>
+<nav><div class="wrap" id="menu"></div></nav>
+<main class="wrap">
+
+<!-- ================= 1차시 ================= -->
+<section class="lesson" id="l1" data-nav="🖼️ 1차시 첫 도화지" hidden>
+<h2>🖼️ 1차시. 첫 도화지</h2>
+<div class="box key"><b>핵심 개념</b><br>컴퓨터 속에 그림판을 하나 만들어 볼까요? 창(window)은 액자, Canvas는 그 안에 끼우는 도화지예요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>tkinter 창을 띄우고 Canvas(도화지)를 붙일 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>색 버튼을 눌러 도화지 색(bg)을 바꿔 보세요.</li><li>‘mainloop() 빼고 실행’을 누르면 어떤 일이 생길까요?</li></ul>
+<div class="demo" id="d1"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()              # 액자(창) 만들기
+window.title("나의 첫 도화지")
+
+canvas = tk.Canvas(window, width=400, height=300, bg="lightyellow")
+canvas.pack()                  # 도화지를 액자에 붙이기
+
+window.mainloop()              # 창이 계속 떠 있게 하기</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>mainloop()를 빼먹으면 창이 번쩍하고 사라져요!</div>
+</section>
+
+<!-- ================= 2차시 ================= -->
+<section class="lesson" id="l2" data-nav="📐 2차시 좌표와 선" hidden>
+<h2>📐 2차시. 좌표 탐험대 — 선 긋기</h2>
+<div class="box key"><b>핵심 개념</b><br>Canvas의 왼쪽 위가 (0, 0)이에요. 오른쪽으로 가면 x가 커지고, 아래로 가면 y가 커져요. 수학 시간과 y 방향이 반대라는 게 비밀!</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>Canvas의 좌표(x, y)를 이해하고 선을 그릴 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>도화지 위에서 마우스를 움직여(또는 눌러) 좌표를 확인해 보세요.</li><li>왼쪽 위 구석과 오른쪽 아래 구석의 좌표는 얼마인가요?</li></ul>
+<div class="demo" id="d2"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=400, height=300, bg="white")
+canvas.pack()
+
+canvas.create_line(0, 0, 400, 300, fill="red", width=3)     # 대각선
+canvas.create_line(200, 0, 200, 300, fill="blue")           # 세로선
+canvas.create_line(50, 250, 200, 50, 350, 250, 50, 250,
+                   fill="green", width=4)                   # 삼각형!
+
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 3차시 ================= -->
+<section class="lesson" id="l3" data-nav="🟦 3차시 사각형과 원" hidden>
+<h2>🟦 3차시. 도형 친구들 — 사각형과 원</h2>
+<div class="box key"><b>핵심 개념</b><br>원은 '보이지 않는 상자' 안에 쏙 들어가게 그려져요. 상자의 왼쪽 위와 오른쪽 아래 좌표만 알려 주면 돼요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>사각형, 원(타원), 다각형을 그리고 색을 칠할 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>도형을 하나씩 눌러 보세요. 숨어 있던 ‘보이지 않는 상자’가 나타나요.</li><li>원과 타원은 상자 모양이 어떻게 다른가요?</li></ul>
+<div class="demo" id="d3"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=400, height=300, bg="white")
+canvas.pack()
+
+canvas.create_rectangle(50, 50, 150, 150, fill="orange", outline="black")
+canvas.create_oval(200, 50, 300, 150, fill="yellow")          # 원
+canvas.create_oval(200, 180, 350, 240, fill="pink")           # 타원
+canvas.create_polygon(80, 280, 130, 180, 180, 280, fill="green")
+
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 4차시 ================= -->
+<section class="lesson" id="l4" data-nav="✍️ 4차시 패턴 아트" hidden>
+<h2>✍️ 4차시. 패턴 아트</h2>
+<div class="box key"><b>핵심 개념</b><br>도형을 100개 그리려면 코드를 100줄 써야 할까요? 아니죠! 반복문 마법을 쓰면 몇 줄이면 끝나요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>create_text로 글자를 쓰고, for 반복문으로 많은 도형을 그릴 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>‘다시 실행’을 누를 때마다 동그라미 위치와 색이 바뀌어요.</li><li>range( ) 안의 숫자를 바꿔 동그라미 개수를 늘려 보세요. 코드는 몇 줄 늘어날까요?</li></ul>
+<div class="demo" id="d4"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+import random
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=400, height=300, bg="black")
+canvas.pack()
+
+colors = ["red", "orange", "yellow", "lime", "cyan", "violet"]
+for i in range(30):
+    x = random.randint(0, 380)
+    y = random.randint(0, 280)
+    canvas.create_oval(x, y, x+20, y+20, fill=random.choice(colors))
+
+canvas.create_text(200, 150, text="별빛 축제", fill="white",
+                   font=("맑은 고딕", 28, "bold"))
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 5차시 ================= -->
+<section class="lesson" id="l5" data-nav="🏷️ 5차시 도형 움직이기" hidden>
+<h2>🏷️ 5차시. 도형에 이름표 붙이기 — 움직이기</h2>
+<div class="box key"><b>핵심 개념</b><br>create_로 만든 도형은 번호표(id)를 돌려줘요. 번호표만 있으면 언제든 그 도형을 움직이거나 색을 바꿀 수 있어요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>도형의 id를 저장하고 move, coords, itemconfig, delete로 바꿀 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>창 안의 ‘앞으로!’ 버튼을 눌러 보세요. 공이 얼마나 움직이나요?</li><li>공의 색은 언제, 어떻게 바뀌나요?</li></ul>
+<div class="demo" id="d5"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=400, height=300, bg="white")
+canvas.pack()
+
+ball = canvas.create_oval(20, 130, 60, 170, fill="red")
+
+def go():
+    canvas.move(ball, 20, 0)                 # 오른쪽으로 20칸
+    canvas.itemconfig(ball, fill="blue")
+
+btn = tk.Button(window, text="앞으로!", command=go)
+btn.pack()
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 6차시 ================= -->
+<section class="lesson" id="l6" data-nav="🎬 6차시 애니메이션" hidden>
+<h2>🎬 6차시. 애니메이션</h2>
+<div class="box key"><b>핵심 개념</b><br>만화 영화는 그림을 빠르게 바꿔서 움직이는 것처럼 보여요. after(30, 함수)는 '30밀리초 뒤에 다시 불러 줘!'라는 뜻이에요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>after()를 이용해 도형이 스스로 움직이는 애니메이션을 만들 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>공이 벽에 닿으면 어떻게 되는지 지켜보세요.</li><li>‘한 장면씩’을 눌러 보세요. 애니메이션은 사실 그림 한 장 한 장이에요.</li></ul>
+<div class="demo" id="d6"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=400, height=300, bg="lightblue")
+canvas.pack()
+
+ball = canvas.create_oval(10, 10, 50, 50, fill="tomato")
+dx, dy = 4, 3
+
+def animate():
+    global dx, dy
+    canvas.move(ball, dx, dy)
+    x1, y1, x2, y2 = canvas.coords(ball)
+    if x1 &lt;= 0 or x2 &gt;= 400: dx = -dx       # 좌우 벽에 튕기기
+    if y1 &lt;= 0 or y2 &gt;= 300: dy = -dy       # 위아래 벽에 튕기기
+    window.after(20, animate)
+
+animate()
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>time.sleep()을 쓰면 창이 멈춰 버려요. 애니메이션은 꼭 after()로!</div>
+</section>
+
+<!-- ================= 7차시 ================= -->
+<section class="lesson" id="l7" data-nav="🖱️ 7차시 마우스·키보드" hidden>
+<h2>🖱️ 7차시. 마우스·키보드</h2>
+<div class="box key"><b>핵심 개념</b><br>이제 컴퓨터가 우리 말을 듣게 해 볼까요? 클릭하면 그림이 생기고, 방향키를 누르면 캐릭터가 움직여요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>bind()로 마우스 클릭, 드래그, 키보드 입력에 반응할 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>도화지 아무 곳이나 클릭해 보세요.</li><li>도화지를 한 번 클릭한 뒤 키보드 방향키를 눌러 보세요. (아래 화살표 버튼도 돼요)</li></ul>
+<div class="demo" id="d7"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=400, height=300, bg="white")
+canvas.pack()
+hero = canvas.create_rectangle(180, 130, 220, 170, fill="purple")
+
+def click(event):                      # 클릭한 곳에 동그라미
+    canvas.create_oval(event.x-5, event.y-5, event.x+5, event.y+5, fill="gold")
+
+def key(event):
+    if event.keysym == "Left":  canvas.move(hero, -10, 0)
+    if event.keysym == "Right": canvas.move(hero, 10, 0)
+    if event.keysym == "Up":    canvas.move(hero, 0, -10)
+    if event.keysym == "Down":  canvas.move(hero, 0, 10)
+
+canvas.bind("&lt;Button-1&gt;", click)
+window.bind("&lt;Key&gt;", key)
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 8차시 ================= -->
+<section class="lesson" id="l8" data-nav="📦 8차시 리스트 상자" hidden>
+<h2>📦 8차시. 리스트 상자</h2>
+<div class="box key"><b>핵심 개념</b><br>스택과 큐를 만들기 전 준비 운동! 리스트 속 숫자들을 상자로 그려서 '눈에 보이는 리스트'를 만들어요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>리스트의 값을 Canvas에 상자 그림으로 표현하고, 다시 그리기(redraw)를 할 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>입력 칸에 값을 쓰고 ‘추가’를 눌러 보세요.</li><li>새 상자는 어느 쪽에 생기나요? 아래 items 리스트와 비교해 보세요.</li></ul>
+<div class="demo" id="d8"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+window = tk.Tk()
+canvas = tk.Canvas(window, width=500, height=150, bg="white")
+canvas.pack()
+entry = tk.Entry(window)
+entry.pack()
+
+items = []
+
+def draw():
+    canvas.delete("all")                    # 싹 지우고
+    for i, v in enumerate(items):           # 리스트 순서대로 다시 그리기
+        x = 20 + i * 70
+        canvas.create_rectangle(x, 50, x+60, 110, fill="lightgreen")
+        canvas.create_text(x+30, 80, text=v, font=("Arial", 14))
+
+def add():
+    items.append(entry.get())
+    entry.delete(0, tk.END)
+    draw()
+
+tk.Button(window, text="추가", command=add).pack()
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 9차시 ================= -->
+<section class="lesson" id="l9" data-nav="🥞 9차시 스택" hidden>
+<h2>🥞 9차시. 팬케이크 탑 — 스택(Stack) 시각화</h2>
+<div class="box key"><b>핵심 개념</b><br>팬케이크를 쌓으면 맨 위의 것부터 먹게 되죠? 이게 바로 스택! 웹 브라우저의 '뒤로 가기', 실행 취소(Ctrl+Z)도 스택이에요.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>스택의 LIFO(나중에 들어온 것이 먼저 나감) 원리를 이해하고 push/pop을 Canvas로 표현할 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>재료 이름을 쓰고 PUSH, 그리고 POP을 눌러 보세요. 어느 팬케이크가 먼저 나오나요?</li><li>6장보다 더 쌓거나, 빈 접시에서 POP을 하면 어떤 말이 나오나요?</li></ul>
+<div class="demo" id="d9"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+MAX = 6
+stack = []
+window = tk.Tk()
+window.title("팬케이크 스택")
+canvas = tk.Canvas(window, width=300, height=380, bg="ivory")
+canvas.pack()
+entry = tk.Entry(window); entry.pack()
+msg = tk.Label(window, text="재료를 넣고 PUSH!"); msg.pack()
+
+def draw():
+    canvas.delete("all")
+    canvas.create_rectangle(70, 40, 230, 350, outline="gray", width=3)  # 접시통
+    for i, v in enumerate(stack):
+        y = 340 - i * 50                       # 아래부터 위로 쌓기
+        canvas.create_rectangle(80, y-40, 220, y, fill="sandybrown")
+        canvas.create_text(150, y-20, text=v, font=("Arial", 14, "bold"))
+    if stack:
+        top_y = 340 - (len(stack)-1) * 50 - 20
+        canvas.create_text(260, top_y, text="← top", fill="red")
+
+def push():
+    if len(stack) &gt;= MAX:
+        msg.config(text="꽉 찼어요! (Overflow)"); return
+    stack.append(entry.get() or "\u{1f95e}")
+    entry.delete(0, tk.END)
+    msg.config(text="쌓았어요!"); draw()
+
+def pop():
+    if not stack:
+        msg.config(text="비어 있어요! (Underflow)"); return
+    msg.config(text=f"'{stack.pop()}' 를 꺼냈어요"); draw()
+
+tk.Button(window, text="PUSH", command=push).pack(side="left", padx=20)
+tk.Button(window, text="POP", command=pop).pack(side="right", padx=20)
+draw()
+window.mainloop()</pre>
+</section>
+
+<!-- ================= 10차시 ================= -->
+<section class="lesson" id="l10" data-nav="🎢 10차시 큐·최종 프로젝트" hidden>
+<h2>🎢 10차시. 놀이공원 줄서기 — 큐(Queue) 시각화 &amp; 최종 프로젝트</h2>
+<div class="box key"><b>핵심 개념</b><br>놀이기구 줄은 먼저 선 사람이 먼저 타요. 이것이 큐! 프린터 인쇄 순서, 게임 대기열도 모두 큐랍니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>큐의 FIFO(먼저 온 사람이 먼저 나감) 원리를 이해하고, 스택과 큐를 하나의 프로그램으로 완성할 수 있다.</li></ul></div>
+<h3>먼저 실행해 보기 — 완성하면 이렇게 돼요</h3>
+<div class="fig"><b>직접 해 보기 — 코드를 실행한 결과 창이에요</b>
+<ul class="try"><li>친구 이름을 쓰고 ‘줄 서기’, 그리고 ‘탑승’을 눌러 보세요. 누가 먼저 타나요?</li><li>줄에 선 친구(동그라미)를 직접 클릭해도 탑승해요. 9차시 팬케이크와 무엇이 다른가요?</li></ul>
+<div class="demo" id="d10"></div></div>
+<h3>전체 실습 코드</h3>
+<p class="hint">위에서 만져 본 결과는 바로 이 코드가 만든 거예요. 그대로 따라 쓰고 실행해 보세요.</p>
+<pre>import tkinter as tk
+
+queue = []
+window = tk.Tk()
+window.title("놀이공원 큐")
+canvas = tk.Canvas(window, width=560, height=200, bg="honeydew")
+canvas.pack()
+entry = tk.Entry(window); entry.pack()
+msg = tk.Label(window, text="친구 이름을 넣고 줄 세우기!"); msg.pack()
+
+def draw():
+    canvas.delete("all")
+    canvas.create_text(40, 100, text="\u{1f3a2}\n입구", font=("Arial", 14))
+    for i, v in enumerate(queue):
+        x = 90 + i * 75
+        canvas.create_oval(x, 70, x+60, 130, fill="lightskyblue", tags="person")
+        canvas.create_text(x+30, 100, text=v)
+    if queue:
+        canvas.create_text(120, 50, text="front", fill="red")
+        rx = 90 + (len(queue)-1) * 75 + 30
+        canvas.create_text(rx, 150, text="rear", fill="blue")
+
+def enqueue():
+    if len(queue) &gt;= 6:
+        msg.config(text="줄이 너무 길어요!"); return
+    queue.append(entry.get() or "친구")
+    entry.delete(0, tk.END); draw()
+
+def dequeue(event=None):
+    if not queue:
+        msg.config(text="줄에 아무도 없어요!"); return
+    msg.config(text=f"{queue.pop(0)} 탑승! \u{1f389}"); draw()
+
+tk.Button(window, text="줄 서기 (enqueue)", command=enqueue).pack(side="left", padx=20)
+tk.Button(window, text="탑승 (dequeue)", command=dequeue).pack(side="right", padx=20)
+canvas.tag_bind("person", "&lt;Button-1&gt;", dequeue)   # 사람을 클릭해도 탑승!
+draw()
+window.mainloop()</pre>
+<div class="box tip"><b>💡 꿀팁</b><br>pop(0)은 맨 앞, pop()은 맨 뒤! 이 한 글자 차이가 스택과 큐를 가릅니다.</div>
+</section>
+
+</main>
+<footer>캔버스 모험대 · 파이썬 tkinter Canvas 10차시 수업</footer>
+
+<script>
+/* ============ 실행 결과 창 (가짜 tkinter) ============ */
+(function(){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 창 하나를 만든다: o = {title, w, h, bg, widgets(창 안 위젯 HTML), controls(창 밖 버튼 HTML)} */
+function tkWindow(n,o){
+  const el=document.getElementById('d'+n); if(!el) return null;
+  el.innerHTML=`<div class="tkw" style="width:${o.w+2}px"><div class="tkt"><span>🪶</span><span class="tt">${o.title||'tk'}</span><span class="tc">─☐✕</span></div>
+<svg viewBox="0 0 ${o.w} ${o.h}" style="background:${o.bg}" role="img"></svg><div class="tkb">${o.widgets||''}</div></div>
+<div class="ctl">${o.controls||''}</div><p class="msg" role="status"></p>`;
+  const q=s=>el.querySelector(s);
+  return {el,q,svg:q('svg'),msg:q('.msg'),w:o.w,h:o.h};
+}
+/* 마우스 위치를 도화지 좌표로 바꾼다 */
+function point(e,d){
+  const r=d.svg.getBoundingClientRect(),c=(v,m)=>Math.max(0,Math.min(m,Math.round(v)));
+  return {x:c((e.clientX-r.left)*d.w/r.width,d.w),y:c((e.clientY-r.top)*d.h/r.height,d.h)};
+}
+const list=a=>'['+a.map(v=>`"${esc(v)}"`).join(', ')+']';
+
+/* ---------- 1차시: 첫 도화지 ---------- */
+(function(){
+  const colors=['lightyellow','lightblue','pink','white'];
+  const d=tkWindow(1,{title:'나의 첫 도화지',w:400,h:300,bg:'lightyellow',
+    controls:`<span class="lab">bg =</span>${colors.map(c=>`<button class="qb" data-bg="${c}">"${c}"</button>`).join('')}
+<button class="qb" data-run="1">▶ 다시 실행</button><button class="qb" data-run="0">mainloop() 빼고 실행</button>`});
+  if(!d) return;
+  let bg='lightyellow',open=true,timer;
+  function draw(){
+    d.svg.style.background=bg; d.q('.tkw').style.visibility=open?'visible':'hidden';
+    d.el.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('on',b.dataset.bg==bg));
+    d.msg.textContent=open?`액자(창) 안에 가로 400, 세로 300짜리 ${bg} 도화지가 붙어 있어요.`:'창이 번쩍하고 사라졌어요! mainloop()가 있어야 창이 계속 떠 있어요.';
+  }
+  d.el.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;draw()});
+  d.el.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{
+    clearTimeout(timer); open=true; draw();
+    if(b.dataset.run=='0') timer=setTimeout(()=>{open=false;draw()},450);
+  });
+  draw();
+})();
+
+/* ---------- 2차시: 좌표와 선 ---------- */
+(function(){
+  const d=tkWindow(2,{w:400,h:300,bg:'white',controls:'<button class="qb" id="g2">📏 좌표 눈금 보기</button>'});
+  if(!d) return;
+  let pt=null,grid=false;
+  d.svg.style.cursor='crosshair'; d.svg.style.touchAction='none';
+  function draw(){
+    let s='';
+    if(grid) for(let t=50;t<400;t+=50){
+      s+=`<line x1="${t}" y1="0" x2="${t}" y2="300" stroke="#dfe5f1"/><text x="${t+2}" y="10" font-size="10" fill="#7b86a3">${t}</text>`;
+      if(t<300) s+=`<line x1="0" y1="${t}" x2="400" y2="${t}" stroke="#dfe5f1"/><text x="2" y="${t-2}" font-size="10" fill="#7b86a3">${t}</text>`;
+    }
+    s+=`<line x1="0" y1="0" x2="400" y2="300" stroke="red" stroke-width="3"/>
+<line x1="200" y1="0" x2="200" y2="300" stroke="blue"/>
+<polyline points="50,250 200,50 350,250 50,250" fill="none" stroke="green" stroke-width="4"/>`;
+    if(pt){
+      const right=pt.x>310;
+      s+=`<g pointer-events="none"><line x1="${pt.x}" y1="0" x2="${pt.x}" y2="300" stroke="#1d2b53" stroke-dasharray="4 4" opacity=".5"/>
+<line x1="0" y1="${pt.y}" x2="400" y2="${pt.y}" stroke="#1d2b53" stroke-dasharray="4 4" opacity=".5"/>
+<circle cx="${pt.x}" cy="${pt.y}" r="4" fill="#f5a300" stroke="#1d2b53"/>
+<text x="${right?pt.x-8:pt.x+8}" y="${pt.y<24?pt.y+20:pt.y-8}" text-anchor="${right?'end':'start'}" font-weight="700" fill="#1d2b53" stroke="white" stroke-width="3" paint-order="stroke">(${pt.x}, ${pt.y})</text></g>`;
+    }
+    d.svg.innerHTML=s;
+    d.q('#g2').textContent='📏 좌표 눈금 '+(grid?'숨기기':'보기'); d.q('#g2').classList.toggle('on',grid);
+    d.msg.textContent=pt?`지금 위치는 x = ${pt.x}, y = ${pt.y} — 오른쪽으로 갈수록 x가, 아래로 갈수록 y가 커져요.`:'도화지 위에서 마우스를 움직이면 그 자리의 좌표 (x, y)가 보여요.';
+  }
+  d.svg.onpointermove=d.svg.onpointerdown=e=>{pt=point(e,d);draw()};
+  d.svg.onpointerleave=e=>{if(e.pointerType=='mouse'){pt=null;draw()}};
+  d.q('#g2').onclick=()=>{grid=!grid;draw()};
+  draw();
+})();
+
+/* ---------- 3차시: 사각형과 원 ---------- */
+(function(){
+  const d=tkWindow(3,{w:400,h:300,bg:'white'});
+  if(!d) return;
+  const S={rect:{name:'사각형',call:'create_rectangle(50, 50, 150, 150)',box:[50,50,150,150]},
+    circle:{name:'원',call:'create_oval(200, 50, 300, 150)',box:[200,50,300,150]},
+    ellipse:{name:'타원',call:'create_oval(200, 180, 350, 240)',box:[200,180,350,240]},
+    poly:{name:'삼각형',call:'create_polygon(80, 280, 130, 180, 180, 280)',pts:[[80,280],[130,180],[180,280]]}};
+  let sel=null;
+  const T='font-size="12" font-weight="700" fill="#1d2b53" stroke="white" stroke-width="3" paint-order="stroke" text-anchor="middle"';
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#f5a300" stroke="#1d2b53"/>`;
+  function draw(){
+    const A='role="button" tabindex="0" style="cursor:pointer"';
+    let s=`<rect data-k="rect" ${A} x="50" y="50" width="100" height="100" fill="orange" stroke="black"/>
+<ellipse data-k="circle" ${A} cx="250" cy="100" rx="50" ry="50" fill="yellow" stroke="black"/>
+<ellipse data-k="ellipse" ${A} cx="275" cy="210" rx="75" ry="30" fill="pink" stroke="black"/>
+<polygon data-k="poly" ${A} points="80,280 130,180 180,280" fill="green"/>`;
+    const sh=S[sel];
+    if(sh&&sh.pts) s+=`<g pointer-events="none">${sh.pts.map(([x,y])=>dot(x,y)+`<text x="${x}" y="${y>200?y+16:y-9}" ${T}>(${x}, ${y})</text>`).join('')}</g>`;
+    else if(sh){const [a,b,c,e]=sh.box;
+      s+=`<g pointer-events="none"><rect x="${a}" y="${b}" width="${c-a}" height="${e-b}" fill="none" stroke="#1d2b53" stroke-width="1.6" stroke-dasharray="6 4"/>${dot(a,b)}${dot(c,e)}
+<text x="${a}" y="${b-9}" ${T}>(${a}, ${b})</text><text x="${c}" y="${e+17}" ${T}>(${c}, ${e})</text></g>`;}
+    d.svg.innerHTML=s;
+    d.msg.innerHTML=!sh?'도형을 눌러 보세요. 그 도형을 그릴 때 알려 준 좌표가 나타나요.'
+      :sh.pts?`삼각형은 꼭짓점 3개의 좌표를 차례로 알려 줘요 → <code>${sh.call}</code>`
+      :`${sh.name}의 상자: 왼쪽 위 (${sh.box[0]}, ${sh.box[1]}) · 오른쪽 아래 (${sh.box[2]}, ${sh.box[3]}) → <code>${sh.call}</code>`;
+  }
+  d.svg.onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;sel=k||null;draw()};
+  d.svg.onkeydown=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k&&(e.key=='Enter'||e.key==' ')){e.preventDefault();sel=k;draw()}};
+  draw();
+})();
+
+/* ---------- 4차시: 패턴 아트 ---------- */
+(function(){
+  const d=tkWindow(4,{w:400,h:300,bg:'black',
+    controls:'<button class="qb" id="r4">🎲 다시 실행</button><label>range(<input type="range" id="n4" min="1" max="100" value="30" aria-label="동그라미 개수"><span id="c4">30</span>)</label>'});
+  if(!d) return;
+  const colors=['red','orange','yellow','lime','cyan','violet'];
+  const rand=n=>Math.floor(Math.random()*n);
+  function draw(){
+    const n=+d.q('#n4').value; let s='';
+    for(let i=0;i<n;i++){const x=rand(381),y=rand(281);s+=`<ellipse cx="${x+10}" cy="${y+10}" rx="10" ry="10" fill="${colors[rand(6)]}" stroke="black"/>`;}
+    s+=`<text x="200" y="150" text-anchor="middle" dominant-baseline="central" fill="white" font-family="'Malgun Gothic','Pretendard',sans-serif" font-size="37" font-weight="700">별빛 축제</text>`;
+    d.svg.innerHTML=s; d.q('#c4').textContent=n;
+    d.msg.textContent=`동그라미 ${n}개를 그렸어요. 숫자만 바꿨을 뿐, 코드 줄 수는 그대로예요!`;
+  }
+  d.q('#r4').onclick=draw; d.q('#n4').oninput=draw; draw();
+})();
+
+/* ---------- 5차시: 도형 움직이기 ---------- */
+(function(){
+  const d=tkWindow(5,{w:400,h:300,bg:'white',widgets:'<button id="go5">앞으로!</button>',controls:'<button class="qb" id="re5">↺ 처음으로</button>'});
+  if(!d) return;
+  let steps=0;
+  function draw(){
+    const x=20+steps*20;
+    d.svg.innerHTML=`<ellipse cx="${x+20}" cy="150" rx="20" ry="20" fill="${steps?'blue':'red'}" stroke="black"/>`;
+    d.q('#re5').disabled=!steps;
+    d.msg.textContent=!steps?'ball = 1 ← 공의 번호표(id). 창 안의 ‘앞으로!’ 버튼을 눌러 보세요.'
+      :`버튼을 ${steps}번 눌렀어요 → 공이 ${steps*20}칸 이동, 지금 왼쪽 끝 x = ${x}${x>=400?' (도화지 밖으로 나갔어요!)':''}`;
+  }
+  d.q('#go5').onclick=()=>{steps++;draw()}; d.q('#re5').onclick=()=>{steps=0;draw()}; draw();
+})();
+
+/* ---------- 6차시: 애니메이션 ---------- */
+(function(){
+  const d=tkWindow(6,{w:400,h:300,bg:'lightblue',
+    controls:'<button class="qb" id="p6">▶ 실행</button><button class="qb" id="s6">⏭ 한 장면씩</button><button class="qb" id="re6">↺ 처음으로</button>'});
+  if(!d) return;
+  let x,y,dx,dy,frame,timer=null;
+  const reset=()=>{x=10;y=10;dx=4;dy=3;frame=0};
+  function draw(){
+    d.svg.innerHTML=`<ellipse cx="${x+20}" cy="${y+20}" rx="20" ry="20" fill="tomato" stroke="black"/>`;
+    d.q('#p6').textContent=timer?'⏸ 멈춤':'▶ 실행'; d.q('#p6').classList.toggle('on',!!timer); d.q('#s6').disabled=!!timer;
+    d.msg.innerHTML=`<span class="mono">장면 ${frame} · 공 위치 (${x}, ${y}) · dx = ${dx}, dy = ${dy}</span><br>벽에 닿으면 dx나 dy의 부호(+/−)가 뒤집혀요.`;
+  }
+  function step(){
+    x+=dx; y+=dy;
+    if(x<=0||x+40>=400) dx=-dx;      // 좌우 벽
+    if(y<=0||y+40>=300) dy=-dy;      // 위아래 벽
+    frame++; draw();
+  }
+  const play=on=>{clearInterval(timer);timer=on?setInterval(step,20):null;draw()};
+  d.q('#p6').onclick=()=>play(!timer); d.q('#s6').onclick=step; d.q('#re6').onclick=()=>{reset();draw()};
+  reset(); draw();
+  /* 6차시를 보고 있을 때만 움직인다 (움직임 줄이기 설정이면 자동 실행 안 함) */
+  const sec=d.el.closest('.lesson');
+  const sync=()=>{ if(sec.hidden) play(false); else if(!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true); };
+  new MutationObserver(sync).observe(sec,{attributes:true,attributeFilter:['hidden']});
+})();
+
+/* ---------- 7차시: 마우스·키보드 ---------- */
+(function(){
+  const d=tkWindow(7,{w:400,h:300,bg:'white',
+    controls:`<span class="lab">방향키 대신 누르기</span>${[['Left','←'],['Up','↑'],['Down','↓'],['Right','→']].map(([k,s])=>`<button class="qb" data-key="${k}" aria-label="${k}">${s}</button>`).join('')}<button class="qb" id="re7">↺ 처음으로</button>`});
+  if(!d) return;
+  const MOVE={Left:[-10,0],Right:[10,0],Up:[0,-10],Down:[0,10]},START='도화지를 클릭하거나 방향키를 눌러 보세요.';
+  let hx=180,hy=130,dots=[],last=START;
+  d.svg.tabIndex=0; d.svg.style.cursor='pointer'; d.svg.style.touchAction='none';
+  function draw(){
+    d.svg.innerHTML=`<rect x="${hx}" y="${hy}" width="40" height="40" fill="purple" stroke="black"/>`
+      +dots.map(p=>`<ellipse cx="${p.x}" cy="${p.y}" rx="5" ry="5" fill="gold" stroke="black"/>`).join('');
+    d.msg.textContent=last;
+  }
+  function move(k){const m=MOVE[k]; if(!m) return false; hx+=m[0]; hy+=m[1]; last=`키보드 사건! event.keysym = "${k}" → 주인공이 10칸 이동`; draw(); return true;}
+  d.svg.onpointerdown=e=>{const p=point(e,d);dots.push(p);if(dots.length>200)dots.shift();last=`마우스 사건! event.x = ${p.x}, event.y = ${p.y} → 그 자리에 금색 점`;draw();d.svg.focus({preventScroll:true})};
+  d.svg.onkeydown=e=>{if(move(e.key.replace('Arrow','')))e.preventDefault()};
+  d.el.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>move(b.dataset.key));
+  d.q('#re7').onclick=()=>{hx=180;hy=130;dots=[];last=START;draw()};
+  draw();
+})();
+
+/* ---------- 8차시: 리스트 상자 ---------- */
+(function(){
+  const d=tkWindow(8,{w:500,h:150,bg:'white',widgets:'<input id="e8" maxlength="6" placeholder="값 입력" aria-label="리스트에 넣을 값"><button id="a8">추가</button>',
+    controls:'<button class="qb" id="re8">↺ 리스트 비우기</button>'});
+  if(!d) return;
+  let items=['3','7','5'];
+  function draw(){
+    d.svg.innerHTML=items.map((v,i)=>{const x=20+i*70;
+      return `<rect x="${x}" y="50" width="60" height="60" fill="lightgreen" stroke="black"/><text x="${x+30}" y="80" text-anchor="middle" dominant-baseline="central" font-size="19">${esc(v)}</text>`}).join('');
+    d.q('#re8').disabled=!items.length;
+    d.msg.innerHTML=`<span class="mono">items = ${list(items)}</span>${items.length>7?'<br>상자가 도화지 밖으로 넘어갔어요. 도화지 가로는 500뿐이에요!':''}`;
+  }
+  d.q('#a8').onclick=()=>{items.push(d.q('#e8').value);d.q('#e8').value='';draw()};
+  d.q('#re8').onclick=()=>{items=[];draw()};
+  draw();
+})();
+
+/* ---------- 9차시: 스택 ---------- */
+(function(){
+  const MAX=6;
+  const d=tkWindow(9,{title:'팬케이크 스택',w:300,h:380,bg:'ivory',
+    widgets:'<input id="e9" maxlength="6" placeholder="재료 입력" aria-label="팬케이크 재료"><p class="lbl" id="m9">재료를 넣고 PUSH!</p><div class="row"><button id="pu9">PUSH</button><button id="po9">POP</button></div>'});
+  if(!d) return;
+  let stack=['딸기','초코'];
+  const say=t=>d.q('#m9').textContent=t;
+  function draw(){
+    let s='<rect x="70" y="40" width="160" height="310" fill="none" stroke="gray" stroke-width="3"/>';
+    stack.forEach((v,i)=>{const y=340-i*50;
+      s+=`<rect x="80" y="${y-40}" width="140" height="40" fill="sandybrown" stroke="black"/><text x="150" y="${y-20}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700">${esc(v)}</text>`});
+    if(stack.length) s+=`<text x="260" y="${340-(stack.length-1)*50-20}" text-anchor="middle" dominant-baseline="central" fill="red">← top</text>`;
+    d.svg.innerHTML=s;
+    d.msg.innerHTML=`<span class="mono">stack = ${list(stack)}</span><br>나중에 쌓은 것이 먼저 나와요 (LIFO) · ${stack.length} / ${MAX}장`;
+  }
+  d.q('#pu9').onclick=()=>{
+    if(stack.length>=MAX){say('꽉 찼어요! (Overflow)');return}
+    stack.push(d.q('#e9').value||'🥞'); d.q('#e9').value=''; say('쌓았어요!'); draw();
+  };
+  d.q('#po9').onclick=()=>{
+    if(!stack.length){say('비어 있어요! (Underflow)');return}
+    say(`'${stack.pop()}' 를 꺼냈어요`); draw();
+  };
+  draw();
+})();
+
+/* ---------- 10차시: 큐 ---------- */
+(function(){
+  const d=tkWindow(10,{title:'놀이공원 큐',w:560,h:200,bg:'honeydew',
+    widgets:'<input id="e10" maxlength="4" placeholder="이름 입력" aria-label="친구 이름"><p class="lbl" id="m10">친구 이름을 넣고 줄 세우기!</p><div class="row"><button id="en10">줄 서기 (enqueue)</button><button id="de10">탑승 (dequeue)</button></div>'});
+  if(!d) return;
+  let queue=['민지','준호','서연'];
+  const say=t=>d.q('#m10').textContent=t;
+  function draw(){
+    let s='<text text-anchor="middle" font-size="19"><tspan x="40" y="95">🎢</tspan><tspan x="40" y="118">입구</tspan></text>';
+    queue.forEach((v,i)=>{const x=90+i*75;
+      s+=`<g data-person="1" role="button" tabindex="0" style="cursor:pointer"><ellipse cx="${x+30}" cy="100" rx="30" ry="30" fill="lightskyblue" stroke="black"/><text x="${x+30}" y="100" text-anchor="middle" dominant-baseline="central" pointer-events="none">${esc(v)}</text></g>`});
+    if(queue.length) s+=`<text x="120" y="50" text-anchor="middle" dominant-baseline="central" fill="red">front</text><text x="${90+(queue.length-1)*75+30}" y="150" text-anchor="middle" dominant-baseline="central" fill="blue">rear</text>`;
+    d.svg.innerHTML=s;
+    d.msg.innerHTML=`<span class="mono">queue = ${list(queue)}</span><br>먼저 온 친구가 먼저 타요 (FIFO) · ${queue.length} / 6명`;
+  }
+  function dequeue(){
+    if(!queue.length){say('줄에 아무도 없어요!');return}
+    say(`${queue.shift()} 탑승! 🎉`); draw();
+  }
+  d.q('#en10').onclick=()=>{
+    if(queue.length>=6){say('줄이 너무 길어요!');return}
+    queue.push(d.q('#e10').value||'친구'); d.q('#e10').value=''; draw();
+  };
+  d.q('#de10').onclick=dequeue;
+  d.svg.onclick=e=>{if(e.target.closest('[data-person]'))dequeue()};   // 사람을 클릭해도 탑승!
+  d.svg.onkeydown=e=>{if(e.target.closest('[data-person]')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();dequeue()}};
+  draw();
+})();
+})();
+</script>
+
+<script>
+/* ============ 차시 메뉴 · 이전/다음 · 코드 복사 ============ */
+(function(){
+const L=[...document.querySelectorAll('.lesson')],menu=document.querySelector('#menu');
+L.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s.dataset.nav;b.onclick=()=>show(i);menu.appendChild(b);
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<button ${i?'':'style="visibility:hidden"'} data-go="${i-1}">◀ 이전 차시</button><button ${i<L.length-1?'':'style="visibility:hidden"'} data-go="${i+1}">다음 차시 ▶</button>`;
+ pg.querySelectorAll('button').forEach(x=>x.onclick=()=>show(+x.dataset.go));s.appendChild(pg);
+});
+function show(i){
+ if(i<0||i>=L.length)return;
+ L.forEach((s,j)=>s.hidden=j!=i);menu.querySelectorAll('button').forEach((b,j)=>(b.classList.toggle('on',j==i),b.setAttribute('aria-pressed',String(j==i))));
+ const mb=menu.children[i];menu.scrollLeft=mb.offsetLeft-menu.offsetLeft-(menu.clientWidth-mb.offsetWidth)/2;try{history.replaceState(null,'','#'+L[i].id)}catch(e){}window.scrollTo(0,0);
+}
+document.querySelectorAll('pre').forEach(p=>{const text=p.textContent;const b=document.createElement('button');b.className='cp';b.textContent='복사';
+ b.onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy')}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}catch{b.textContent='복사 실패';setTimeout(()=>b.textContent='복사',1200)}};p.appendChild(b)});
+show(Math.max(0,L.findIndex(s=>'#'+s.id==location.hash)));
+})();
+</script>
+</body>
+</html>
