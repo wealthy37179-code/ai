@@ -63,11 +63,8 @@ const W={apple:'사과',school:'학교',friend:'친구',music:'음악',window:'�
 const CODE=`1|from tkinter import *
 1|import random
 1|# ① 데이터와 상태
-2|WORDS = {
-2|    "apple": "사과", "school": "학교", "friend": "친구",
-2|    "music": "음악", "window": "창문", "library": "도서관",
-2|    "beautiful": "아름다운", "important": "중요한",
-2|}
+2|WORDS = {"apple": "사과", "school": "학교", "friend": "친구", "music": "음악",
+2|         "window": "창문", "library": "도서관", "beautiful": "아름다운", "important": "중요한"}
 7|LEVELS = {"쉬움": 2600, "보통": 2000, "어려움": 1400}
 2|falling = []
 5|score = 0
@@ -83,9 +80,7 @@ const CODE=`1|from tkinter import *
 5|    if not running:
 5|        return
 2|    word = random.choice(list(WORDS))
-2|    item = canvas.create_text(
-2|        random.randint(95, 505), 20, text=word,
-2|        font=("Arial", 18, "bold"), fill="#2747c9")
+2|    item = canvas.create_text(random.randint(95, 505), 20, text=word, font=("Arial", 18, "bold"), fill="#2747c9")
 2|    falling.append((item, word))
 3-5|    window.after(2000, spawn_word)
 6-6|    spawn_job = window.after(2000, spawn_word)
@@ -119,24 +114,19 @@ const CODE=`1|from tkinter import *
 4|    if not answer:
 4|        return
 4|    found = False
-4|    ordered = sorted(falling,
-4|                     key=lambda f: canvas.coords(f[0])[1],
-4|                     reverse=True)
+4|    ordered = sorted(falling, key=lambda f: canvas.coords(f[0])[1], reverse=True)
 4|    for item, word in ordered:
 4|        if WORDS[word] == answer:
 4|            found = True
 4|            canvas.delete(item)
 4|            falling.remove((item, word))
-4-4|            message_label.config(text=f"정답! {word} = {answer}",
-4-4|                                 fg="green")
+4-4|            message_label.config(text=f"정답! {word} = {answer}", fg="green")
 5|            score += 10
 5|            update_info()
-5|            message_label.config(text=f"정답! {word} = {answer} (+10점)",
-5|                                 fg="green")
+5|            message_label.config(text=f"정답! {word} = {answer} (+10점)", fg="green")
 4|            break
 4|    if not found:
-4|        message_label.config(text="화면 속 단어의 뜻을 다시 생각해 보세요.",
-4|                             fg="red")
+4|        message_label.config(text="화면 속 단어의 뜻을 다시 생각해 보세요.", fg="red")
 4|    entry.delete(0, END)
 5|def update_info():
 5|    info_label.config(text=f"점수 {score}  |  목숨 {'♥' * lives}")
@@ -146,10 +136,8 @@ const CODE=`1|from tkinter import *
 6|    cancel_jobs()
 5|    entry.config(state="disabled")
 8|    pause_button.config(state="disabled")
-5|    canvas.create_text(300, 170, text="GAME OVER",
-5|                       font=("Arial", 32, "bold"), fill="#c93232")
-5|    message_label.config(text=f"최종 점수 {score}점! 다시 도전해 보세요.",
-5|                         fg="black")
+5|    canvas.create_text(300, 170, text="GAME OVER", font=("Arial", 32, "bold"), fill="#c93232")
+5|    message_label.config(text=f"최종 점수 {score}점! 다시 도전해 보세요.", fg="black")
 6|def cancel_jobs():
 6|    global move_job, spawn_job
 6|    if move_job is not None:
@@ -201,12 +189,10 @@ const CODE=`1|from tkinter import *
 1|window.resizable(False, False)
 5|info_label = Label(window, font=("맑은 고딕", 14))
 5|info_label.pack(pady=10)
-1|canvas = Canvas(window, width=600, height=360,
-1|                bg="#f4f7ff", highlightthickness=0)
+1|canvas = Canvas(window, width=600, height=360, bg="#f4f7ff", highlightthickness=0)
 1|canvas.pack(padx=16)
 1-5|canvas.create_line(0, 338, 600, 338, fill="#bdc8e6", dash=(4, 4))
-1-1|canvas.create_text(300, 20, text="apple",
-1-1|                   font=("Arial", 18, "bold"), fill="#2747c9")
+1-1|canvas.create_text(300, 20, text="apple", font=("Arial", 18, "bold"), fill="#2747c9")
 4|entry = Entry(window, font=("맑은 고딕", 14))
 4|entry.pack(fill="x", padx=16, pady=10)
 4|entry.bind("<Return>", check_answer)
@@ -219,18 +205,14 @@ const CODE=`1|from tkinter import *
 7|Label(option_frame, text="난이도").pack(side="left")
 7|level_var = StringVar(value="보통")
 7|for name in LEVELS:
-7|    Radiobutton(option_frame, text=name, value=name,
-7|                variable=level_var).pack(side="left")
-7|speed_scale = Scale(option_frame, from_=1, to=5,
-7|                    orient="horizontal", label="속도", length=140)
+7|    Radiobutton(option_frame, text=name, value=name, variable=level_var).pack(side="left")
+7|speed_scale = Scale(option_frame, from_=1, to=5, orient="horizontal", label="속도", length=140)
 7|speed_scale.set(2)
 7|speed_scale.pack(side="left", padx=12)
 6|controls = Frame(window)
 6|controls.pack(pady=10)
-6|Button(controls, text="게임 시작 / 다시 시작",
-6|       command=start_game).pack(side="left", padx=5)
-8|pause_button = Button(controls, text="일시정지",
-8|                      command=toggle_pause, state="disabled")
+6|Button(controls, text="게임 시작 / 다시 시작", command=start_game).pack(side="left", padx=5)
+8|pause_button = Button(controls, text="일시정지", command=toggle_pause, state="disabled")
 8|pause_button.pack(side="left", padx=5)
 1|# ④ 실행
 8|window.protocol("WM_DELETE_WINDOW", close_window)
