@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tkinter 위젯과 Canvas · 1~21차시</title>
+<meta name="claude:search" content="파이썬 tkinter의 Label, Button, Entry, Text, Checkbutton, Radiobutton, Scale 위젯과 Frame, pack, grid 배치, Canvas 그림 그리기, 그리고 영단어 게임에 필요한 Enter 키·리스트·sorted·after 예약 취소를 21차시로 배우는 수업 자료입니다. 차시마다 실행 창을 직접 만져 보고 그 아래에서 전체 코드를 확인합니다. 남색 헤더와 위쪽 차시 메뉴가 있는 교재 스타일입니다.">
+<style>
+:root{--ink:#1d2b53;--mut:#5b6785;--bg:#f3f6fb;--card:#fff;--line:#d9e0ee;--acc:#0f8b8d;--fail:#e5484d;--star:#f5a300;--code:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px)}
+header p{margin:6px 0 0;color:#b9c5e6}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(23px,3.4vw,31px);margin:0 0 18px;line-height:1.35}
+.lesson h3{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.key{border-left:6px solid var(--acc);background:#e8f6f6}
+pre{position:relative;background:var(--code);color:#e8eeff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 "D2Coding",Consolas,"Courier New",monospace;margin:10px 0}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#2c3d6b;color:#cfd9f5;font-size:12px;padding:4px 10px;cursor:pointer}
+.nw{background:rgba(245,163,0,.3);border-radius:3px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.hint{color:var(--mut);font-size:14px;margin:4px 0}
+.btns{display:flex;gap:8px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}
+.btns button,.op button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 14px;cursor:pointer}
+.btns button.next{background:var(--star);border-color:var(--star)}
+.op button:disabled{opacity:.38;cursor:default}
+.host{min-height:60px;text-align:center;color:var(--mut)}
+.tkw{max-width:640px;margin:0 auto;background:#ececec;border:2px solid #9aa5bd;border-radius:8px;overflow:hidden;color:var(--ink);text-align:left}
+.tb{display:flex;justify-content:space-between;background:#fff;padding:5px 12px;font-size:14px;border-bottom:1px solid var(--line)}
+.tb b{cursor:pointer;color:var(--fail)}
+.tkw canvas{display:block;width:calc(100% - 32px);height:auto;margin:10px 16px 0}
+.inf{text-align:center;font-weight:700;padding:10px 0 0}
+.tkw .en{display:block;width:calc(100% - 32px);margin:10px 16px;font:inherit;padding:4px 8px}
+.ms{text-align:center;min-height:26px;font-weight:700}
+.op{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px 0 10px;font-size:15px}
+.out{font:14.5px Consolas,"D2Coding",monospace;background:var(--code);color:#e8eeff;border-radius:10px;padding:8px 12px;margin-top:10px;white-space:pre-wrap;overflow-x:auto}
+.out:empty{display:none}
+.pager{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+.pager button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+@media(max-width:760px){.pager button{font-size:14px;padding:10px}nav .wrap{padding-left:8px;padding-right:8px}}
+.tkw .c{padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:150px;font-size:19px}
+.tkw .c button{background:#e8e8e8;border:1px solid #888;border-radius:3px;padding:3px 16px;font:inherit;cursor:pointer}
+.tkw .c input[type=text],.tkw .c textarea,.tkw .c select{font:inherit;font-size:17px}
+.lb{font-size:22px;text-align:center}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:16px;margin-top:8px}
+.ls{border:1px solid #888;background:#fff;min-width:150px}
+.ls div{padding:3px 24px;cursor:pointer}
+.ls .s{background:#3b6fd4;color:#fff}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:280px}
+.gr b{padding:16px;text-align:center}
+.gr.pk{display:flex;flex-direction:column}
+.fr{display:flex;gap:10px;align-items:center;border:2px dashed #7a8bb8;border-radius:4px;padding:6px 12px}
+.nofr .fr{border-color:transparent}
+.tkw .cvs{width:450px;height:300px;max-width:100%;margin:0;background:#fff;border:1px solid #999}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>tkinter 위젯과 Canvas</h1></div></header>
+<nav><div class="wrap" id="menu"></div></nav>
+<main class="wrap"></main>
+<footer>tkinter 위젯과 Canvas · 1~21차시</footer>
+
+<script>
+(function(){
+const M=[
+['🪟','창 만들기','창 만들기 (Tk)','<code>Tk()</code>가 창을 만들고 <code>title</code>, <code>geometry("가로x세로")</code>, <code>resizable</code>로 모양을 정해요. 마지막 <code>mainloop()</code>가 창을 열어 두고 클릭과 키 입력을 기다려요.',`window.title("나의 첫 창")
+window.geometry("320x160")
+window.resizable(False, False)`],
+['🏷️','Label','글자 보여 주기 (Label)','<code>Label</code>은 글자를 보여 주는 위젯이에요. <code>text</code>, <code>font</code>, <code>fg</code>(글자색), <code>bg</code>(배경색)을 정하고, 만든 뒤에는 <code>config()</code>로 바꿀 수 있어요. <code>pack()</code>을 해야 화면에 나타나요.',
+`label = Label(window, text="안녕하세요!", font=("맑은 고딕", 20), fg="navy", bg="#e8f0ff")
+label.pack(padx=20, pady=20)`],
+['🔘','Button','버튼과 command','<code>Button</code>의 <code>command</code>에 함수 <b>이름</b>을 넘기면 누를 때마다 실행돼요. 이름 뒤에 <code>()</code>를 붙이지 않아요. 함수 안에서 바깥 변수를 바꾸려면 <code>global</code>이 필요해요.',`count = 0
+def click():
+    global count
+    count += 1
+    label.config(text=f"{count}번 눌렀어요")
+label = Label(window, text="0번 눌렀어요", font=("맑은 고딕", 16))
+label.pack(pady=10)
+Button(window, text="누르기", command=click).pack(pady=10)`],
+['✏️','Entry','한 줄 입력 (Entry)','<code>entry.get()</code>은 입력한 글자를 문자열로 돌려줘요. <code>entry.delete(0, END)</code>로 지우고 <code>entry.insert(0, "글자")</code>로 넣어요.',`def show():
+    label.config(text="안녕, " + entry.get() + "!")
+entry = Entry(window, font=("맑은 고딕", 14))
+entry.pack(padx=20, pady=10)
+Button(window, text="인사하기", command=show).pack()
+label = Label(window, text="이름을 입력하세요")
+label.pack(pady=10)`],
+['📝','Text','여러 줄 입력 (Text)','<code>Text</code>는 여러 줄 입력칸이에요. 위치를 <code>"1.0"</code>(1번째 줄 0번째 칸)처럼 문자열로 말해요. <code>get("1.0", END)</code>의 끝에는 줄바꿈이 하나 더 붙어요.',`def count_chars():
+    content = text.get("1.0", END)
+    label.config(text=f"글자 수: {len(content) - 1}")
+text = Text(window, width=30, height=5)
+text.pack(padx=10, pady=10)
+Button(window, text="글자 수 세기", command=count_chars).pack()
+label = Label(window)
+label.pack(pady=10)`],
+['☑️','Checkbutton','체크 상자 (Checkbutton)','<code>BooleanVar</code>가 체크 여부(True/False)를 기억하고 <code>variable=</code>로 연결해요. 값은 <code>get()</code>으로 읽어요.',`def show():
+    fruits = []
+    if apple.get():
+        fruits.append("사과")
+    if banana.get():
+        fruits.append("바나나")
+    label.config(text="선택: " + ", ".join(fruits))
+apple = BooleanVar()
+banana = BooleanVar()
+Checkbutton(window, text="사과", variable=apple, command=show).pack()
+Checkbutton(window, text="바나나", variable=banana, command=show).pack()
+label = Label(window, text="선택: ")
+label.pack(pady=10)`],
+['🎛️','Radiobutton','라디오 버튼 (Radiobutton)','같은 <code>variable</code>을 쓰는 버튼끼리는 하나만 선택돼요. 선택한 버튼의 <code>value</code>가 변수에 들어가요. <code>for</code>문으로 한꺼번에 만들 수 있어요.',`def show():
+    label.config(text="선택: " + color.get())
+color = StringVar(value="빨강")
+for name in ["빨강", "초록", "파랑"]:
+    Radiobutton(window, text=name, value=name, variable=color, command=show).pack()
+label = Label(window, text="선택: 빨강")
+label.pack(pady=10)`],
+['🎚️','Scale','슬라이더 (Scale)','<code>from_</code>(밑줄 주의)부터 <code>to</code>까지 움직여요. <code>command</code>로 연결한 함수는 현재 값을 <b>문자열</b>로 받아요.',`def show(value):
+    label.config(text=f"값: {value}")
+scale = Scale(window, from_=0, to=100, orient="horizontal", length=200, command=show)
+scale.pack(padx=20, pady=10)
+label = Label(window, text="값: 0")
+label.pack()`],
+['🧋','Frame','Frame으로 묶기 (음료 주문)','<code>Frame</code>은 위젯을 담는 투명한 상자예요. 위젯을 만들 때 첫 번째 값을 <code>window</code> 대신 <code>frame</code>으로 쓰면 그 상자 안에 들어가요. 상자마다 <code>pack(side="left")</code>처럼 배치를 따로 정할 수 있어서, 한 줄에 여러 위젯을 놓을 때 써요. 실행 창에서 Frame 테두리를 켜고 꺼 보세요.',`SIZES = {"S": 3000, "M": 3500, "L": 4000}
+def order():
+    price = SIZES[size.get()] + shots.get() * 500
+    label.config(text=f"{size.get()} 사이즈, 샷 {shots.get()}개 = {price}원")
+size = StringVar(value="M")
+size_frame = Frame(window)
+size_frame.pack(pady=8)
+Label(size_frame, text="사이즈").pack(side="left")
+for name in SIZES:
+    Radiobutton(size_frame, text=name, value=name, variable=size).pack(side="left")
+shot_frame = Frame(window)
+shot_frame.pack(pady=8)
+Label(shot_frame, text="샷 추가").pack(side="left")
+shots = Scale(shot_frame, from_=0, to=3, orient="horizontal", length=120)
+shots.pack(side="left")
+Button(window, text="주문하기", command=order).pack(pady=8)
+label = Label(window, text="사이즈와 샷을 고르세요")
+label.pack(pady=8)`],
+['📐','pack과 grid','위젯 배치 (pack과 grid)','<code>pack()</code>은 위에서 아래로 차곡차곡 쌓고, <code>grid(row, column)</code>은 표처럼 놓아요. <code>columnspan</code>은 칸 합치기예요. 한 창 안에서 pack과 grid를 섞어 쓰면 안 돼요.',`Label(window, text="1", bg="#ffd6d6", width=8, height=3).grid(row=0, column=0)
+Label(window, text="2", bg="#d6ffd6", width=8, height=3).grid(row=0, column=1)
+Label(window, text="3", bg="#d6d6ff", width=8, height=3).grid(row=1, column=0, columnspan=2, sticky="ew")`],
+['🎨','Canvas 시작','Canvas와 좌표','<code>Canvas</code>는 그림판이에요. 왼쪽 위가 (0, 0)이고 x는 오른쪽으로, y는 아래로 커져요. <code>create_line</code>, <code>create_rectangle</code>, <code>create_oval</code>, <code>create_text</code>로 그려요. 마우스를 올려 좌표를 읽어 보세요.',`canvas = Canvas(window, width=300, height=200, bg="white")
+canvas.pack()
+canvas.create_line(20, 20, 280, 20, width=3)
+canvas.create_rectangle(40, 50, 140, 120, fill="skyblue")
+canvas.create_oval(170, 50, 270, 120, fill="pink")
+canvas.create_text(150, 170, text="Canvas에 그리기", font=("맑은 고딕", 16))`],
+['🖌️','도형 옵션','도형 꾸미기','<code>fill</code>(안쪽 색), <code>outline</code>(테두리 색), <code>width</code>(굵기), <code>dash</code>(점선)를 쓸 수 있어요. <code>create_arc</code>는 <code>start</code>부터 <code>extent</code>도만큼 반시계 방향으로 부채꼴을 그려요.',`canvas = Canvas(window, width=300, height=200, bg="white")
+canvas.pack()
+canvas.create_rectangle(20, 20, 120, 90, fill="gold", outline="red", width=4)
+canvas.create_oval(150, 20, 280, 90, outline="blue", width=3, dash=(6, 3))
+canvas.create_polygon(60, 180, 110, 110, 160, 180, fill="lightgreen", outline="green")
+canvas.create_arc(190, 100, 280, 190, start=0, extent=270, fill="orange")`],
+['🏃','움직이기','도형 움직이기 (move와 after)','<code>create_*</code>가 돌려주는 번호(<code>ball</code>)로 도형을 다룰 수 있어요. <code>move(번호, dx, dy)</code>로 옮기고 <code>window.after(30, move)</code>로 반복해요. <code>coords()</code>는 현재 좌표를 알려 줘요. 함수 안의 <code>canvas</code>와 <code>ball</code>은 함수가 실행될 때 찾기 때문에 아래에서 만들어도 괜찮아요.',`def move():
+    canvas.move(ball, 3, 0)
+    if canvas.coords(ball)[2] < 300:
+        window.after(30, move)
+canvas = Canvas(window, width=300, height=100, bg="white")
+canvas.pack()
+ball = canvas.create_oval(10, 30, 50, 70, fill="tomato")
+Button(window, text="출발", command=move).pack()`],
+['🖱️','마우스로 그리기','마우스로 그림 그리기','<code>bind("&lt;B1-Motion&gt;", 함수)</code>는 왼쪽 버튼을 누른 채 움직일 때마다 실행돼요. 함수가 받는 <code>event</code>의 <code>x</code>, <code>y</code>가 마우스 위치예요. <code>delete("all")</code>로 전부 지워요.',`def paint(event):
+    canvas.create_oval(event.x - 4, event.y - 4, event.x + 4, event.y + 4, fill="navy", outline="navy")
+def clear():
+    canvas.delete("all")
+canvas = Canvas(window, width=300, height=200, bg="white")
+canvas.pack()
+canvas.bind("<B1-Motion>", paint)
+Button(window, text="지우기", command=clear).pack()`],
+['↩️','Enter 키','Enter 키로 확인하기','<code>bind("&lt;Return&gt;", 함수)</code>는 Enter를 누를 때 함수를 실행해요. bind가 부르는 함수는 <code>event</code>를 받기 때문에 <code>event=None</code>을 달아 두면, 버튼(<code>command</code>)에서도 같은 함수를 쓸 수 있어요. <code>focus_set()</code>은 창이 열리자마자 입력칸에 커서를 놓아요. 👉 영단어 게임 4차시에서 써요.',`def check(event=None):
+    label.config(text="입력: " + entry.get())
+    entry.delete(0, END)
+entry = Entry(window, font=("맑은 고딕", 14))
+entry.pack(padx=20, pady=10)
+entry.bind("<Return>", check)
+entry.focus_set()
+Button(window, text="확인", command=check).pack()
+label = Label(window, text="입력하고 Enter를 누르세요")
+label.pack(pady=10)`],
+['🚦','위젯 상태','위젯 잠그고 풀기 (state)','<code>state="disabled"</code>이면 위젯이 잠겨서 입력과 클릭이 막히고, <code>"normal"</code>이면 다시 쓸 수 있어요. 바꿀 때는 <code>config(state=...)</code>, 읽을 때는 <code>entry["state"]</code>를 써요. 👉 영단어 게임 5차시(게임 오버)와 8차시(일시정지)에서 써요.',`def toggle():
+    if entry["state"] == "normal":
+        entry.config(state="disabled")
+        button.config(text="입력 풀기")
+    else:
+        entry.config(state="normal")
+        button.config(text="입력 잠그기")
+entry = Entry(window, font=("맑은 고딕", 14))
+entry.pack(padx=20, pady=10)
+button = Button(window, text="입력 잠그기", command=toggle)
+button.pack(pady=6)`],
+['🎰','딕셔너리와 random','딕셔너리에서 단어 무작위로 뽑기','<code>WORDS</code>는 딕셔너리예요. 영어(키)로 뜻(값)을 찾고, <code>list(WORDS)</code>는 키만 모은 목록이에요. <code>random.choice(목록)</code>은 하나를, <code>random.randint(a, b)</code>는 a~b 사이 정수를 뽑아요. 👉 영단어 게임 2차시에서 써요.',`import random
+WORDS = {"apple": "사과", "school": "학교", "friend": "친구", "music": "음악"}
+def draw_word():
+    canvas.delete("all")
+    word = random.choice(list(WORDS))
+    x = random.randint(60, 240)
+    canvas.create_text(x, 30, text=word, font=("Arial", 16, "bold"), fill="#2747c9")
+    label.config(text=f"{word}의 뜻: {WORDS[word]}")
+canvas = Canvas(window, width=300, height=100, bg="white")
+canvas.pack()
+Button(window, text="단어 뽑기", command=draw_word).pack(pady=6)
+label = Label(window)
+label.pack()`],
+['🧺','리스트와 튜플','(번호, 단어)를 리스트에 담기','<code>create_text</code>가 돌려주는 글자 번호와 단어를 튜플 <code>(item, word)</code>로 묶어 리스트에 <code>append</code>해요. <code>item, word = falling[0]</code>처럼 풀어서 쓰고, 지울 때는 <code>remove</code>해요. 번호가 있어서 같은 단어가 두 개여도 구별돼요. 👉 영단어 게임 2~3차시에서 써요.',`import random
+WORDS = {"apple": "사과", "school": "학교", "friend": "친구", "music": "음악"}
+falling = []
+def add_word():
+    word = random.choice(list(WORDS))
+    item = canvas.create_text(random.randint(40, 260), random.randint(20, 80), text=word, font=("Arial", 16, "bold"))
+    falling.append((item, word))
+    label.config(text=f"falling = {falling}")
+def remove_first():
+    if falling:
+        item, word = falling[0]
+        canvas.delete(item)
+        falling.remove((item, word))
+        label.config(text=f"falling = {falling}")
+canvas = Canvas(window, width=300, height=100, bg="white")
+canvas.pack()
+Button(window, text="단어 추가", command=add_word).pack(pady=4)
+Button(window, text="첫 단어 지우기", command=remove_first).pack()
+label = Label(window, wraplength=280)
+label.pack(pady=6)`],
+['🪞','복사본으로 돌기','복사본(falling[:])으로 돌며 지우기','리스트를 <code>for</code>로 돌면서 그 리스트에서 항목을 지우면, 칸이 당겨져서 다음 항목을 건너뛰어요. <code>numbers[:]</code>는 복사본이라 원본에서 안전하게 지울 수 있어요. 두 버튼을 번갈아 눌러 결과를 비교해 보세요. 👉 영단어 게임 3차시에서 써요.',`numbers = [2, 4, 6, 8]
+def wrong():
+    for n in numbers:
+        if n % 2 == 0:
+            numbers.remove(n)
+    label.config(text=f"원본으로 돌면: {numbers}")
+def right():
+    for n in numbers[:]:
+        if n % 2 == 0:
+            numbers.remove(n)
+    label.config(text=f"복사본으로 돌면: {numbers}")
+def reset():
+    numbers.clear()
+    numbers.extend([2, 4, 6, 8])
+    label.config(text=f"numbers = {numbers}")
+label = Label(window, text="numbers = [2, 4, 6, 8]", font=("맑은 고딕", 14))
+label.pack(pady=10)
+Button(window, text="원본으로 돌며 짝수 지우기", command=wrong).pack()
+Button(window, text="복사본으로 돌며 짝수 지우기", command=right).pack(pady=4)
+Button(window, text="처음으로", command=reset).pack()`],
+['🔎','sorted와 lambda','가장 아래에 있는 단어 찾기 (sorted)','<code>sorted(목록, key=..., reverse=True)</code>는 기준에 따라 정렬한 새 리스트를 만들어요. <code>lambda f: 식</code>은 이름 없는 작은 함수로, <code>f</code>는 목록의 항목 하나예요. <code>canvas.coords(f[0])[1]</code>은 그 글자의 y좌표라서 y가 큰(아래에 있는) 순서가 돼요. 👉 영단어 게임 4차시에서 써요.',`import random
+falling = []
+def add_word():
+    word = random.choice(["apple", "school", "friend", "music"])
+    item = canvas.create_text(random.randint(40, 260), random.randint(20, 80), text=word, font=("Arial", 16, "bold"))
+    falling.append((item, word))
+def remove_lowest():
+    ordered = sorted(falling, key=lambda f: canvas.coords(f[0])[1], reverse=True)
+    if ordered:
+        item, word = ordered[0]
+        canvas.delete(item)
+        falling.remove((item, word))
+        label.config(text=f"가장 아래: {word}")
+canvas = Canvas(window, width=300, height=100, bg="white")
+canvas.pack()
+Button(window, text="단어 추가", command=add_word).pack(pady=4)
+Button(window, text="가장 아래 단어 지우기", command=remove_lowest).pack()
+label = Label(window, text="단어를 추가하세요")
+label.pack(pady=6)`],
+['⏲️','예약 취소','after 예약 번호로 취소하기','<code>after()</code>는 예약 번호를 돌려줘요. 번호를 변수(<code>job</code>)에 저장해 두면 <code>after_cancel(job)</code>으로 예약을 취소할 수 있어요. 취소 없이 시작만 계속 누르면 타이머가 겹쳐서 점점 빨라져요. 👉 영단어 게임 6차시와 8차시에서 써요.',`count = 0
+job = None
+def tick():
+    global count, job
+    count += 1
+    label.config(text=f"{count}초")
+    job = window.after(1000, tick)
+def start():
+    global job
+    if job is not None:
+        window.after_cancel(job)
+    tick()
+def stop():
+    global job
+    if job is not None:
+        window.after_cancel(job)
+        job = None
+label = Label(window, text="0초", font=("맑은 고딕", 24))
+label.pack(pady=10)
+Button(window, text="시작", command=start).pack()
+Button(window, text="멈춤", command=stop).pack(pady=6)`]
+];
+const TM=[];const tm=(f,d)=>{const h=setTimeout(f,d);TM.push(h);return h};
+const cv=(w,h=200)=>{const c=document.createElement('canvas');c.width=450;c.height=h*1.5;c.className='cvs';c.style.height=h*1.5+'px';c.style.touchAction='none';w.append(c);const x=c.getContext('2d');x.scale(1.5,1.5);return[c,x]};
+const E=(x,cx,cy,rx,ry)=>{x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7)};
+const D=[
+(w,o,win,host)=>{const c=document.createElement('div');c.className='ctl';c.innerHTML='제목 <input value="나의 첫 창" size="10"> 너비 <input type="range" min="200" max="420" value="320"> 높이 <input type="range" min="100" max="260" value="160">';host.append(c);const[a,b,h]=c.querySelectorAll('input');win.style.maxWidth='none';
+ const u=()=>{win.querySelector('.tt').textContent=a.value;win.style.width=b.value*1.5+'px';w.style.height=h.value*1.5+'px';o(`window.title("${a.value}")\nwindow.geometry("${b.value}x${h.value}")`)};[a,b,h].forEach(i=>i.oninput=u);u()},
+(w,o)=>{w.innerHTML='<div class="lb">안녕하세요!</div><div class="ctl">글자 크기 <input type="range" min="12" max="36" value="20"> 글자색 <select><option>navy<option>red<option>green</select> 배경 <select><option>#e8f0ff<option>yellow<option>white</select></div>';
+ const l=w.firstChild,[r,f,b]=w.querySelectorAll('input,select');const u=()=>{l.style.cssText=`font-size:${r.value*1.3}px;color:${f.value};background:${b.value};padding:10px 16px`;o(`label.config(font=("맑은 고딕", ${r.value}), fg="${f.value}", bg="${b.value}")`)};[r,f,b].forEach(i=>i.oninput=u);u()},
+(w,o)=>{let n=0;w.innerHTML='<div class="lb">0번 눌렀어요</div><button>누르기</button>';const l=w.firstChild;w.lastChild.onclick=()=>{n++;l.textContent=n+'번 눌렀어요';o('count = '+n)};o('count = 0')},
+(w,o)=>{w.innerHTML='<input type="text" size="14"><button>인사하기</button><div class="lb">이름을 입력하세요</div>';const[e,b,l]=w.children;b.onclick=()=>{l.textContent='안녕, '+e.value+'!';o(`entry.get() → "${e.value}"`)}},
+(w,o)=>{w.innerHTML='<textarea rows="4" cols="26"></textarea><button>글자 수 세기</button><div class="lb"></div>';const[t,b,l]=w.children;b.onclick=()=>{const n=t.value.length;l.textContent='글자 수: '+n;o(`text.get("1.0", END) → 글자 ${n}개 + 줄바꿈 1개 = ${n+1}`)}},
+(w,o)=>{w.innerHTML='<label><input type="checkbox"> 사과</label><label><input type="checkbox"> 바나나</label><div class="lb">선택: </div>';const[a,b,l]=w.children,A=a.firstChild,B=b.firstChild,u=()=>{l.textContent='선택: '+[A.checked&&'사과',B.checked&&'바나나'].filter(Boolean).join(', ');o(`apple.get() → ${A.checked?'True':'False'}\nbanana.get() → ${B.checked?'True':'False'}`)};A.onchange=B.onchange=u;u()},
+(w,o)=>{const nm='r'+Math.random();w.innerHTML=['빨강','초록','파랑'].map((x,i)=>`<label><input type="radio" name="${nm}" value="${x}"${i?'':' checked'}> ${x}</label>`).join('')+'<div class="lb">선택: 빨강</div>';const l=w.lastChild;w.querySelectorAll('input').forEach(r=>r.onchange=()=>{l.textContent='선택: '+r.value;o(`color.get() → "${r.value}"`)});o('color.get() → "빨강"')},
+(w,o)=>{w.innerHTML='<input type="range" min="0" max="100" value="0" style="width:260px"><div class="lb">값: 0</div>';const[r,l]=w.children;r.oninput=()=>{l.textContent='값: '+r.value;o(`show("${r.value}")  ← 값이 문자열로 전달돼요`)}},
+(w,o)=>{const nm='r'+Math.random(),P={S:3000,M:3500,L:4000};w.innerHTML=`<div class="fr"><span>사이즈</span>${Object.keys(P).map(k=>`<label><input type="radio" name="${nm}" value="${k}"${k=='M'?' checked':''}> ${k}</label>`).join('')}</div><div class="fr"><span>샷 추가</span><input type="range" min="0" max="3" value="0"><b>0</b></div><button>주문하기</button><div class="lb">사이즈와 샷을 고르세요</div><label class="ctl"><input type="checkbox" checked> Frame 테두리 보기</label>`;
+ const[f1,f2,b,l,c]=w.children,sh=f2.querySelector('input'),sv=f2.lastChild,sz=()=>w.querySelector('input[type=radio]:checked').value,u=()=>{sv.textContent=sh.value;o(`size.get() → "${sz()}"\nshots.get() → ${sh.value}`)};
+ w.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=u);sh.oninput=u;
+ b.onclick=()=>{const p=P[sz()]+sh.value*500;l.textContent=`${sz()} 사이즈, 샷 ${sh.value}개 = ${p}원`;o(`price = ${P[sz()]} + ${sh.value} * 500 = ${p}`)};
+ c.firstChild.onchange=e=>w.classList.toggle('nofr',!e.target.checked);u()},
+(w,o)=>{w.innerHTML='<div class="gr"><b style="background:#ffd6d6">1</b><b style="background:#d6ffd6">2</b><b style="background:#d6d6ff;grid-column:1/3">3</b></div><button></button>';const g=w.firstChild,b=w.lastChild;let p=0;const u=()=>{g.classList.toggle('pk',p);b.textContent=p?'grid로 되돌리기':'pack으로 바꿔 보기';o(p?'위젯.pack() → 위에서 아래로 한 줄씩 쌓여요':'1: row=0, column=0\n2: row=0, column=1\n3: row=1, column=0, columnspan=2')};b.onclick=()=>{p=!p;u()};u()},
+(w,o)=>{const[c,x]=cv(w);x.lineWidth=3;x.beginPath();x.moveTo(20,20);x.lineTo(280,20);x.stroke();x.lineWidth=1;x.fillStyle='skyblue';x.fillRect(40,50,100,70);x.strokeRect(40,50,100,70);x.fillStyle='pink';E(x,220,85,50,35);x.fill();x.stroke();x.fillStyle='#000';x.font='20px sans-serif';x.textAlign='center';x.fillText('Canvas에 그리기',150,175);
+ c.onmousemove=e=>o(`마우스 좌표: (${Math.round(e.offsetX/1.5)}, ${Math.round(e.offsetY/1.5)})`);o('캔버스 위에 마우스를 올려 보세요.')},
+(w,o)=>{const[c,x]=cv(w);w.insertAdjacentHTML('beforeend','<div class="ctl">arc의 extent <input type="range" min="0" max="360" value="270"></div>');const r=w.lastChild.lastChild;
+ const u=()=>{x.clearRect(0,0,300,200);x.fillStyle='gold';x.strokeStyle='red';x.lineWidth=4;x.fillRect(20,20,100,70);x.strokeRect(20,20,100,70);x.strokeStyle='blue';x.lineWidth=3;x.setLineDash([6,3]);E(x,215,55,65,35);x.stroke();x.setLineDash([]);
+  x.fillStyle='lightgreen';x.strokeStyle='green';x.lineWidth=1;x.beginPath();x.moveTo(60,180);x.lineTo(110,110);x.lineTo(160,180);x.closePath();x.fill();x.stroke();
+  x.fillStyle='orange';x.strokeStyle='#000';x.beginPath();x.moveTo(235,145);x.arc(235,145,45,0,-r.value*Math.PI/180,true);x.closePath();x.fill();x.stroke();o(`canvas.create_arc(190, 100, 280, 190, start=0, extent=${r.value}, fill="orange")`)};r.oninput=u;u()},
+(w,o)=>{const[c,x]=cv(w,100);let bx=10;w.insertAdjacentHTML('beforeend','<button>출발</button>');
+ const d=()=>{x.clearRect(0,0,300,100);x.fillStyle='tomato';x.strokeStyle='#000';E(x,bx+20,50,20,20);x.fill();x.stroke();o(`canvas.coords(ball) → [${bx}, 30, ${bx+40}, 70]`)};
+ const m=()=>{bx+=3;d();if(bx+40<300)tm(m,30)};w.lastChild.onclick=m;d()},
+(w,o)=>{const[c,x]=cv(w);w.insertAdjacentHTML('beforeend','<button>지우기</button>');x.fillStyle='navy';
+ c.onpointermove=e=>{if(!(e.buttons&1))return;const a=e.offsetX/1.5,b=e.offsetY/1.5;x.beginPath();x.arc(a,b,4,0,7);x.fill();o(`event.x = ${Math.round(a)},  event.y = ${Math.round(b)}`)};
+ w.lastChild.onclick=()=>{x.clearRect(0,0,300,200);o('canvas.delete("all")')};o('캔버스 위에서 마우스를 누른 채 움직여 보세요.')},
+(w,o)=>{w.innerHTML='<input type="text" size="14"><button>확인</button><div class="lb">입력하고 Enter를 누르세요</div>';const[e,b,l]=w.children,k=ev=>{l.textContent='입력: '+e.value;o(ev?'check(event) ← Enter 키: event가 전달돼요':'check() ← 버튼: event 없이 호출돼요');e.value=''};e.onkeydown=ev=>{if(ev.key=='Enter')k(ev)};b.onclick=()=>k();e.focus()},
+(w,o)=>{w.innerHTML='<input type="text" size="14"><button>입력 잠그기</button>';const[e,b]=w.children,u=()=>{b.textContent=e.disabled?'입력 풀기':'입력 잠그기';o(`entry["state"] → "${e.disabled?'disabled':'normal'}"`)};b.onclick=()=>{e.disabled=!e.disabled;u()};u()},
+(w,o)=>{const W={apple:'사과',school:'학교',friend:'친구',music:'음악'},K=Object.keys(W),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),[c,x]=cv(w,100);w.insertAdjacentHTML('beforeend','<button>단어 뽑기</button><div class="lb"></div>');const b=w.querySelector('button'),l=w.lastChild;
+ b.onclick=()=>{const k=K[r(0,3)],px=r(60,240);x.clearRect(0,0,300,100);x.fillStyle='#2747c9';x.font='bold 22px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(k,px,30);l.textContent=`${k}의 뜻: ${W[k]}`;o(`word = "${k}"\nx = ${px}\nWORDS[word] → "${W[k]}"`)}},
+(w,o)=>{const K=['apple','school','friend','music'],r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let id=0,F=[];const[c,x]=cv(w,100);w.insertAdjacentHTML('beforeend','<button>단어 추가</button><button>첫 단어 지우기</button><div class="lb" style="font-size:16px;max-width:300px"></div>');const[a,b]=w.querySelectorAll('button'),l=w.lastChild;
+ const d=()=>{x.clearRect(0,0,300,100);x.fillStyle='#000';x.font='bold 16px Arial';x.textAlign='center';x.textBaseline='middle';F.forEach(f=>x.fillText(f.w,f.x,f.y));l.textContent='falling = ['+F.map(f=>`(${f.id}, '${f.w}')`).join(', ')+']';o(`len(falling) = ${F.length}`)};
+ a.onclick=()=>{F.push({id:++id,w:K[r(0,3)],x:r(40,260),y:r(20,80)});d()};b.onclick=()=>{F.shift();d()};d()},
+(w,o)=>{let a=[2,4,6,8];w.innerHTML='<div class="lb">numbers = [2, 4, 6, 8]</div><button>원본으로 돌며 짝수 지우기</button><button>복사본으로 돌며 짝수 지우기</button><button>처음으로</button>';const[l,p,q,r]=w.children,s=()=>'['+a.join(', ')+']';
+ p.onclick=()=>{let i=0;while(i<a.length){const n=a[i];if(n%2==0)a.splice(a.indexOf(n),1);i++}l.textContent='원본으로 돌면: '+s();o('원본을 돌면서 지우면 칸이 당겨져서 다음 항목을 건너뛰어요')};
+ q.onclick=()=>{[...a].forEach(n=>{if(n%2==0)a.splice(a.indexOf(n),1)});l.textContent='복사본으로 돌면: '+s();o('numbers[:]는 따로 만든 복사본이라 안전하게 지워져요')};
+ r.onclick=()=>{a=[2,4,6,8];l.textContent='numbers = '+s();o('')}},
+(w,o)=>{const K=['apple','school','friend','music'],r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));let id=0,F=[];const[c,x]=cv(w,100);w.insertAdjacentHTML('beforeend','<button>단어 추가</button><button>가장 아래 단어 지우기</button><div class="lb" style="font-size:18px">단어를 추가하세요</div>');const[a,b]=w.querySelectorAll('button'),l=w.lastChild,S=()=>[...F].sort((p,q)=>q.y-p.y);
+ const d=()=>{x.clearRect(0,0,300,100);x.fillStyle='#000';x.font='bold 16px Arial';x.textAlign='center';x.textBaseline='middle';F.forEach(f=>x.fillText(f.w,f.x,f.y));o('ordered (y가 큰 순) = ['+S().map(f=>`(${f.id}, '${f.w}')  y=${f.y}`).join(', ')+']')};
+ a.onclick=()=>{F.push({id:++id,w:K[r(0,3)],x:r(40,260),y:r(20,80)});d()};b.onclick=()=>{if(!F.length)return;const t=S()[0];F=F.filter(f=>f!==t);l.textContent='가장 아래: '+t.w;d()};d()},
+(w,o)=>{let n=0,J=null,q=0;w.innerHTML='<div class="lb" style="font-size:34px">0초</div><button>시작</button><button>멈춤</button>';const[l,a,b]=w.children,
+ tick=m=>{n++;l.textContent=n+'초';J=tm(tick,1000);o(`count = ${n}\njob = after#${++q}`+(m||''))},can=()=>{if(J!==null){clearTimeout(J);J=null;return 1}};
+ a.onclick=()=>{const c=can();tick(c?'\n(이전 예약을 after_cancel로 취소하고 새로 시작)':'')};b.onclick=()=>{can();o('after_cancel(job)  →  job = None')}}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),CL=[];
+window.stopAll=()=>CL.forEach(f=>f());
+function mount(box,n){
+ const host=box.querySelector('.host'),out=box.querySelector('.out');let win=null;
+ const o=t=>out.textContent=t;
+ function close(){TM.splice(0).forEach(clearTimeout);if(win)win.remove();win=null;host.textContent='▶ 실행을 누르면 창이 열려요.';o('');out.hidden=false}
+ function open(){close();win=document.createElement('div');win.className='tkw';win.innerHTML='<div class="tb"><span class="tt">tk</span><b title="창 닫기">✕</b></div><div class="c"></div>';host.replaceChildren(win);win.querySelector('.tb b').onclick=close;D[n-1](win.querySelector('.c'),o,win,host)}
+ CL.push(close);box.querySelector('.next').onclick=open;box.querySelectorAll('.btns button')[1].onclick=close;close();
+}
+const main=document.querySelector('main');
+M.forEach(([e,nav,t,key,body],i)=>{const n=i+1,s=document.createElement('section');
+ s.className='lesson';s.id='l'+n;s.dataset.nav=`${e} ${n}차시 ${nav}`;s.hidden=true;
+ const L=body.split('\n'),I=l=>/^(from|import) /.test(l),imp=L.filter(I),code=['from tkinter import *',...imp,'window = Tk()',...L.filter(l=>!I(l)),'window.mainloop()'].map(esc).join('\n');
+ s.innerHTML=`<h2>${e} ${n}차시. ${t}</h2><div class="box key"><b>핵심 개념</b><br>${key}</div><h3>직접 실행해 보기</h3><div class="fig"><div class="btns"><button class="next">▶ 실행</button><button>■ 창 닫기</button></div><div class="host"></div><div class="out"></div></div><h3>전체 코드</h3><p class="hint">빈칸 없이 위에서부터 그대로 입력하면 됩니다.</p><pre>${code}</pre>`;
+ main.appendChild(s);mount(s.querySelector('.fig'),n);
+});
+})();
+</script>
+<script>
+(function(){
+const L=[...document.querySelectorAll('.lesson')],menu=document.querySelector('#menu');
+L.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s.dataset.nav;b.onclick=()=>show(i);menu.appendChild(b);
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<button ${i?'':'style="visibility:hidden"'} data-go="${i-1}">◀ 이전 차시</button><button ${i<L.length-1?'':'style="visibility:hidden"'} data-go="${i+1}">다음 차시 ▶</button>`;
+ pg.querySelectorAll('button').forEach(x=>x.onclick=()=>show(+x.dataset.go));s.appendChild(pg);
+});
+function show(i){
+ if(i<0||i>=L.length)return;
+ if(window.stopAll)stopAll();
+ L.forEach((s,j)=>s.hidden=j!=i);menu.querySelectorAll('button').forEach((b,j)=>(b.classList.toggle('on',j==i),b.setAttribute('aria-pressed',String(j==i))));
+ const mb=menu.children[i];menu.scrollLeft=mb.offsetLeft-menu.offsetLeft-(menu.clientWidth-mb.offsetWidth)/2;try{history.replaceState(null,'','#'+L[i].id)}catch(e){}window.scrollTo(0,0);
+}
+document.querySelectorAll('pre').forEach(p=>{const text=p.textContent;const b=document.createElement('button');b.className='cp';b.textContent='복사';
+ b.onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy')}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}catch{b.textContent='복사 실패';setTimeout(()=>b.textContent='복사',1200)}};p.appendChild(b)});
+show(Math.max(0,L.findIndex(s=>'#'+s.id==location.hash)));
+})();
+</script>
+</body>
+</html>
