@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인공지능 기초 · 2단원 1~18차시</title>
+<meta name="description" content="지도학습, KNN, 선형회귀부터 비지도학습과 군집까지 이어지는 1~7차시 실습 자료">
+<style>
+:root{--ink:#1d2b53;--mut:#5b6785;--bg:#f3f6fb;--card:#fff;--line:#d9e0ee;--acc:#0f8b8d;--pass:#1f9d55;--fail:#e5484d;--star:#f5a300;--code:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+header p{margin:6px 0 0;color:#b9c5e6}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(23px,3.4vw,31px);margin:0 0 18px;line-height:1.35}
+.lesson h3{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--acc)}
+.lesson h4{margin:18px 0 6px;font-size:17px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.key{border-left:6px solid var(--acc);background:#e8f6f6}
+.goal li{margin:3px 0}
+pre{position:relative;background:var(--code);color:#e8eeff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 "D2Coding",Consolas,"Courier New",monospace;margin:10px 0}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#2c3d6b;color:#cfd9f5;font-size:12px;padding:4px 10px;cursor:pointer}
+code{background:#e5eaf5;border-radius:5px;padding:1px 6px;font:.9em Consolas,"D2Coding",monospace}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.fig>b{display:block;margin-bottom:6px}
+.fig svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.gl{stroke:#e3e8f3;stroke-width:1}.tk{font-size:11.5px;fill:#6b7794}.al{font-size:13px;fill:#33406a;font-weight:600}.pl{font-size:13px;font-weight:700;fill:#1d2b53}
+.rg{fill:rgba(245,163,0,.10);stroke:#f5a300;stroke-dasharray:5 4;stroke-width:1.6}.nl{stroke:#1d2b53;stroke-dasharray:5 4;stroke-width:1.5;opacity:.55}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:center}
+th{background:#e9eef8}
+.dup td{background:#fff3cf}.nan td{background:#fde5e6}.keep td{background:#e4f5ea}
+.tag{display:inline-block;border-radius:20px;padding:0 10px;font-size:13px;font-weight:700;color:#fff}
+.t-p{background:var(--pass)}.t-f{background:var(--fail)}
+.cnt{display:flex;align-items:flex-end;gap:26px;height:170px;justify-content:center;border-bottom:2px solid var(--ink);padding:0 20px}
+.cnt div{width:90px;text-align:center;color:#fff;font-weight:800;border-radius:8px 8px 0 0;padding-top:6px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.flow div{border:2px solid var(--ink);border-radius:12px;padding:8px 18px;background:#fff;text-align:center}
+.flow i{font-style:normal;color:var(--mut)}
+.flow .hl{background:var(--ink);color:#fff}
+.ks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.ks button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;border-radius:10px;width:46px;height:40px;cursor:pointer}
+.ks button.on{background:var(--ink);color:#fff}
+.hint{color:var(--mut);font-size:14px}
+.kg{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.kg{grid-template-columns:1fr}}
+.br{display:grid;grid-template-columns:26px 1fr 48px;gap:8px;align-items:center;margin:4px 0;opacity:.45;font-size:15px}
+.br.sel{opacity:1;font-weight:700}
+.bb{background:#edf1f8;border-radius:6px;height:18px;overflow:hidden;display:block}
+.bb i{display:block;height:100%}
+.vote{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
+.res{padding:2px 14px;border-radius:10px;color:#fff}.res.PASS{background:var(--pass)}.res.FAIL{background:var(--fail)}
+.vp{color:var(--pass)}.vf{color:var(--fail)}
+.pb{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 12px;font-size:13px;color:#fff;font-weight:700}
+.pb span{display:flex;align-items:center;justify-content:center}
+.fig.sm .flow{font-size:15.5px;gap:5px}
+.fig.sm .flow div{padding:6px 16px;border-width:2px;border-radius:11px}
+.fig.sm .flow small{font-size:13.5px}
+.fig.sm>p{font-size:16px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+.pager button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+.qb{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer}.qb.on{background:var(--ink);color:#fff}
+.ks .qb{width:auto;height:auto;min-height:40px;font-size:15px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.three{grid-template-columns:1fr}}
+.flow .hl code{background:rgba(255,255,255,.22);color:#fff}#g1a,#g1b,#g1c{min-height:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}.steps div{background:#f3f6fb;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.45}.steps i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:13px;margin-right:6px}
+.kg5{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;align-items:center}.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:700}.sl input{grid-column:1/3;width:100%;margin-bottom:8px}.sl b{color:var(--acc)}
+.kg5 .sl,.kg5 .mse{font-size:15px}.kg5 .ks .qb{font-size:13.5px;min-height:34px;padding:4px 9px}#g6 svg{max-width:none}.two3{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:stretch}.two3 .fig{margin:0;display:flex;flex-direction:column}.two3 .flow{margin:auto 0;font-size:14.5px;gap:4px}.two3 .flow div{padding:6px 12px}.two3 .fig.sm svg{max-width:520px}@media(max-width:760px){.two3{grid-template-columns:1fr}}
+.mse{background:#fff8e6;border:1px solid #f5d27a;border-radius:12px;padding:10px 12px}.mb{height:14px;background:#edf1f8;border-radius:7px;overflow:hidden;margin:4px 0}.mb i{display:block;height:100%;transition:width .2s}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.kg5{grid-template-columns:1fr}}
+.lr{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;align-items:start}.lr .fig{margin:0}@media(max-width:760px){.lr{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:auto 1fr 52px;gap:6px 10px;align-items:center;font-size:15px;max-width:520px;margin:8px auto 0}
+.ctl input{width:100%}
+.out{font:14.5px Consolas,"D2Coding",monospace;background:var(--code);color:#e8eeff;border-radius:10px;padding:8px 12px;margin-top:8px;text-align:center}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.btns button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 14px;cursor:pointer}
+.btns button.on{background:var(--ink);color:#fff}
+#anc{gap:4px}
+#anc button{padding:1px 7px;font-size:12.5px;line-height:1.5;border-width:1.5px;border-radius:7px}
+.fig svg.click{cursor:crosshair}
+/* 6~7차시(군집)에서 추가로 쓰는 스타일 */
+.btns button:disabled{opacity:.38;cursor:default}
+.btns button.next{background:var(--star);border-color:var(--star);color:#1d2b53}
+.msg{margin:8px auto 0;max-width:560px;text-align:center;font-weight:700;border-radius:10px;padding:6px 12px;background:#e8f6f6;border:1px solid #bfe3e3}
+.msg.done{background:#e4f5ea;border-color:#a9dcba;color:#14703b}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lg i.d{border-radius:2px;transform:rotate(45deg);border:2px solid var(--ink)}
+
+#k6 svg{max-width:560px}
+header h1,.lesson h2{letter-spacing:0}
+@media(max-width:760px){table{display:block;overflow-x:auto} .pager button{font-size:14px;padding:10px} nav .wrap{padding-left:8px;padding-right:8px}}
+</style>
+<style>.u-b{margin:3px;padding:7px 14px;border:2px solid #1d2b53;border-radius:10px;background:#fff;color:#1d2b53;font:inherit;cursor:pointer}</style></head>
+<body>
+<!--
+  새 차시 추가 방법
+  1) 아래 <main> 맨 끝에 <section class="lesson" data-nav="🧪 13차시 제목"> ... </section> 를 하나 덧붙입니다.
+  2) 위쪽 메뉴 버튼은 자동으로 만들어집니다. 이전 차시 내용은 그대로 두세요.
+  3) 그래프는 아래 <script>의 plot(), knn() 함수를 그대로 가져다 쓸 수 있습니다.
+-->
+<header><div class="wrap"><h1>인공지능과 학습</h1><p>인공지능 기초 · Ⅱ단원 · 1~18차시</p></div></header>
+<nav><div class="wrap" id="menu"></div></nav>
+<main class="wrap">
+
+<!-- ================= 6차시 ================= -->
+<section class="lesson" id="u1" data-nav="🌱 1차시 기계학습이란" hidden>
+<h2>🌱 1차시. 기계학습이란? 규칙은 누가 만들까</h2><div class="box key"><b>쉽게 생각하기</b><br>요리법을 알려 주고 따라 하게 하면 <b>전통적 프로그래밍</b>, 맛있는 음식을 많이 맛보게 해서 요리법을 알아내게 하면 <b>기계학습</b>입니다.</div>
+<h3>직접 해 보기</h3><div class="fig"><button class="u-b" onclick="flow(0)">전통적 프로그래밍</button><button class="u-b" onclick="flow(1)">기계학습</button><p id="fl" style="font-size:19px"></p><hr><p>어느 방식이 알맞을까요?</p><div id="quiz"></div></div><h3>전체 실습 코드</h3><pre># 전통적 프로그래밍: 사람이 규칙(170)을 정한다
+def size(height):
+    if height >= 170:
+        return "L"
+    return "M"
+print(size(175))
+
+# 기계학습: 컴퓨터가 데이터에서 기준을 계산한다
+M_height = [155, 160, 165]     # M을 입은 사람들의 키
+L_height = [175, 180, 185]     # L을 입은 사람들의 키
+
+line = (max(M_height) + min(L_height)) / 2    # 두 무리의 가운데
+print(line)
+
+if 175 &gt;= line:
+    print("L")
+else:
+    print("M")</pre>
+<h3>코드 톺아보기</h3><div class="box key">170은 사람이 정했지만, <code>line</code>은 <b>데이터로 계산한 값</b>입니다. 데이터가 바뀌면 기준도 바뀝니다.</div><div class="box"><b>생각해 보기</b><br>우리 학교에서 기계학습으로 해결하고 싶은 문제는 무엇인가요?</div></section>
+<section class="lesson" id="u2" data-nav="🗂️ 2차시 데이터 고르기" hidden>
+<h2>🗂️ 2차시. 좋은 데이터 고르기</h2><div class="box key"><b>쉽게 생각하기</b><br>옷 가게 점원이 사이즈를 추천할 때 무엇을 볼까요? 문제와 <b>관련 있는</b> 데이터를 골라야 합니다.</div>
+<h3>직접 해 보기</h3><div class="fig"><p>옷 사이즈 추천에 필요한 것을 모두 고르세요.</p><div id="pick"></div><p><b id="pm"></b></p><p class="hint">표처럼 칸이 정해진 것은 <b>정형</b> 데이터, 글·사진·음성은 <b>비정형</b> 데이터입니다.</p></div><h3>전체 실습 코드</h3><pre>import pandas as pd
+
+df = pd.DataFrame({
+    "이름": ["가", "나", "다"],
+    "키": [160, 172, 181],
+    "어깨너비": [39, 43, 46],
+    "허리둘레": [70, 78, 86],
+    "좋아하는음악": ["팝", "힙합", "발라드"],
+    "사이즈": ["S", "M", "L"]
+})
+<span id="xl">X = df[["키", "어깨너비", "허리둘레"]]</span>   # 문제와 관련 있는 속성
+y = df["사이즈"]             # 정답
+print(X)
+print(y)</pre>
+<h3>코드 톺아보기</h3><div class="box key"><code>X</code>는 입력(속성), <code>y</code>는 정답(레이블)입니다. 데이터를 모을 때는 개인정보와 저작권을 확인합니다.</div><div class="box"><b>생각해 보기</b><br>한 학교 남학생의 데이터만 모으면 어떤 문제가 생길까요?</div></section>
+<section class="lesson" id="u3" data-nav="🧹 3차시 결측치·이상치" hidden>
+<h2>🧹 3차시. 빈 값과 이상한 값 손질하기</h2><div class="box key"><b>쉽게 생각하기</b><br>설문지에 빈칸이 있거나 나이가 999살이라고 적혀 있으면 그대로 계산할 수 없습니다. 먼저 손질해요.</div>
+<div class="box key"><b>핵심 개념</b><br><b>결측치</b>(빈 값)와 <b>이상치</b>(지나치게 튀는 값)를 처리하고, 값의 범위를 맞춘 뒤 예측에 중요한 <b>핵심 속성</b>을 고릅니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b> <span class="hint">[12인기02-02]</span><ul class="goal"><li>결측치와 이상치를 처리한다.</li><li>상관계수로 핵심 속성을 고른다.</li></ul></div>
+<h3>직접 해 보기</h3><div class="fig"><button class="u-b" onclick="pre(0)">원본</button><button class="u-b" onclick="pre(1)">① 이상치 삭제</button><button class="u-b" onclick="pre(2)">② 결측치 채우기</button><button class="u-b" onclick="pre(3)">③ 정규화</button><div id="tb"></div></div>
+<h3>전체 실습 코드</h3><pre>import pandas as pd
+
+df = pd.DataFrame({
+    "공부시간": [1, 2, 3, 4, 5, 6],
+    "신발크기": [260, 250, 270, 245, 265, 255],
+    "점수": [40, 52, None, 70, 999, 90]
+})
+
+print(df.isna().sum())                              # 결측치 개수
+df = df[(df["점수"] &lt;= 100) | df["점수"].isna()]     # 이상치 먼저 삭제 (빈 값은 남김)
+df["점수"] = df["점수"].fillna(df["점수"].median())   # 중앙값으로 채우기
+# df = df.dropna(subset=["점수"])   # 다른 방법: 빈 값이 있는 행 삭제
+
+print(df.corr())                                    # 상관계수
+
+df_new = (df - df.min()) / (df.max() - df.min())    # Min-Max 정규화
+print(df_new)</pre>
+<h3>코드 톺아보기</h3><div class="box key"><ul style="margin:0;padding-left:20px"><li>이상치를 <b>먼저 삭제</b>해야 채울 값에 999가 섞이지 않습니다.</li><li>상관계수가 1 또는 -1에 가까울수록 관계가 강합니다.</li><li>정규화하면 모든 값이 0~1 범위가 됩니다.</li></ul></div>
+</section><section class="lesson" id="u4" data-nav="📏 4차시 정규화" hidden>
+<h2>📏 4차시. 정규화 — 0과 1 사이로 맞추기</h2><div class="box key"><b>쉽게 생각하기</b><br>가장 작은 값을 0, 가장 큰 값을 1로 놓고 <b>내가 어디쯤인지</b> 표시합니다.</div>
+<h3>직접 해 보기</h3><div class="fig"><p>점수(40~90)를 움직여 보세요. <b id="nv"></b></p><input type="range" id="ns" min="40" max="90" value="70" oninput="nz()" style="width:100%"><div style="background:var(--line);height:14px;border-radius:7px"><div id="nb" style="height:14px;border-radius:7px;background:var(--ink)"></div></div><p id="nf" style="font-size:20px"></p></div><h3>전체 실습 코드</h3><pre>import pandas as pd
+
+df = pd.DataFrame({"점수": [40, 52, 61, 70, 90]})
+df_new = (df - df.min()) / (df.max() - df.min())
+print(df_new)</pre>
+<h3>코드 톺아보기</h3><div class="box key">분자는 <b>내가 온 거리</b>, 분모는 <b>전체 거리</b>입니다.</div><div class="box"><b>생각해 보기</b><br>61점은 정규화하면 얼마인지 먼저 계산하고 확인해 보세요.</div></section>
+<section class="lesson" id="u5" data-nav="🔍 5차시 핵심 속성" hidden>
+<h2>🔍 5차시. 핵심 속성 찾기 — 상관계수</h2><div class="box key"><b>쉽게 생각하기</b><br>점수를 맞히는 데 도움이 되는 것은 공부시간일까요, 신발크기일까요? 점들이 <b>한 줄로 모일수록</b> 관계가 강합니다.</div>
+<h3>직접 해 보기</h3><div class="fig"><button class="u-b" onclick="cor(0)">공부시간과 점수</button><button class="u-b" onclick="cor(1)">신발크기와 점수</button><svg id="cs" viewBox="0 0 100 100" style="max-width:360px"></svg><p><b id="cr"></b></p></div><h3>전체 실습 코드</h3><pre>import pandas as pd
+
+df = pd.DataFrame({
+    "공부시간": [1, 2, 3, 4, 6],
+    "신발크기": [260, 250, 270, 245, 255],
+    "점수": [40, 52, 61, 70, 90]
+})
+print(df.corr())</pre>
+<h3>코드 톺아보기</h3><div class="box key">상관계수는 -1~1이며, 0에 가까우면 관계가 약합니다.</div><div class="box"><b>생각해 보기</b><br>상관계수가 크면 반드시 원인과 결과라고 할 수 있을까요?</div></section>
+<section class="lesson" id="l1" data-nav="🗺️ 6차시 지도 vs 비지도" hidden>
+<h2>🗺️ 6차시. 지도학습과 비지도학습 — AI는 어떻게 배울까?</h2>
+<div class="box key"><b>핵심 개념</b><br>머신러닝은 문제집에 <b>정답(라벨 y)</b>이 있는지에 따라 크게 나뉩니다. 정답을 보며 배우는 <b>지도학습</b>은 종류를 고르는 <b>분류(Classification)</b>와 숫자를 맞히는 <b>회귀(Regression)</b>로 나뉘고, 정답 없이 데이터 스스로 규칙을 찾는 방법을 <b>비지도학습(Unsupervised Learning)</b>이라고 합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>정답(y)의 유무로 지도학습과 비지도학습을 구분할 수 있다.</li><li>지도학습 안에서 분류(범주 예측)와 회귀(숫자 예측)의 차이를 그래프로 설명한다.</li></ul></div>
+<h3>그래프로 이해하기</h3>
+<div class="three"><div class="fig"><b>① 지도학습 — 분류</b><div id="g1a"></div><p class="hint" style="text-align:center;margin:4px 0 0">정답(색깔)을 보고 경계선으로 종류를 나눠요.</p></div><div class="fig"><b>② 지도학습 — 회귀</b><div id="g1b"></div><p class="hint" style="text-align:center;margin:4px 0 0">정답(숫자)을 가장 잘 지나가는 직선으로 예측해요.</p></div><div class="fig"><b>③ 비지도학습 — 군집</b><div id="g1c"></div><p class="hint" style="text-align:center;margin:4px 0 0">정답 색깔 없이 가까운 점끼리 스스로 묶어요.</p></div></div>
+<div class="fig"><table><tr><th>학습 방식</th><th>정답(y) 유무</th><th>그래프로 하는 일</th><th>대표 파이썬 모델</th></tr><tr><td><b>지도학습 — 분류</b></td><td>있음 (이름·종류)</td><td>그룹 사이 경계선 긋기</td><td><code>KNeighborsClassifier</code>, <code>DecisionTreeClassifier</code></td></tr><tr><td><b>지도학습 — 회귀</b></td><td>있음 (연속 숫자)</td><td>추세 직선·곡선 맞추기</td><td><code>LinearRegression</code></td></tr><tr><td><b>비지도학습</b></td><td>없음 (X만 입력)</td><td>비슷한 점 묶기</td><td><code>KMeans</code></td></tr></table></div>
+<h3>전체 실습 코드 (scikit-learn)</h3>
+<pre>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.linear_model import LinearRegression
+from sklearn.cluster import KMeans
+
+# 예시 데이터 (7차시 공부시간·점수, 위 ③ 군집 그림의 점 8개)
+X_train = [[1], [2], [4], [5]]                 # 공부시간
+y_label = ["불합격", "불합격", "합격", "합격"]  # 정답: 종류
+y_score = [40, 55, 72, 84]                     # 정답: 숫자
+X_only  = [[2, 7], [3, 8], [2.5, 5.8], [4, 7], [7, 3], [8, 4], [6.5, 2], [8.5, 2.5]]
+
+# 1) 지도학습 - 분류: 문제(X)와 정답 라벨(y)을 함께 알려줌
+clf = KNeighborsClassifier(n_neighbors=3)
+clf.fit(X_train, y_label)
+print(clf.predict([[3]]))        # 출력: ['불합격']
+
+# 2) 지도학습 - 회귀: 문제(X)와 정답 숫자(y)를 함께 알려줌
+reg = LinearRegression()
+reg.fit(X_train, y_score)
+print(reg.predict([[3]]))        # 출력: [62.75]
+
+# 3) 비지도학습 - 군집: 정답 y 없이 X만 넣어 스스로 묶음
+km = KMeans(n_clusters=2, n_init=10, random_state=42)   # 그림처럼 2개 묶음
+km.fit(X_only)                   # y가 없어요!
+print(km.labels_)                # 출력 예: [0 0 0 0 1 1 1 1] (묶음 번호 0/1은 바뀔 수 있어요)
+</pre>
+<h3>코드 톺아보기</h3>
+<div class="box key"><ul style="margin:0;padding-left:20px"><li>scikit-learn의 모든 모델은 '모델 만들기 → <code>fit()</code>으로 학습 → <code>predict()</code>로 예측' 3단계로 사용합니다.</li><li>지도학습의 <code>fit(X, y)</code>에는 입력 데이터 X와 정답 y 두 개가 들어갑니다.</li><li>비지도학습의 <code>fit(X)</code>에는 정답이 없으므로 입력 데이터 X 하나만 넣습니다.</li><li>그래프로 보면 분류는 '영역을 나누는 선', 회귀는 '점들을 통과하는 직선', 비지도학습은 '비슷한 점들의 묶음'을 찾습니다.</li></ul></div>
+</section>
+
+
+<!-- ================= 7차시 ================= -->
+<section class="lesson" id="l2" data-nav="🎯 7차시 지도학습 기초" hidden>
+<h2>🎯 7차시. 지도학습 기초 — 분류와 회귀 구별</h2>
+<div class="box key"><b>핵심 개념</b><br>지도학습은 <b>입력 데이터와 정답을 함께 주고</b> 학습합니다. <b>분류</b>는 종류(예: 합격/불합격)를 맞히고, <b>회귀</b>는 연속된 숫자(예: 예측 점수)를 추정합니다. 같은 데이터라도 무엇을 맞히려는지에 따라 문제가 달라집니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>분류와 회귀의 출력 형태를 비교한다.</li><li>하나의 문제를 두 가지 예측 목표로 바꾸어 본다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two">
+<div class="fig"><b>분류: 종류를 맞힌다 (60점 기준)</b><div id="g3a"></div></div>
+<div class="fig"><b>회귀: 숫자를 맞힌다 (점수)</b><div id="g3b"></div></div>
+</div>
+<div class="fig"><table><tr><th>비교 항목</th><th>분류</th><th>회귀</th></tr><tr><td>영어 이름</td><td>Classification</td><td>Regression</td></tr><tr><td>입력 데이터(X)</td><td>공부시간</td><td>공부시간</td></tr><tr><td>정답 데이터(y)</td><td>합격 여부</td><td>시험점수</td></tr><tr><td>정답의 형태</td><td>범주, 종류</td><td>연속적인 숫자</td></tr><tr><td>정답 예시</td><td>PASS, FAIL</td><td>40, 55, 72, 84</td></tr><tr><td>예측 목적</td><td>어떤 종류에 해당하는가?</td><td>얼마인가?</td></tr></table></div>
+<h3>전체 실습 코드</h3>
+<pre>data = [
+    {"hours": 1, "score": 40},
+    {"hours": 2, "score": 55},
+    {"hours": 4, "score": 72},
+    {"hours": 5, "score": 84}
+]
+
+# 1. 분류(Classification)
+print("===== 분류 =====")
+for item in data:
+    hours = item["hours"]
+    score = item["score"]
+    label = "PASS" if score &gt;= 60 else "FAIL"
+    print(f"{hours}시간 → {label}")
+
+# 2. 회귀(Regression)
+print("\n===== 회귀 =====")
+for item in data:
+    hours = item["hours"]
+    score = item["score"]
+    print(f"{hours}시간 → {score}점")</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>label</code>은 “60점 이상이면 PASS”라는 가상 규칙으로 만든 분류 정답입니다. 사람이 정한 규칙이고, 모델이 학습한 것이 아닙니다.</li><li><code>score</code>는 연속된 숫자이므로 회귀의 정답으로 사용할 수 있습니다.</li><li>분류 결과를 0과 1로 표시해도, 숫자의 크기를 예측하는 회귀와는 다릅니다.</li><li>이 코드는 모델을 학습시키지 않고 정답의 형태만 비교하는 활동입니다.</li></ul></div>
+</section>
+
+<!-- ================= 8차시 ================= -->
+<section class="lesson" id="l3" data-nav="🏘️ 8차시 KNN 원리" hidden>
+<h2>🏘️ 8차시. KNN 원리 — 가장 가까운 이웃에게 물어보기</h2>
+<div class="box key"><b>핵심 개념</b><br>KNN(K-Nearest Neighbors)은 새 데이터와 기존 데이터 사이의 <b>거리</b>를 구하고, 가장 가까운 <b>K개의 이웃</b>이 어떤 정답인지 보고 <b>다수결</b>로 예측합니다. 데이터는 <code>[공부시간, 문제풀이 수]</code>처럼 길이 2인 리스트로 표현합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>유클리드 거리를 계산한다.</li><li>가까운 이웃 3개의 다수결로 분류를 수행한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two3" style="margin:14px 0"><div class="fig sm"><b>① 거리는 어떻게 구할까? 새 학생 (4, 6)과 A학생 (1, 2)</b><div id="g4a"></div>
+<p style="text-align:center;margin:6px 0 0">거리 = √((4−1)² + (6−2)²) = √(9 + 16) = <b>5</b></p></div>
+<div class="fig sm"><b>② 알고리즘 순서</b><div class="flow"><div>모든 학생과 새 학생의 거리 계산</div><i>↓</i><div>거리가 가까운 순서로 정렬</div><i>↓</i><div>가장 가까운 이웃 3명 선택 (K = 3)</div><i>↓</i><div>그중 PASS와 FAIL의 개수 세기</div><i>↓</i><div class="hl">다수결로 최종 예측</div></div></div></div>
+<div class="fig"><b>③ 직접 해 보기 — K 버튼을 누르고, 그래프를 클릭해 새 학생(★)을 옮겨 보세요</b><div id="k4"></div></div>
+<h3>전체 실습 코드</h3>
+<pre>from math import dist
+names = ["A", "B", "C", "D", "E", "F"]
+X = [[1, 2], [2, 3], [2, 5], [4, 7], [5, 8], [6, 9]]
+y = ["FAIL", "FAIL", "FAIL", "PASS", "PASS", "PASS"]
+new_student = [4, 6]
+neighbors = []
+
+# 1. 모든 학생과의 거리 계산
+print("\n===== 1. 거리 계산 =====")
+for name, features, label in zip(names, X, y):
+    distance = dist(features, new_student)
+    neighbors.append((name, distance, label))
+    print(f"{name}학생 : 거리 {distance:.2f}, {label}")
+
+# 2. 가까운 거리순으로 정렬
+neighbors.sort(key=lambda item: item[1])
+print("\n===== 2. 거리순 정렬 =====")
+for name, distance, label in neighbors:
+    print(f"{name}학생 : 거리 {distance:.2f}, {label}")
+
+# 3. 가장 가까운 이웃 3명 선택
+closest_three = neighbors[:3]
+print("\n===== 3. 가까운 이웃 3명 =====")
+for name, distance, label in closest_three:
+    print(f"{name}학생 : 거리 {distance:.2f}, {label}")
+
+# 4. PASS와 FAIL 개수 세기
+pass_count = 0
+fail_count = 0
+for name, distance, label in closest_three:
+    if label == "PASS":
+        pass_count += 1
+    else:
+        fail_count += 1
+print("\n===== 4. 다수결 =====")
+print("PASS:", pass_count)
+print("FAIL:", fail_count)
+
+# 5. 최종 예측
+print("\n===== 5. 예측 결과 =====")
+if pass_count &gt; fail_count:
+    print("PASS")
+else:
+    print("FAIL")</pre>
+<h4>그래프로 그리는 코드</h4>
+<pre>import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = 'Malgun Gothic'
+
+# 기존 학생 표시하기
+for name, features, label in zip(names, X, y):
+    if label == "PASS":
+        color = "seagreen"
+    else:
+        color = "tomato"
+    plt.scatter(features[0], features[1], color=color, s=100)
+    plt.text(features[0]+0.1, features[1], name + " " + label)
+
+# 새로운 학생 표시하기
+plt.scatter(new_student[0], new_student[1], color="orange", marker="*", s=250)
+
+# 가까운 이웃과 연결하기
+for name, distance, label in closest_three:
+    idx = names.index(name)
+    features = X[idx]
+    plt.plot([new_student[0], features[0]], [new_student[1], features[1]], "k--", alpha=0.5)
+    plt.text((new_student[0] + features[0]) / 2, (new_student[1] + features[1]) / 2, f"{distance:.2f}")
+
+plt.xlabel("공부시간")
+plt.ylabel("문제풀이 개수")
+plt.title("KNN - 가까운 이웃 3명")
+plt.xlim(0, 8)
+plt.ylim(0, 10)
+plt.gca().set_aspect('equal')
+plt.grid(alpha=0.3)
+plt.show()</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>dist(features, new_student)</code>는 두 점 사이의 직선거리(유클리드 거리)를 구합니다.</li><li><code>neighbors.append((name, distance, label))</code>로 이름·거리·정답을 한 묶음으로 저장합니다.</li><li><code>neighbors.sort(key=lambda item: item[1])</code>은 거리(두 번째 값)가 가까운 순서로 정렬합니다.</li><li><code>neighbors[:3]</code>은 맨 앞 3명만 잘라 가까운 이웃으로 씁니다.</li><li>PASS가 더 많으면 새 학생도 PASS로 예측합니다. 이웃이 2 : 1이면 2가 이깁니다.</li></ul></div>
+</section>
+
+<!-- ================= 9차시 ================= -->
+<section class="lesson" id="l4" data-nav="🤖 9차시 KNN 실습" hidden>
+<h2>🤖 9차시. KNN 실습 — scikit-learn으로 학습과 예측</h2>
+<div class="box key"><b>핵심 개념</b><br>8차시에는 거리 계산, 정렬, 다수결을 직접 코딩했습니다. 이번에는 <b>scikit-learn</b> 라이브러리가 대신 해 줍니다. <code>fit</code>으로 예제를 학습하고 <code>predict</code>로 새 데이터를 분류합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li><code>KNeighborsClassifier</code>로 모델을 만든다.</li><li>새 데이터를 <code>[[공부시간, 문제풀이 수]]</code> 형태로 넣어 예측한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two">
+<div class="fig"><b>① 입력 X와 정답 y는 짝이에요</b>
+<table><tr><th>학생</th><th>X (공부시간, 문제풀이)</th><th>y</th></tr>
+<tr class="nan"><td>A</td><td>[1, 2]</td><td>0 (FAIL)</td></tr><tr class="nan"><td>B</td><td>[1, 4]</td><td>0 (FAIL)</td></tr><tr class="nan"><td>C</td><td>[2, 3]</td><td>0 (FAIL)</td></tr><tr class="nan"><td>D</td><td>[2, 5]</td><td>0 (FAIL)</td></tr>
+<tr class="keep"><td>E</td><td>[4, 7]</td><td>1 (PASS)</td></tr><tr class="keep"><td>F</td><td>[4, 9]</td><td>1 (PASS)</td></tr><tr class="keep"><td>G</td><td>[5, 8]</td><td>1 (PASS)</td></tr><tr class="keep"><td>H</td><td>[6, 10]</td><td>1 (PASS)</td></tr></table></div>
+<div class="fig sm"><b>② fit()과 predict()가 하는 일</b><div class="flow"><div>X 8개×2 + y 8개</div><i>↓</i><div class="hl">model.fit(X, y)<br><small>예제 저장</small></div><i>↓</i><div>학습 완료된 KNN 모델</div><i>↓</i><div>새 학생 [4, 6]</div><i>↓</i><div class="hl">model.predict(new_data)<br><small>거리 계산 → 이웃 3명 → 다수결</small></div><i>↓</i><div>예측 결과: [1]</div></div></div>
+</div>
+<div class="fig sm"><b>③ 새 학생의 예측 결과 (점선은 가까운 이웃 3명)</b><div id="g5"></div></div>
+<div class="fig"><b>④ 확률로 보기 — predict_proba()</b>
+<div class="box" style="margin:6px 0"><b>새 학생 [4, 6]</b> : 이웃 E(PASS), G(PASS), D(FAIL)
+<div class="pb"><span style="width:66.7%;background:var(--pass)">PASS 0.67</span><span style="width:33.3%;background:var(--fail)">FAIL 0.33</span></div></div>
+<p class="hint" style="margin:0">PASS 0.67이라고 해서 실제 학생이 반드시 합격한다는 뜻은 아닙니다. 선택된 이웃 3명 중 PASS의 비율일 뿐이에요. D와 G는 거리가 같아서(2.24) 코드로 확인하면 이웃의 순서가 그림과 다르게 나올 수 있어요.</p></div>
+<div class="fig"><b>⑤ 직접 해 보기 — 8명의 학습 데이터에서 K를 바꾸고 새 학생(★)을 옮겨 보세요</b><div id="k5"></div>
+<p class="hint" style="margin:8px 0 0">새 학생 [4, 6]은 K를 1, 3, 5로 바꿔도 PASS예요. 그래프를 클릭해서 ★을 왼쪽 아래(FAIL 쪽)로 옮겨 보면 결과가 바뀌는 곳을 찾을 수 있어요.</p></div>
+<h3>전체 실습 코드</h3>
+<pre>from sklearn.neighbors import KNeighborsClassifier
+# 1. 학습 데이터 준비
+# X: [공부시간, 문제풀이 수]
+# y: 0=FAIL, 1=PASS
+X = [[1, 2], [1, 4], [2, 3], [2, 5], [4, 7], [4, 9], [5, 8], [6, 10]]
+y = [0, 0, 0, 0, 1, 1, 1, 1]
+
+# 2. 인공지능 모델 생성
+model = KNeighborsClassifier(n_neighbors=3)
+
+# 3. 인공지능 모델 학습
+model.fit(X, y)
+
+# 4. 새로운 학생 데이터
+new_data = [[4, 6]]
+
+# 5. 인공지능 예측
+predictions = model.predict(new_data)
+
+# 6. 예측 결과 출력
+for features, result in zip(new_data, predictions):
+    word = "PASS" if result == 1 else "FAIL"
+    symbol = "★" if result == 1 else "X"
+    print(features, symbol, word)
+
+# 7. 학습에 사용한 특성 개수 확인
+print("입력 특성 개수:", model.n_features_in_)</pre>
+<h4>가까운 이웃을 직접 확인하기 — kneighbors()</h4>
+<div class="fig"><b>학생 번호(인덱스)는 0부터 시작해요</b>
+<table><tr><th>인덱스</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>학생</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td></tr></table>
+<p class="hint" style="margin:8px 0 0">kneighbors()가 알려 주는 번호는 이 표의 인덱스예요. 인덱스가 4, 6, 3이면 E, G, D가 가까운 이웃입니다.</p></div>
+<pre>distances, indices = model.kneighbors(new_data)
+print("이웃과의 거리")
+print(distances)
+print("이웃의 인덱스")
+print(indices)
+
+# 이 인덱스를 이용하면 기존 학생의 좌표와 정답까지 알아낼 수 있습니다.
+for idx in indices[0]:
+    print(X[idx], y[idx])</pre>
+<div class="fig"><b>indices는 어떻게 생겼을까?</b>
+<p style="margin:0 0 8px"><code>indices</code>는 행이 새 학생, 열이 가까운 순서인 표예요. 새 학생이 한 명이라서 행이 1줄뿐입니다.</p>
+<table><tr><th></th><th>1번째 이웃</th><th>2번째 이웃</th><th>3번째 이웃</th></tr><tr><td>0번 새 학생</td><td>4</td><td>6</td><td>3</td></tr></table>
+<p class="hint" style="margin:8px 0 0"><code>indices[0]</code>은 이 표에서 0번 행을 통째로 가져오라는 뜻이에요. 그래서 <code>for idx in indices[0]</code>은 4, 6, 3을 차례로 꺼내 씁니다.</p></div>
+<h4>예측 결과를 그래프로 표현하기</h4>
+<pre>import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = 'Malgun Gothic'
+
+# 1. 기존 학습 데이터 표시
+for features, label in zip(X, y):
+    color = "seagreen" if label == 1 else "tomato"
+    plt.scatter(features[0], features[1], color=color, s=100)
+
+# 2. 가까운 이웃의 거리와 인덱스 구하기
+distances, indices = model.kneighbors(new_data)
+
+# 3. 새로운 학생 표시하기
+for i, features in enumerate(new_data):
+    result = predictions[i]
+    color = "seagreen" if result == 1 else "tomato"
+    marker = "*" if result == 1 else "X"
+    plt.scatter(features[0], features[1], color=color, marker=marker, s=250)
+    plt.text(features[0]+0.2, features[1], "PASS" if result == 1 else "FAIL")
+
+    # 4. 가까운 이웃과 점선으로 연결
+    for idx in indices[i]:
+        neighbor = X[idx]
+        plt.plot([features[0], neighbor[0]], [features[1], neighbor[1]], "k--", alpha=0.4)
+
+plt.xlabel("공부시간")
+plt.ylabel("문제풀이 수")
+plt.title("KNN 인공지능 예측 결과")
+plt.xlim(0, 8)
+plt.ylim(0, 11)
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.show()
+print(model.predict_proba(new_data))</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>KNeighborsClassifier</code>는 KNN 분류 모델을 만드는 클래스이고, <code>n_neighbors=3</code>은 가까운 이웃 3명을 기준으로 삼는다는 뜻입니다.</li><li><code>fit(X, y)</code>는 입력 데이터 X와 정답 y를 모델에 저장합니다.</li><li><code>predict([[4, 6]])</code>처럼 <b>대괄호 두 겹</b>으로 넣어야 합니다. <code>model.predict([[4]])</code>은 문제풀이 수가 없어서 오류가 납니다.</li><li><code>zip()</code>은 입력과 예측 결과를 짝지어 줍니다.</li><li><code>kneighbors()</code>는 가까운 이웃과의 거리와 번호(인덱스)를 알려 줍니다.</li></ul></div>
+</section>
+
+<section class="lesson" id="dt" data-nav="🌳 10차시 의사결정트리" hidden>
+<h2>🌳 10차시. 의사결정트리 — 스무고개로 분류하기</h2>
+<div class="box key"><b>쉽게 생각하기</b><br>스무고개처럼 질문을 이어 가며 분류합니다. 맨 처음 질문이 <b>루트 노드</b>이고, <b>두 종류를 가장 깔끔하게 나누는 질문</b>이 그 자리에 놓입니다.</div>
+<h3>직접 해 보기 — 루트 노드 정하기</h3><div class="fig"><p>속성 <select id="da" onchange="dtree()"><option value="0">키</option><option value="1">발크기</option></select> 기준값 <b id="dv"></b></p><input type="range" id="dt_s" min="0" max="100" value="20" oninput="dtree()" style="width:100%"><div id="do"></div><p class="hint">지니 불순도는 섞인 정도입니다. 0이면 한 종류만 있고, 0.5면 반반입니다. 가장 작아지는 질문을 찾아보세요.</p></div>
+<h3>전체 실습 코드</h3><pre>from sklearn.tree import DecisionTreeClassifier, plot_tree
+import matplotlib.pyplot as plt
+
+# [키(cm), 발크기(mm)]
+X = [[155, 250], [160, 270], [165, 240],
+     [175, 260], [180, 280], [185, 245]]
+y = ["M", "M", "M", "L", "L", "L"]
+
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X, y)
+
+plot_tree(model, feature_names=["height", "foot"],
+          class_names=model.classes_, filled=True)
+plt.show()
+
+print(model.predict([[172, 255]]))</pre>
+<h3>코드 톺아보기</h3><div class="box key">그림 맨 위 상자가 루트 노드입니다. <code>height &lt;= 170</code>은 질문, <code>gini = 0.5</code>는 나누기 전 섞인 정도, <code>samples = 6</code>은 데이터 수입니다.</div>
+<div class="box"><b>생각해 보기</b><br>발크기보다 키가 루트 노드에 놓이는 까닭은 무엇일까요?</div></section>
+<section class="lesson" id="dt2" data-nav="🌲 11차시 의사결정트리 실습" hidden>
+<h2>🌲 11차시. 의사결정트리 실습 — 깊이를 바꿔 보기</h2>
+<div class="box key"><b>핵심 개념</b><br>10차시에서는 첫 질문(루트 노드)을 골랐습니다. 데이터가 많으면 <b>나뉜 그룹마다 다시 가장 좋은 질문</b>을 골라 트리가 깊어집니다. <code>max_depth</code>는 질문 횟수의 상한입니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>트리가 깊어지는 과정을 설명한다.</li><li>훈련 점수와 테스트 점수를 비교해 알맞은 깊이를 고른다.</li></ul></div>
+<h3>직접 해 보기 — 깊이 바꾸기</h3>
+<div class="fig"><p>max_depth <select id="d2" onchange="depth2()"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select> <b id="d2r"></b></p><div id="d2b"></div><pre id="d2t" style="font-size:13px"></pre><p class="hint">petal은 꽃잎, sepal은 꽃받침이고 length는 길이, width는 너비입니다. class는 품종입니다.</p></div>
+<h3>전체 실습 코드</h3><pre>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+import matplotlib.pyplot as plt
+
+iris = load_iris()          # 붓꽃 150송이, 속성 4개, 품종 3가지
+X = iris.data
+y = iris.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42)
+
+# 깊이를 바꿔 가며 비교하기
+for depth in [1, 2, 3, 5, 10]:
+    model = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    model.fit(X_train, y_train)
+    print("깊이", depth,
+          "훈련", model.score(X_train, y_train),
+          "테스트", model.score(X_test, y_test))
+
+# 깊이 3인 트리 그림 그리기
+model = DecisionTreeClassifier(max_depth=3, random_state=42)
+model.fit(X_train, y_train)
+plt.figure(figsize=(12, 8))
+plot_tree(model, feature_names=iris.feature_names,
+          class_names=list(iris.target_names), filled=True)
+plt.show()</pre>
+<h3>코드 톺아보기</h3><div class="box key"><ul style="margin:0;padding-left:20px"><li><code>train_test_split</code>: 105송이로 학습하고 45송이로 평가합니다.</li><li><code>score()</code>: 맞힌 비율(정확도)입니다. 1.0은 모두 맞혔다는 뜻입니다.</li><li><code>plot_tree()</code>: 만들어진 질문들을 그림으로 보여 줍니다.</li><li>훈련 점수만 오르고 테스트 점수가 오르지 않으면 더 깊게 할 이유가 적습니다. 테스트 점수가 떨어지면 <b>과적합</b>을 의심합니다.</li></ul></div>
+<div class="box"><b>생각해 보기</b><br>이 데이터에는 깊이를 몇으로 정하는 것이 알맞을까요? 그 까닭은 무엇인가요?</div></section>
+<section class="lesson" id="l5" data-nav="📈 12차시 선형회귀" hidden>
+<h2>📈 12차시. 선형회귀 — 점들을 가장 잘 지나가는 직선 찾기</h2>
+<div class="box key"><b>핵심 개념</b><br><b>선형회귀</b>는 점들을 가장 잘 지나가는 직선 <b>y = wx + b</b>를 찾아서 숫자를 예측합니다. <b>w</b>는 기울기(x가 1 늘 때 y가 얼마나 늘까?), <b>b</b>는 절편(x가 0일 때의 y)이에요. 직선이 실제 점에서 얼마나 떨어졌는지(오차)가 작을수록 좋은 직선입니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>y = wx + b에서 w와 b가 직선을 어떻게 바꾸는지 설명한다.</li><li>오차가 가장 작은 직선을 컴퓨터가 찾아 준다는 것을 안다.</li><li><code>LinearRegression</code>으로 새 학생의 점수를 예측한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="lr">
+<div class="fig"><b>직선 식 y = w·x + b 의 의미</b>
+<div class="box" style="margin:8px 0"><b>기울기 w</b> <code>coef_</code> : 1시간 더 공부하면 오르는 점수</div>
+<div class="box" style="margin:8px 0"><b>절편 b</b> <code>intercept_</code> : 0시간 공부했을 때의 시작 점수</div>
+<div class="box" style="margin:8px 0"><b>예측</b> <code>predict()</code> : 새 x를 직선에 넣어 y 읽기</div>
+<div class="box key" style="margin:8px 0">이 데이터로 찾은 직선<br><b>y = 9.82x + 29.89</b></div></div>
+<div class="fig"><b>① 오차(잔차)와 평균제곱오차(MSE)</b><svg viewBox="0 0 420 330" role="img" aria-label="회귀 직선과 오차"><line x1="48.0" y1="16" x2="48.0" y2="284" class="gl"/><text x="48.0" y="300" class="tk" text-anchor="middle">0</text><line x1="98.9" y1="16" x2="98.9" y2="284" class="gl"/><text x="98.9" y="300" class="tk" text-anchor="middle">1</text><line x1="149.7" y1="16" x2="149.7" y2="284" class="gl"/><text x="149.7" y="300" class="tk" text-anchor="middle">2</text><line x1="200.6" y1="16" x2="200.6" y2="284" class="gl"/><text x="200.6" y="300" class="tk" text-anchor="middle">3</text><line x1="251.4" y1="16" x2="251.4" y2="284" class="gl"/><text x="251.4" y="300" class="tk" text-anchor="middle">4</text><line x1="302.3" y1="16" x2="302.3" y2="284" class="gl"/><text x="302.3" y="300" class="tk" text-anchor="middle">5</text><line x1="353.1" y1="16" x2="353.1" y2="284" class="gl"/><text x="353.1" y="300" class="tk" text-anchor="middle">6</text><line x1="404.0" y1="16" x2="404.0" y2="284" class="gl"/><text x="404.0" y="300" class="tk" text-anchor="middle">7</text><line x1="48" y1="284.0" x2="404" y2="284.0" class="gl"/><text x="40" y="288.0" class="tk" text-anchor="end">30</text><line x1="48" y1="245.7" x2="404" y2="245.7" class="gl"/><text x="40" y="249.7" class="tk" text-anchor="end">40</text><line x1="48" y1="207.4" x2="404" y2="207.4" class="gl"/><text x="40" y="211.4" class="tk" text-anchor="end">50</text><line x1="48" y1="169.1" x2="404" y2="169.1" class="gl"/><text x="40" y="173.1" class="tk" text-anchor="end">60</text><line x1="48" y1="130.9" x2="404" y2="130.9" class="gl"/><text x="40" y="134.9" class="tk" text-anchor="end">70</text><line x1="48" y1="92.6" x2="404" y2="92.6" class="gl"/><text x="40" y="96.6" class="tk" text-anchor="end">80</text><line x1="48" y1="54.3" x2="404" y2="54.3" class="gl"/><text x="40" y="58.3" class="tk" text-anchor="end">90</text><line x1="48" y1="16.0" x2="404" y2="16.0" class="gl"/><text x="40" y="20.0" class="tk" text-anchor="end">100</text><text x="226" y="324" class="al" text-anchor="middle">공부시간(시간)</text><text transform="translate(13 150) rotate(-90)" class="al" text-anchor="middle">점수</text><line x1="48.0" y1="284.4" x2="404.0" y2="21.3" stroke="#f5a300" stroke-width="3.5"/><line x1="98.9" y1="245.7" x2="98.9" y2="246.8" stroke="#e5484d" stroke-width="2.5"/><line x1="149.7" y1="238.1" x2="149.7" y2="209.3" stroke="#e5484d" stroke-width="2.5"/><line x1="149.7" y1="188.3" x2="149.7" y2="209.3" stroke="#e5484d" stroke-width="2.5"/><line x1="200.6" y1="169.1" x2="200.6" y2="171.7" stroke="#e5484d" stroke-width="2.5"/><line x1="251.4" y1="123.2" x2="251.4" y2="134.1" stroke="#e5484d" stroke-width="2.5"/><line x1="302.3" y1="100.2" x2="302.3" y2="96.5" stroke="#e5484d" stroke-width="2.5"/><line x1="353.1" y1="61.9" x2="353.1" y2="58.9" stroke="#e5484d" stroke-width="2.5"/><circle cx="98.9" cy="245.7" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="149.7" cy="238.1" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="149.7" cy="188.3" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="200.6" cy="169.1" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="251.4" cy="123.2" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="302.3" cy="100.2" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="353.1" cy="61.9" r="8" fill="#2f6fdd" stroke="#fff" stroke-width="1.5"/><circle cx="149.7" cy="209.3" r="6" fill="#fff" stroke="#1d2b53" stroke-width="3"/><text x="161.7" y="250.7" class="pl" fill="#2f6fdd">실제 42점</text><text x="161.7" y="184.3" class="pl" fill="#2f6fdd">실제 55점</text><text x="136.7" y="213.3" class="pl" text-anchor="end">예측 ŷ 49.5점</text><text x="161.7" y="230.7" class="pl" fill="#e5484d">오차 −7.5</text><text x="281.9" y="147.5" class="pl" fill="#b87800">예측 직선 y=wx+b</text></svg>
+<p class="hint" style="text-align:center;margin:4px 0 0">오차 = 실제 값 − 예측 값 (빨간 세로선). 이 오차를 제곱해서 평균 낸 값이 MSE예요.<br>빨간 세로선이 전체로 가장 짧아지는 직선이 최적의 회귀선이에요.</p></div>
+</div>
+<h3>MSE는 이렇게 계산해요</h3>
+<div class="box key"><b>MSE(평균제곱오차) 계산 3단계</b><ul style="margin:4px 0 0;padding-left:20px"><li><b>① 오차 구하기</b> : 오차 = 실제 점수 − 예측 점수 (예측 = 9.82 × 공부시간 + 29.89)</li><li><b>② 제곱하기</b> : 오차를 제곱하면 음수(−)가 없어지고, 큰 오차는 더 크게 벌을 받아요.</li><li><b>③ 평균 내기</b> : 제곱한 값을 모두 더해서 학생 수(7명)로 나눠요.</li></ul></div>
+<div class="fig"><b>최적 직선 y = 9.82x + 29.89 로 MSE 직접 계산하기</b>
+<table><tr><th>학생</th><th>공부시간 x</th><th>실제 점수 y</th><th>예측 점수 ŷ</th><th>① 오차 (y − ŷ)</th><th>② 오차²</th></tr><tr><td>A</td><td>1</td><td>40</td><td>39.7</td><td>+0.3</td><td>0.1</td></tr><tr><td>B</td><td>2</td><td>42</td><td>49.5</td><td>-7.5</td><td>56.6</td></tr><tr><td>C</td><td>2</td><td>55</td><td>49.5</td><td>+5.5</td><td>30.0</td></tr><tr><td>D</td><td>3</td><td>60</td><td>59.3</td><td>+0.7</td><td>0.4</td></tr><tr><td>E</td><td>4</td><td>72</td><td>69.2</td><td>+2.8</td><td>8.1</td></tr><tr><td>F</td><td>5</td><td>78</td><td>79.0</td><td>-1.0</td><td>0.9</td></tr><tr><td>G</td><td>6</td><td>88</td><td>88.8</td><td>-0.8</td><td>0.6</td></tr>
+<tr style="font-weight:800"><td colspan="5">③ 오차² 합계</td><td>96.8</td></tr></table>
+<p style="text-align:center;margin:10px 0 0">MSE = 오차² 합계 ÷ 학생 수 = 96.8 ÷ 7 = <b>13.8</b></p>
+<p class="hint" style="text-align:center;margin:4px 0 0">오차를 그냥 더하면 +와 −가 서로 지워져 0에 가까워져요. 그래서 제곱해서 더해요. 표의 소수는 반올림한 값이에요.</p></div>
+<div class="fig"><b>② 직접 해 보기 — 최적 직선을 먼저 보고, w·b를 바꿔 비교해 보기</b>
+<div class="steps"><div><i>1</i>처음 직선은 컴퓨터가 찾은<br><b>최적 직선</b> (MSE 13.8)</div><div><i>2</i>w·b를 움직여 보면<br>오차선과 <b>MSE가 커져요</b></div><div><i>3</i>x=0의 ○ 점이<br><b>절편 b</b>예요</div><div><i>4</i><b>예측할 공부시간 x</b>를<br>바꿔 점수 예측하기</div></div>
+<div class="kg5"><div><div id="g6"></div></div>
+<div><div class="sl"><label for="sw">① 기울기 w</label><b id="vw"></b><input type="range" id="sw" min="0" max="20" step="0.01" value="9.82"><label for="sb">② 절편 b</label><b id="vb"></b><input type="range" id="sb" min="0" max="60" step="0.01" value="29.89"></div>
+<div class="mse"><div class="hint">MSE (오차의 크기) — 작을수록 좋아요</div><div class="mb"><i id="mbar"></i></div><div id="mtxt" style="font-weight:800"></div><div id="fb" style="font-weight:700;margin-top:4px"></div></div>
+<div class="ks" style="margin-top:10px"><button class="qb" id="best">✨ 최적 직선 다시 보기</button><button class="qb" id="eb">오차선 숨기기</button></div>
+<div class="sl" style="margin-top:8px"><label for="sx">③ 예측할 공부시간 x</label><b id="vx"></b><input type="range" id="sx" min="0" max="7" step="0.1" value="5.5"></div>
+</div></div>
+<div id="sm" style="background:var(--code);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font:700 15px Consolas,'D2Coding',monospace;margin-top:12px"></div>
+<p class="hint" style="text-align:center;margin:8px 0 0">MSE는 오차를 제곱해서 평균 낸 값, R²는 직선이 점들을 얼마나 잘 설명하는지(1에 가까울수록 좋아요)를 나타내요. 최적 직선의 MSE는 13.8이에요.</p></div>
+<div class="fig sm"><b>③ 선형회귀가 하는 일</b><div class="flow"><div>공부시간 X와 점수 y</div><i>↓</i><div class="hl"><code>model.fit(X, y)</code><br><small>오차가 가장 작은 w, b 찾기</small></div><i>↓</i><div>직선 y = wx + b 완성</div><i>↓</i><div class="hl"><code>model.predict([[5.5]])</code><br><small>직선에 x = 5.5를 넣어 점수 예측</small></div></div></div>
+<h3>전체 실습 코드</h3>
+<pre>from sklearn.linear_model import LinearRegression
+
+# 1. 학습 데이터 준비
+# X: [공부시간]
+# y: 시험 점수
+X = [[1], [2], [2], [3], [4], [5], [6]]
+y = [40, 42, 55, 60, 72, 78, 88]
+
+# 2. 인공지능 모델 생성
+model = LinearRegression()
+
+# 3. 인공지능 모델 학습
+model.fit(X, y)
+
+# 4. 새로운 학생 데이터
+new_data = [[5.5]]
+
+# 5. 인공지능 예측
+prediction = model.predict(new_data)
+print(prediction[0])            # 출력: 83.878... (약 83.9점)
+
+# 6. 직선의 기울기(w)와 절편(b) 확인
+print(&quot;w(기울기):&quot;, model.coef_[0])   # 출력: 9.816... (약 9.82)
+print(&quot;b(절편):&quot;, model.intercept_)     # 출력: 29.889... (약 29.89)
+
+# 7. MSE(평균제곱오차) 직접 계산하기
+pred = model.predict(X)          # 학습 데이터 7명의 예측 점수
+total = 0
+for real, p in zip(y, pred):
+    error = real - p             # ① 오차 = 실제 - 예측
+    total += error ** 2          # ② 제곱해서 더하기
+mse = total / len(y)             # ③ 학생 수로 나누기
+print("MSE:", mse)               # 출력: 13.825...
+
+# 같은 값을 scikit-learn 함수로 확인하기
+from sklearn.metrics import mean_squared_error
+print("MSE:", mean_squared_error(y, pred))
+</pre>
+<h3>코드 톺아보기</h3>
+<div class="box key"><ul style="margin:0;padding-left:20px"><li><code>y</code>는 합격/불합격이 아니라 <b>점수(숫자)</b>예요. 그래서 분류(KNN)가 아니라 회귀 모델을 써요.</li><li><code>X = [[1], [2], ...]</code> : 특성이 공부시간 하나뿐이어도 대괄호를 두 겹으로 써요. <code>[1]</code>이 학생 한 명이에요.</li><li><code>model.fit(X, y)</code> : 오차가 가장 작아지는 직선의 w, b를 찾아 저장해요.</li><li><code>model.coef_[0]</code>이 기울기 w, <code>model.intercept_</code>가 절편 b예요. 위 그래프의 w, b와 같은 값이에요.</li><li><code>model.predict(new_data)</code> : 직선에 x를 넣어 y를 계산해 줘요. 결과도 <code>[ ]</code> 안에 담겨 나오기 때문에 <code>prediction[0]</code>으로 꺼내요.</li></ul></div>
+</section>
+<section class="lesson" data-nav="🫧 13차시 비지도학습과 군집" hidden="" id="l6">
+<h2>🫧 13차시. 비지도학습 — 정답 없이 비슷한 친구끼리 묶어요</h2>
+<div class="box key"><b>핵심 개념</b><br/><b>비지도학습</b>은 <b>정답(이름표)이 없는 데이터</b>에서 컴퓨터가 스스로 규칙이나 무리를 찾아내는 학습입니다. 그중 <b>군집(clustering)</b>은 <b>서로 가까운(비슷한) 데이터끼리 한 무리로 묶는 것</b>이에요. 가장 유명한 방법인 <b>K-평균(K-means)</b>은 무리의 <b>중심</b>을 K개 놓고, "가까운 중심에 묶기 → 중심을 무리 한가운데로 옮기기"를 반복합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>지도학습과 비지도학습의 차이를 <b>정답이 있는지 없는지</b>로 설명한다.</li><li>K-평균이 군집을 만드는 두 단계(묶기, 중심 옮기기)를 직접 눌러 보며 설명한다.</li><li><code>KMeans</code>로 데이터를 군집으로 나누고 결과를 읽는다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<p>우리 반 친구 30명에게 일주일 동안 <b>운동한 시간</b>과 <b>책 읽은 시간</b>을 물어서 점으로 찍었어요. 같은 데이터인데, 이름표가 있을 때와 없을 때 할 수 있는 일이 달라집니다.</p>
+<div class="two">
+<div class="fig sm"><b>지도학습 — 이름표(정답)가 붙어 있어요</b><div id="g6a"></div><div class="lg"><span><i style="background:#2f6fdd"></i>독서 동아리</span><span><i style="background:#f5a300"></i>만능 동아리</span><span><i style="background:#1f9d55"></i>게임 동아리</span></div><p class="hint" style="margin:4px 0 0">선생님이 알려 준 정답을 보고 배워서, 새 친구 <b>?</b>의 동아리를 <b>맞혀요</b>.</p></div>
+<div class="fig sm"><b>비지도학습 — 이름표가 없어요</b><div id="g6b"></div><div class="lg"><span><i style="background:#9aa5bd"></i>누가 어느 동아리인지 몰라요</span></div><p class="hint" style="margin:4px 0 0">정답이 없으니 맞힐 수 없어요. 대신 가까이 모인 점끼리 <b>무리를 찾아요</b>.</p></div>
+</div>
+<table><tr><th></th><th>지도학습</th><th>비지도학습 (군집)</th></tr>
+<tr><td><b>데이터</b></td><td>문제 + <b>정답</b></td><td>문제만 (정답 없음)</td></tr>
+<tr><td><b>하는 일</b></td><td>새 데이터의 정답 맞히기</td><td>비슷한 것끼리 묶기</td></tr>
+<tr><td><b>결과</b></td><td>"이 친구는 독서 동아리"</td><td>"이 친구는 0번 무리"</td></tr>
+<tr><td><b>생활 속 예</b></td><td>스팸 메일 걸러내기</td><td>취향이 비슷한 손님끼리 묶기</td></tr></table>
+<div class="box">💡 군집은 무리에 <b>0번, 1번, 2번</b> 같은 번호만 붙여 줍니다. "운동을 좋아하는 무리"처럼 <b>뜻이 담긴 이름은 사람이 결과를 보고 붙여요.</b></div>
+<h3>K-평균은 이렇게 움직여요</h3>
+<div class="two">
+<div class="fig sm"><b>K-평균의 순서</b>
+<div class="flow"><div>🎯 무리 개수 K를 정한다</div><i>▼</i><div>🎲 중심 K개를 아무 데나 놓는다</div><i>▼</i><div class="hl">① 모든 점을 가장 가까운 중심에 묶는다</div><i>▼</i><div class="hl">② 중심을 자기 무리의 한가운데(평균)로 옮긴다</div><i>▼</i><div>🔁 중심이 안 움직일 때까지 ①, ② 반복</div></div></div>
+<div class="fig sm"><b>왜 이름이 K-평균일까?</b>
+<p style="margin:6px 0"><b>K</b>는 무리의 개수, <b>평균</b>은 중심을 옮기는 방법이에요.</p>
+<p style="margin:6px 0">한 무리에 점이 (2, 8), (3, 7), (4, 9) 세 개 있다면 새 중심은</p>
+<div class="out">x = (2 + 3 + 4) ÷ 3 = 3<br/>y = (8 + 7 + 9) ÷ 3 = 8</div>
+<p style="margin:8px 0 0">즉 (3, 8)로 옮겨 갑니다. 평균은 그 무리의 <b>한가운데</b>라서, 옮길 때마다 중심이 무리 속으로 점점 들어가요.</p></div>
+</div>
+<div class="fig"><b>직접 해 보기 — ①과 ②를 번갈아 눌러 군집을 완성해 보세요</b><div id="k6"></div></div>
+<div class="box"><b>해 보고 이야기 나누기</b><ul class="goal"><li>①과 ②를 몇 번 누르면 중심이 멈추나요?</li><li>🎲를 눌러 중심을 다른 곳에 놓고 다시 해 보세요. 항상 같은 결과가 나오나요?</li><li>K를 2나 5로 바꾸면 무리가 어떻게 나뉘나요? 자연스러워 보이나요?</li><li>그림 위를 클릭해 새 친구를 찍어 보세요. 그 친구는 어느 무리에 들어가나요?</li></ul></div>
+<h3>전체 실습 코드</h3>
+<pre>from sklearn.cluster import KMeans
+
+# [운동 시간, 독서 시간] — 정답(이름표)은 없어요!
+data = [
+    [2, 8], [3, 7], [2.5, 9], [1.5, 7.5],
+    [8, 7], [7, 8], [8.5, 6.5], [7.5, 7.5],
+    [5, 2], [4.5, 3], [6, 2.5], [5, 1.5],
+]
+
+# 무리를 3개로 나누는 K-평균 모델
+model = KMeans(n_clusters=3, n_init=10, random_state=0)
+model.fit(data)          # 정답 없이 data만 넣어요
+
+print("각 친구의 무리 번호:", model.labels_)
+print("무리의 중심:")
+print(model.cluster_centers_)
+
+# 새 친구 (운동 7시간, 독서 7시간)는 어느 무리일까?
+print("새 친구의 무리:", model.predict([[7, 7]]))</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>KMeans(n_clusters=3)</code>의 <code>n_clusters</code>가 바로 <b>K</b>입니다. 무리를 몇 개로 나눌지 우리가 정해 줘요.</li><li><code>model.fit(data)</code>에는 <b>data 하나만</b> 넣습니다. 지도학습에서는 정답도 함께 넣었지만, 여기에는 정답이 없으니까요.</li><li><code>model.labels_</code>에는 친구마다 붙은 무리 번호가 순서대로 들어 있습니다. 앞의 네 명, 가운데 네 명, 뒤의 네 명이 각각 같은 번호를 받는지 확인해 보세요.</li><li>번호 0, 1, 2는 <b>구별하려고 붙인 번호</b>일 뿐이에요. 0번이 1번보다 좋다는 뜻이 아닙니다.</li><li><code>model.cluster_centers_</code>는 다 끝난 뒤 중심의 위치입니다. 위에서 직접 옮겨 본 ◆가 멈춘 자리예요.</li><li><code>n_init=10</code>은 🎲를 10번 던져서 10번 해 보고 가장 잘 묶인 결과를 고르라는 뜻입니다. 처음 놓는 자리에 따라 결과가 달라질 수 있기 때문이에요.</li><li><code>random_state=0</code>을 쓰면 실행할 때마다 같은 결과가 나옵니다.</li></ul></div>
+</section>
+<section class="lesson" data-nav="💪 14차시 K 정하기와 그래프" hidden="" id="l7">
+<h2>💪 14차시. K는 몇 개가 좋을까? — 팔꿈치 찾기와 그래프 그리기</h2>
+<div class="box key"><b>핵심 개념</b><br/>K-평균은 무리 개수 <b>K를 사람이 정해 줘야</b> 합니다. 잘 묶였는지는 <b>inertia(이너셔)</b>로 잽니다. inertia는 <b>모든 점에서 자기 중심까지 거리를 제곱해서 더한 값</b>이라, 작을수록 점들이 중심에 꼭 붙어 있다는 뜻이에요. K를 늘리면 inertia는 계속 줄어들지만, <b>뚝 떨어지다가 갑자기 완만해지는 곳</b>이 있습니다. 팔을 굽힌 모양 같아서 <b>팔꿈치(elbow)</b>라고 부르고, 그곳의 K를 고릅니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b><ul class="goal"><li>inertia가 무엇을 뜻하는지 설명한다.</li><li>K를 바꿔 가며 inertia 그래프를 그리고 팔꿈치에서 K를 고른다.</li><li>군집 결과를 색깔 산점도로 그려서 무리의 특징을 말로 설명한다.</li></ul></div>
+<h3>그림으로 이해하기</h3>
+<div class="two">
+<div class="fig sm"><b>inertia는 어떻게 구할까?</b><div id="g7a"></div><p class="hint" style="margin:4px 0 0">점선 길이를 하나씩 <b>제곱해서 모두 더한 값</b>이에요. 점선이 짧을수록 잘 묶인 거예요.</p></div>
+<div class="fig sm"><b>K를 마음대로 늘리면 안 되는 이유</b>
+<p style="margin:6px 0">K를 점의 개수만큼 늘리면 <b>점 하나가 무리 하나</b>가 됩니다. 그러면 거리가 전부 0이라 inertia도 0이에요.</p>
+<p style="margin:6px 0">하지만 30명을 30개 무리로 나누면 <b>묶은 의미가 없죠?</b></p>
+<div class="flow" style="margin-top:10px"><div>K가 너무 작으면 → 다른 친구들이 섞여요</div><i>▼</i><div class="hl">팔꿈치의 K → 딱 알맞아요</div><i>▲</i><div>K가 너무 크면 → 한 무리를 억지로 쪼개요</div></div></div>
+</div>
+<div class="fig"><b>직접 해 보기 — K를 바꿔 가며 팔꿈치를 찾아보세요</b><div id="k7"></div></div>
+<h3>전체 실습 코드</h3>
+<pre>import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+
+# [운동 시간, 독서 시간]
+data = [
+    [2, 8], [3, 7], [2.5, 9], [1.5, 7.5],
+    [8, 7], [7, 8], [8.5, 6.5], [7.5, 7.5],
+    [5, 2], [4.5, 3], [6, 2.5], [5, 1.5],
+]
+
+# 1) K를 1부터 6까지 바꿔 가며 inertia를 모아요
+inertias = []
+for k in range(1, 7):
+    model = KMeans(n_clusters=k, n_init=10, random_state=0)
+    model.fit(data)
+    inertias.append(model.inertia_)
+    print("K =", k, " inertia =", round(model.inertia_, 1))
+
+plt.plot(range(1, 7), inertias, marker="o")
+plt.xlabel("K")
+plt.ylabel("inertia")
+plt.title("Elbow")
+plt.show()
+
+# 2) 팔꿈치에서 고른 K = 3으로 다시 묶어요
+model = KMeans(n_clusters=3, n_init=10, random_state=0)
+model.fit(data)
+
+# 3) 무리 번호대로 색을 칠한 산점도
+xs = [p[0] for p in data]       # 운동 시간만 모으기
+ys = [p[1] for p in data]       # 독서 시간만 모으기
+plt.scatter(xs, ys, c=model.labels_)
+
+centers = model.cluster_centers_
+plt.scatter(centers[:, 0], centers[:, 1], marker="*", s=300, c="red")
+plt.xlabel("exercise (hours)")
+plt.ylabel("reading (hours)")
+plt.show()</pre>
+<h3>코드 톺아보기</h3>
+<div class="box"><ul class="goal"><li><code>for k in range(1, 7)</code>은 K를 1, 2, 3, 4, 5, 6으로 바꿔 가며 모델을 <b>여섯 번</b> 새로 만듭니다.</li><li><code>model.inertia_</code>는 학습이 끝난 뒤의 inertia 값입니다. <code>append</code>로 리스트에 차곡차곡 모아요.</li><li>첫 번째 그래프에서 선이 <b>꺾이는 곳</b>이 팔꿈치입니다. 이 데이터에서는 K = 3이에요.</li><li><code>plt.scatter(xs, ys, c=model.labels_)</code>의 <code>c</code>는 색(color)입니다. 무리 번호를 넣으면 <b>번호마다 다른 색</b>으로 칠해 줘요.</li><li><code>centers[:, 0]</code>은 중심들의 x좌표만, <code>centers[:, 1]</code>은 y좌표만 뽑은 것입니다. 별 모양(<code>marker="*"</code>)으로 크게 찍었어요.</li><li>그래프 글자를 영어로 쓴 것은 한글이 네모(□)로 깨져 보일 수 있기 때문이에요.</li><li>마지막 그래프를 보고 무리마다 <b>이름</b>을 붙여 보세요. 예: "책을 많이 읽는 무리", "운동도 독서도 많이 하는 무리".</li></ul></div>
+</section>
+<section class="lesson" id="u13" data-nav="🏥 15차시 보험료 예측" hidden>
+<h2>🏥 15차시. 기계학습 프로젝트 — 보험료 예측</h2><div class="box key"><b>쉽게 생각하기</b><br>병원비를 예상하려면 나이, 체질량지수, 흡연 여부를 살펴봅니다. 문제 정의부터 평가까지 한 번에 해 봅니다.</div>
+<div class="box key"><b>핵심 개념</b><br>문제 정의 → 데이터 수집·전처리 → 알고리즘 선정 → 학습 → <b>성능 평가</b> 순서로 진행합니다. 데이터는 <b>훈련용</b>과 <b>테스트용</b>으로 나눕니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b> <span class="hint">[12인기02-04]</span><ul class="goal"><li>회귀 모델을 만들고 테스트 데이터로 평가한다.</li><li>평균제곱오차(MSE)의 의미를 설명한다.</li></ul></div>
+<h3>직접 해 보기</h3><div class="fig"><p>직선을 움직여 오차가 가장 작은 곳을 찾아보세요. (연습용 가상 데이터)</p><p>기울기 <b id="av"></b><br><input type="range" id="a" min="0" max="8" value="2" step="0.1" oninput="fit()" style="width:100%"></p><p>절편 <b id="cv"></b><br><input type="range" id="c" min="-50" max="150" value="50" step="5" oninput="fit()" style="width:100%"></p><svg id="rs" viewBox="0 0 100 100"></svg><p>MSE: <b id="mse"></b></p></div>
+<h3>전체 실습 코드</h3><pre>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 연습용 가상 데이터 (smoker: 1=흡연, 0=비흡연)
+df = pd.DataFrame({
+    "age":     [19, 23, 27, 31, 35, 39, 43, 47, 51, 55, 59, 63],
+    "bmi":     [27, 22, 31, 25, 29, 24, 33, 26, 30, 28, 23, 32],
+    "smoker":  [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0],
+    "charges": [170, 30, 45, 210, 60, 62, 320, 85, 100, 290, 118, 145]
+})
+
+X = df[["age", "bmi", "smoker"]]
+y = df["charges"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+
+print("MSE:", mean_squared_error(y_test, pred))
+print("결정계수:", r2_score(y_test, pred))</pre>
+<h3>코드 톺아보기</h3><div class="box key"><ul style="margin:0;padding-left:20px"><li>MSE는 (실제값 − 예측값)²의 평균으로, 작을수록 좋습니다.</li><li>결정계수(R²)는 1에 가까울수록 좋습니다.</li><li>교과서의 <code>insurance.csv</code>가 있으면 <code>pd.read_csv("insurance.csv")</code>로 읽고, 문자 값(성별·흡연)은 0과 1로 바꿔 사용합니다.</li></ul></div>
+</section><section class="lesson" id="u14" data-nav="🧠 16차시 퍼셉트론" hidden>
+<h2>🧠 16차시. 딥러닝의 이해 — 퍼셉트론</h2><div class="box key"><b>쉽게 생각하기</b><br>여러 의견에 중요도(가중치)를 곱해 더한 뒤, 기준을 넘으면 "예"라고 답하는 작은 판단 장치입니다.</div>
+<div class="box key"><b>핵심 개념</b><br>퍼셉트론은 <b>입력 × 가중치</b>를 더하고 <b>편향</b>을 더한 값이 0보다 크면 1을 출력합니다. 딥러닝은 좋은 가중치와 편향을 찾는 과정입니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b> <span class="hint">[12인기02-05]</span><ul class="goal"><li>퍼셉트론의 동작 원리를 설명한다.</li><li>단층 퍼셉트론이 XOR을 풀 수 없음을 확인한다.</li></ul></div>
+<h3>직접 해 보기</h3><div class="fig"><p>목표: <select id="gate" onchange="pc()"><option value="0001">AND</option><option value="0111">OR</option><option value="0110">XOR</option></select></p><p>가중치 w1 <b id="w1v"></b><br><input type="range" id="w1" min="-2" max="2" value="0" step="0.5" oninput="pc()" style="width:100%"></p><p>가중치 w2 <b id="w2v"></b><br><input type="range" id="w2" min="-2" max="2" value="0" step="0.5" oninput="pc()" style="width:100%"></p><p>편향 b <b id="bbv"></b><br><input type="range" id="bb" min="-3" max="3" value="0" step="0.5" oninput="pc()" style="width:100%"></p><div id="pt"></div></div>
+<h3>전체 실습 코드</h3><pre>def perceptron(x1, x2, w1, w2, b):
+    total = x1 * w1 + x2 * w2 + b
+    if total > 0:
+        return 1
+    return 0
+
+for x1, x2 in [(0, 0), (0, 1), (1, 0), (1, 1)]:
+    print(x1, x2, "AND:", perceptron(x1, x2, 1, 1, -1.5),
+          "OR:", perceptron(x1, x2, 1, 1, -0.5))</pre>
+<h3>코드 톺아보기</h3><div class="box key"><ul style="margin:0;padding-left:20px"><li>AND와 OR은 편향만 달라도 만들 수 있습니다.</li><li>XOR은 직선 하나로 나눌 수 없어 <b>은닉층</b>이 필요합니다.</li><li>실제 딥러닝은 <b>손실함수</b> 값이 작아지도록 <b>경사 하강법</b>으로 가중치를 자동 조정합니다.</li></ul></div>
+</section><section class="lesson" id="u15" data-nav="📉 17차시 경사 하강법" hidden>
+<h2>📉 17차시. 경사 하강법 — 오차를 줄여 가기</h2><div class="box key"><b>쉽게 생각하기</b><br>안개 낀 산에서 내려갈 때 <b>발밑이 낮아지는 쪽</b>으로 한 걸음씩 갑니다. 걸음 크기가 <b>학습률</b>입니다.</div>
+<h3>직접 해 보기</h3><div class="fig"><p>학습률 <select id="lr" onchange="gd(0)"><option>0.1</option><option selected>0.3</option><option>1.05</option></select></p><button class="u-b" onclick="gd(1)">한 걸음</button><button class="u-b" onclick="gd(0)">처음부터</button><svg id="gs" viewBox="0 0 100 100" style="max-width:360px"></svg><p><b id="gm"></b></p></div><h3>전체 실습 코드</h3><pre>w = 0.0              # 시작 가중치
+learning_rate = 0.3
+
+for step in range(10):
+    loss = (w - 3) ** 2          # 손실: w가 3일 때 0
+    gradient = 2 * (w - 3)       # 기울기
+    w = w - learning_rate * gradient
+    print(step, w, loss)</pre>
+<h3>코드 톺아보기</h3><div class="box key">기울기의 <b>반대 방향</b>으로 움직입니다. 학습률이 너무 크면 골짜기를 건너뛰며 멀어집니다.</div><div class="box"><b>생각해 보기</b><br>학습률을 0.1, 0.3, 1.05로 바꾸면 어떻게 달라지나요?</div></section>
+<section class="lesson" id="u16" data-nav="🔢 18차시 손글씨 인식" hidden>
+<h2>🔢 18차시. 딥러닝 프로젝트 — 손글씨 숫자 인식</h2><div class="box key"><b>쉽게 생각하기</b><br>컴퓨터에게 사진은 숫자가 빼곡한 표입니다. 그 숫자를 신경망에 넣어 맞힙니다.</div>
+<div class="box key"><b>핵심 개념</b><br>MNIST 이미지는 28×28=<b>784개 픽셀</b>(0~255)입니다. 0~1로 바꿔 인공신경망에 넣고 0~9 중 하나로 분류합니다.</div>
+<div class="box"><b>이번 차시 학습 목표</b> <span class="hint">[12인기02-06]</span><ul class="goal"><li>이미지를 숫자 데이터로 바꾸는 과정을 설명한다.</li><li>딥러닝 모델을 학습시키고 성능을 평가한다.</li></ul></div>
+<h3>직접 해 보기</h3><div class="fig"><p>칸을 눌러 숫자를 그려 보세요. (8×8 축소판)</p><div id="px"></div><p class="hint" id="pv" style="word-break:break-all"></p></div>
+<h3>전체 실습 코드</h3><pre>from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Input, Dense
+from tensorflow.keras.utils import to_categorical
+
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+x_train = x_train.reshape(-1, 784) / 255
+x_test = x_test.reshape(-1, 784) / 255
+y_train = to_categorical(y_train)      # 원-핫 인코딩
+y_test = to_categorical(y_test)
+
+model = Sequential()
+model.add(Input(shape=(784,)))
+model.add(Dense(64, activation="relu"))      # 은닉층
+model.add(Dense(10, activation="softmax"))   # 출력층
+
+model.compile(optimizer="adam", loss="categorical_crossentropy",
+              metrics=["accuracy"])
+model.fit(x_train, y_train, epochs=5, batch_size=128)
+
+loss, acc = model.evaluate(x_test, y_test)
+print("정확도:", acc)</pre>
+<h3>코드 톺아보기</h3><div class="box key"><ul style="margin:0;padding-left:20px"><li><code>epochs</code>는 전체 데이터를 반복 학습하는 횟수입니다.</li><li><b>탐구:</b> 노드 수(64), 은닉층 수, epochs를 바꾸고 정확도를 비교해 보세요.</li></ul></div>
+</section>
+</main>
+<footer>인공지능 기초 · Ⅱ. 인공지능과 학습</footer>
+
+<script>
+(function(){
+
+const $=s=>document.querySelector(s);
+const COL={P:'#1f9d55',F:'#e5484d',B:'#2f6fdd'};
+const star=(x,y,R,c)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1));}return `<polygon points="${p.join(' ')}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;};
+const dot=(x,y,c,r=7,ring)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${ring||'#fff'}" stroke-width="${ring?3:1.5}"/>`;
+const lab=(x,y,t)=>`<text x="${x+10}" y="${y-9}" class="pl">${t}</text>`;
+function plot(o,fn){
+ const m={l:48,r:16,t:16,b:46},u=o.u,y0=o.ymin||0,
+ iw=u?o.xmax*u:o.w-m.l-m.r,ih=u?(o.ymax-y0)*u:o.h-m.t-m.b,W=iw+m.l+m.r,H=ih+m.t+m.b,
+ X=v=>m.l+v/o.xmax*iw,Y=v=>m.t+ih-(v-y0)/(o.ymax-y0)*ih;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}">`;
+ for(let v=0;v<=o.xmax;v+=o.xs||1)s+=`<line x1="${X(v)}" y1="${m.t}" x2="${X(v)}" y2="${m.t+ih}" class="gl"/><text x="${X(v)}" y="${m.t+ih+16}" class="tk" text-anchor="middle">${v}</text>`;
+ for(let v=y0;v<=o.ymax;v+=o.ys||1)s+=`<line x1="${m.l}" y1="${Y(v)}" x2="${m.l+iw}" y2="${Y(v)}" class="gl"/><text x="${m.l-8}" y="${Y(v)+4}" class="tk" text-anchor="end">${v}</text>`;
+ s+=`<text x="${m.l+iw/2}" y="${H-6}" class="al" text-anchor="middle">${o.xl}</text><text transform="translate(13 ${m.t+ih/2}) rotate(-90)" class="al" text-anchor="middle">${o.yl}</text>`;
+ return s+fn(X,Y,{iw,ih,m})+'</svg>';
+}
+const near=(P,q)=>P.map((p,i)=>({...p,i,d:Math.hypot(p.x-q[0],p.y-q[1])})).sort((a,b)=>a.d-b.d||a.i-b.i);
+
+// 7차시: 분류 vs 회귀
+const D3=[[1,40],[2,55],[4,72],[5,84]];
+$('#g3a').innerHTML=plot({w:420,h:330,xmax:6,ymin:30,ymax:100,ys:10,xl:'공부시간(시간)',yl:'점수',alt:'분류 그래프'},(X,Y,g)=>{
+ let s=`<rect x="${g.m.l}" y="${g.m.t}" width="${g.iw}" height="${Y(60)-g.m.t}" fill="#1f9d5522"/><rect x="${g.m.l}" y="${Y(60)}" width="${g.iw}" height="${g.m.t+g.ih-Y(60)}" fill="#e5484d22"/><line x1="${g.m.l}" x2="${g.m.l+g.iw}" y1="${Y(60)}" y2="${Y(60)}" stroke="#555" stroke-dasharray="5 4"/><text x="${g.m.l+6}" y="${Y(60)-6}" class="tk">기준 60점</text>`;
+ D3.forEach(([h,sc])=>{const ok=sc>=60;s+=dot(X(h),Y(sc),ok?COL.P:COL.F,8)+lab(X(h),Y(sc),ok?'PASS':'FAIL')});return s;});
+$('#g3b').innerHTML=plot({w:420,h:330,xmax:6,ymin:30,ymax:100,ys:10,xl:'공부시간(시간)',yl:'점수',alt:'회귀 그래프'},(X,Y)=>{
+ let s='';D3.forEach(([h,sc])=>{s+=dot(X(h),Y(sc),COL.B,8)+lab(X(h),Y(sc),sc+'점')});return s;});
+
+// 8차시: 거리 삼각형 + K 조절 위젯
+$('#g4a').innerHTML=plot({u:34,xmax:8,ymax:10,xl:'공부시간',yl:'문제풀이 수',alt:'두 점 사이의 거리'},(X,Y)=>
+ `<polygon points="${X(1)},${Y(2)} ${X(4)},${Y(2)} ${X(4)},${Y(6)}" fill="#2f6fdd18"/><line x1="${X(1)}" y1="${Y(2)}" x2="${X(4)}" y2="${Y(6)}" stroke="#2f6fdd" stroke-width="3"/><line x1="${X(1)}" y1="${Y(2)}" x2="${X(4)}" y2="${Y(2)}" stroke="#555" stroke-dasharray="4 3"/><line x1="${X(4)}" y1="${Y(2)}" x2="${X(4)}" y2="${Y(6)}" stroke="#555" stroke-dasharray="4 3"/><text x="${X(2.5)}" y="${Y(2)+18}" text-anchor="middle" class="pl">4 − 1 = 3</text><text x="${X(4)+8}" y="${Y(4)}" class="pl">6 − 2 = 4</text><text x="${X(2.2)-18}" y="${Y(4.3)}" class="pl" fill="#2f6fdd">거리 = 5</text>`+dot(X(1),Y(2),COL.F,8)+lab(X(1),Y(2),'A(1, 2)')+star(X(4),Y(6),14,'#f5a300')+`<text x="${X(4)+16}" y="${Y(6)-6}" class="pl">새 학생(4, 6)</text>`);
+
+function knn(id,P,q0,Ks,xm,ym){
+ const el=$('#'+id),U=34,ML=48,MT=16;let q=[...q0],K=Ks[1];
+ el.innerHTML=`<div class="ks"><b>이웃 수 K</b>${Ks.map(k=>`<button data-k="${k}">${k}</button>`).join('')}<span class="hint">그래프를 클릭하면 새 학생이 이동합니다</span></div><div class="kg"><div class="kp"></div><div class="kr"></div></div>`;
+ const kp=el.querySelector('.kp'),kr=el.querySelector('.kr');
+ function draw(){
+  const d=near(P,q),nb=d.slice(0,K),np=nb.filter(p=>p.c=='P').length,nf=K-np,res=np>nf?'PASS':'FAIL',mx=d[d.length-1].d;
+  el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==K));
+  kp.innerHTML=plot({u:U,xmax:xm,ymax:ym,xl:'공부시간',yl:'문제풀이 수',alt:'KNN 직접 해 보기 그래프'},(X,Y)=>{
+   let s=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${nb[K-1].d*U}" class="rg"/>`;
+   nb.forEach(p=>s+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(p.x)}" y2="${Y(p.y)}" class="nl"/>`);
+   P.forEach((p,i)=>{const sel=nb.some(n=>n.i==i);s+=dot(X(p.x),Y(p.y),COL[p.c],sel?10:7,sel?'#1d2b53':null)+lab(X(p.x),Y(p.y),p.n)});
+   return s+star(X(q[0]),Y(q[1]),14,'#f5a300');});
+  kr.innerHTML=`<div class="hint" style="margin-bottom:6px">새 학생 ★ 위치 (${q[0]}, ${q[1]}) — 가까운 순서</div>`+d.map((p,r)=>`<div class="br${r<K?' sel':''}"><span>${p.n}</span><span class="bb"><i style="width:${p.d/mx*100}%;background:${COL[p.c]}"></i></span><span>${p.d.toFixed(2)}</span></div>`).join('')+`<div class="vote"><span class="vp">PASS ${np}명</span><span class="vf">FAIL ${nf}명</span><span class="res ${res}">예측: ${res}</span></div>`;
+ }
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=+b.dataset.k;draw()});
+ kp.onclick=e=>{const s=kp.querySelector('svg'),r=s.getBoundingClientRect(),vb=s.viewBox.baseVal,
+  px=(e.clientX-r.left)*vb.width/r.width,py=(e.clientY-r.top)*vb.height/r.height,
+  x=(px-ML)/U,y=ym-(py-MT)/U;if(x<0||y<0||x>xm||y>ym)return;q=[Math.round(x*2)/2,Math.round(y*2)/2];draw();};
+ draw();
+}
+const P4=[['A',1,2,'F'],['B',2,3,'F'],['C',2,5,'F'],['D',4,7,'P'],['E',5,8,'P'],['F',6,9,'P']].map(([n,x,y,c])=>({n,x,y,c}));
+const P5=[['A',1,2,'F'],['B',1,4,'F'],['C',2,3,'F'],['D',2,5,'F'],['E',4,7,'P'],['F',4,9,'P'],['G',5,8,'P'],['H',6,10,'P']].map(([n,x,y,c])=>({n,x,y,c}));
+knn('k4',P4,[4,6],[1,3,5],8,10);
+knn('k5',P5,[4,6],[1,3,5],8,11);
+
+// 9차시: 새 학생 예측 그래프 (K=3)
+$('#g5').innerHTML=plot({u:34,xmax:8,ymax:11,xl:'공부시간',yl:'문제풀이 수',alt:'새 학생의 KNN 예측 결과'},(X,Y)=>{
+ let s='';const Q=[[4,6]],R=Q.map(q=>{const nb=near(P5,q).slice(0,3);return{q,nb,pass:nb.filter(p=>p.c=='P').length>=2}});
+ R.forEach(r=>r.nb.forEach(p=>s+=`<line x1="${X(r.q[0])}" y1="${Y(r.q[1])}" x2="${X(p.x)}" y2="${Y(p.y)}" class="nl"/>`));
+ P5.forEach(p=>s+=dot(X(p.x),Y(p.y),COL[p.c],7)+lab(X(p.x),Y(p.y),p.n));
+ R.forEach((r,i)=>{const c=r.pass?COL.P:COL.F;s+=star(X(r.q[0]),Y(r.q[1]),16,c)+`<text x="${X(r.q[0])+16}" y="${Y(r.q[1])+5}" class="pl" fill="${c}">새 학생 ${r.pass?'PASS':'FAIL'}</text>`});return s;});
+
+// 6차시: 분류/회귀/군집 미니 그래프
+const A1=[[2,7],[3,8],[2.5,5.5],[4,7.5]],B1=[[7,3],[8,4.5],[6.5,2],[8.5,2.5]],R1=[[1,2],[2,3.2],[3,3.8],[4,5.5],[5,6],[6,7.4],[7,8]];
+const mini=t=>plot({w:300,h:240,xmax:10,ymax:10,xs:2,ys:2,xl:t=='r'?'입력 x':'특성 1',yl:t=='r'?'정답 y':'특성 2',alt:'예시 그래프'},(X,Y)=>{let s='';
+ if(t=='c'){s+=`<line x1="${X(4.3)}" y1="${Y(.5)}" x2="${X(5.8)}" y2="${Y(9.5)}" stroke="#555" stroke-width="2.5" stroke-dasharray="6 4"/>`;A1.forEach(p=>s+=dot(X(p[0]),Y(p[1]),COL.B,7));B1.forEach(p=>s+=dot(X(p[0]),Y(p[1]),COL.F,7));s+=`<text x="${X(.6)}" y="${Y(9.4)}" class="pl" fill="${COL.B}">A 그룹</text><text x="${X(6.8)}" y="${Y(.9)}" class="pl" fill="${COL.F}">B 그룹</text>`}
+ if(t=='r'){s+=`<line x1="${X(0)}" y1="${Y(1.2)}" x2="${X(9)}" y2="${Y(9.3)}" stroke="#f5a300" stroke-width="3"/>`;R1.forEach(p=>s+=dot(X(p[0]),Y(p[1]),COL.B,7));s+=`<text x="${X(.4)}" y="${Y(9.2)}" class="pl" fill="#b87800">예측 직선 y=wx+b</text>`}
+ if(t=='u'){[[3,6.9],[7.5,2.9]].forEach(c=>s+=`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="${X(2.3)-X(0)}" class="rg"/>`);[[2,7],[3,8],[2.5,5.8],[4,7],[7,3],[8,4],[6.5,2],[8.5,2.5]].forEach(p=>s+=dot(X(p[0]),Y(p[1]),'#8a94ad',7));s+=`<text x="${X(.6)}" y="${Y(9.6)}" class="pl">묶음 1</text><text x="${X(6.8)}" y="${Y(.7)}" class="pl">묶음 2</text>`}
+ return s});
+$('#g1a').innerHTML=mini('c');$('#g1b').innerHTML=mini('r');$('#g1c').innerHTML=mini('u');
+// 12차시: 선형회귀 직선 맞추기 + 새 점수 예측
+const H6=[1,2,2,3,4,5,6],S6=[40,42,55,60,72,78,88],mx6=H6.reduce((a,b)=>a+b)/7,my6=S6.reduce((a,b)=>a+b)/7,BW=H6.reduce((a,h,i)=>a+(h-mx6)*(S6[i]-my6),0)/H6.reduce((a,h)=>a+(h-mx6)**2,0),BB=my6-BW*mx6;
+let eh=true;
+function r6(){const w=+$('#sw').value,b=+$('#sb').value,xp=+$('#sx').value,yh=w*xp+b;$('#vw').textContent=w.toFixed(1);$('#vb').textContent=b.toFixed(1);$('#vx').textContent=xp.toFixed(1)+'h';
+ $('#g6').innerHTML=plot({w:600,h:420,xmax:7,ymin:0,ymax:100,ys:20,xl:'하루 공부 시간 x (시간)',yl:'시험 점수 y (점)',alt:'선형회귀 직선 맞추기와 예측'},(X,Y,g)=>{
+  let s=`<clipPath id="c6"><rect x="${g.m.l}" y="${g.m.t}" width="${g.iw}" height="${g.ih}"/></clipPath><g clip-path="url(#c6)"><line x1="${X(0)}" y1="${Y(b)}" x2="${X(7)}" y2="${Y(w*7+b)}" stroke="#2f6fdd" stroke-width="3.5"/></g><rect x="${g.m.l}" y="${g.m.t}" width="${g.iw}" height="${g.ih}" fill="none" stroke="#1d2b53" stroke-width="2"/>`;if(b>=0&&b<=100)s+=`<circle cx="${X(0)}" cy="${Y(b)}" r="7" fill="#fff" stroke="#2f6fdd" stroke-width="3"/><text x="${X(0)+12}" y="${Y(b)+18}" class="pl" fill="#2f6fdd">절편 b = ${b.toFixed(1)}</text>`;
+  H6.forEach((h,i)=>{const yp=Math.min(100,Math.max(0,w*h+b));if(eh)s+=`<line x1="${X(h)}" y1="${Y(S6[i])}" x2="${X(h)}" y2="${Y(yp)}" stroke="#e5484d" stroke-width="2" stroke-dasharray="4 3"/>`;s+=dot(X(h),Y(S6[i]),'#1d2b53',7)});
+  if(yh>=0&&yh<=100){const r=xp>5;s+=`<line x1="${g.m.l}" y1="${Y(yh)}" x2="${X(xp)}" y2="${Y(yh)}" stroke="#8a94ad" stroke-dasharray="4 4"/><line x1="${X(xp)}" y1="${Y(yh)}" x2="${X(xp)}" y2="${g.m.t+g.ih}" stroke="#8a94ad" stroke-dasharray="4 4"/>`+dot(X(xp),Y(yh),'#f5a300',11,'#1d2b53')+`<text x="${X(xp)+(r?-16:16)}" y="${Y(yh)-12}" class="pl" text-anchor="${r?'end':'start'}">예측: ${yh.toFixed(1)}점</text>`}
+  return s});
+ const sse=H6.reduce((a,h,i)=>a+(S6[i]-(w*h+b))**2,0),sst=S6.reduce((a,v)=>a+(v-my6)**2,0);
+ const mse=sse/7,best=H6.reduce((a,h,i)=>a+(S6[i]-(BW*h+BB))**2,0)/7,pct=Math.min(100,Math.sqrt((mse-best)/400)*100),ok=mse-best<1;
+ $('#mbar').style.width=Math.max(4,pct)+'%';$('#mbar').style.background=ok?'var(--pass)':mse-best<30?'var(--star)':'var(--fail)';
+ $('#mtxt').textContent='지금 MSE = '+mse.toFixed(1)+'  (최적 '+best.toFixed(1)+')';
+ $('#fb').innerHTML=ok?'🎉 최적 직선과 거의 같아요!':mse-best<30?'👍 거의 다 왔어요. 조금만 더 조절해 보세요.':(w*3.3+b<62?'⬆ 직선이 점들보다 아래에 있어요. w나 b를 키워 보세요.':'⬇ 직선이 점들보다 위에 있어요. w나 b를 줄여 보세요.');$('#fb').style.color=ok?'var(--pass)':'var(--ink)';
+ $('#sm').textContent=`y = ${w.toFixed(1)}x + ${b.toFixed(1)} · MSE = ${(sse/7).toFixed(1)} · R² = ${(1-sse/sst).toFixed(2)} · model.predict([[${xp.toFixed(1)}]]) → ${yh.toFixed(1)}점`}
+['sw','sb','sx'].forEach(i=>$('#'+i).oninput=r6);
+$('#best').onclick=()=>{$('#sw').value=BW.toFixed(2);$('#sb').value=BB.toFixed(2);r6()};
+$('#eb').onclick=()=>{eh=!eh;$('#eb').textContent=eh?'오차선 숨기기':'오차선 보이기';r6()};
+r6();
+
+
+
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const INK='#1d2b53',GRAY='#9aa5bd',CL=['#2f6fdd','#f5a300','#1f9d55','#e5484d','#8b5cf6','#0f8b8d','#d6409f'];
+const toSvg=(svg,e)=>{const s=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(e.clientX-s.left)*vb.width/s.width,(e.clientY-s.top)*vb.height/s.height]};
+const ML=46,MT=14;
+// pl(): 수학 좌표 격자(원점 왼쪽 아래, 0~10). fn(X,Y)로 도형 추가
+function pl(o,fn){
+ const w=o.w||400,X=v=>ML+v*w/10,Y=v=>MT+w-v*w/10,SW=ML+w+14,SH=MT+w+42;
+ let s=`<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${o.alt}"${o.click?' class="click"':''}><rect x="${ML}" y="${MT}" width="${w}" height="${w}" fill="#fff"/>`;
+ for(let v=0;v<=10;v+=2)s+=`<line x1="${X(v)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(10)}" class="gl"/><line x1="${X(0)}" y1="${Y(v)}" x2="${X(10)}" y2="${Y(v)}" class="gl"/><text x="${X(v)}" y="${Y(0)+16}" class="tk" text-anchor="middle">${v}</text><text x="${ML-7}" y="${Y(v)+4}" class="tk" text-anchor="end">${v}</text>`;
+ s+=`<rect x="${ML}" y="${MT}" width="${w}" height="${w}" fill="none" stroke="${INK}" stroke-width="2"/><text x="${X(5)}" y="${SH-6}" class="al" text-anchor="middle">운동 시간 (시간)</text><text transform="translate(13 ${Y(5)}) rotate(-90)" class="al" text-anchor="middle">독서 시간 (시간)</text>`;
+ return s+fn(X,Y)+'</svg>';
+}
+const dia=(x,y,c,n,r=12)=>`<path d="M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}z" fill="${c}" stroke="${INK}" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff">${n}</text>`;
+
+// ---- 데이터: 세 무리로 모인 30명 (항상 같은 점이 나오도록 고정) ----
+function rng(s){return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+const R0=rng(11),r5=v=>Math.min(9.5,Math.max(.5,Math.round(v*2)/2));
+const PTS=[];[[2.5,7.5],[7.5,7],[5,2.5]].forEach(([a,b])=>{for(let i=0;i<10;i++)PTS.push([r5(a+(R0()+R0()+R0()-1.5)*2),r5(b+(R0()+R0()+R0()-1.5)*2)])});
+const TRUE=PTS.map((_,i)=>Math.floor(i/10));
+
+// ---- K-평균 계산 ----
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+const assign=(P,M)=>P.map(p=>{let b=0;M.forEach((m,i)=>{if(d2(p,m)<d2(p,M[b]))b=i});return b});
+const means=(P,A,M)=>M.map((m,i)=>{const q=P.filter((_,j)=>A[j]==i);return q.length?[q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length]:m});
+const inertia=(P,A,M)=>P.reduce((s,p,j)=>s+d2(p,M[A[j]]),0);
+const moved=(M,N)=>M.some((m,i)=>d2(m,N[i])>1e-9);
+function kmeans(P,K,rand){let best=null;
+ for(let t=0;t<25;t++){const idx=P.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  let M=idx.slice(0,K).map(i=>P[i].slice()),A=assign(P,M);
+  for(let it=0;it<50;it++){const N=means(P,A,M),go=moved(M,N);M=N;A=assign(P,M);if(!go)break}
+  const I=inertia(P,A,M);if(!best||I<best.I-1e-9)best={M,A,I}}
+ return best}
+
+// 점·중심·연결선 그리기
+function scene(X,Y,P,A,M,o={}){let s='';
+ if(A&&M&&o.lines!==false)P.forEach((p,j)=>{const a=A[j];if(a>=0)s+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(M[a][0])}" y2="${Y(M[a][1])}" stroke="${CL[a]}" stroke-width="${o.lw||1}" ${o.dash?'stroke-dasharray="4 3"':''} opacity="${o.lo||.35}"/>`});
+ if(o.prev)o.prev.forEach((q,i)=>{const m=M[i];if(d2(q,m)>1e-9){const x=X(q[0]),y=Y(q[1]);s+=`<line x1="${x}" y1="${y}" x2="${X(m[0])}" y2="${Y(m[1])}" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/><path d="M${x},${y-10}L${x+10},${y}L${x},${y+10}L${x-10},${y}z" fill="#fff" stroke="${CL[i]}" stroke-width="2" stroke-dasharray="3 2"/>`}});
+ P.forEach((p,j)=>{const a=A?A[j]:-1;s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${o.r||7}" fill="${a>=0?CL[a]:GRAY}" stroke="#fff" stroke-width="1.5"/>`});
+ if(M)M.forEach((m,i)=>s+=dia(X(m[0]),Y(m[1]),CL[i],i));
+ return s}
+
+// 13차시: 지도학습 vs 비지도학습
+$('#g6a').innerHTML=pl({w:260,alt:'이름표가 있는 데이터'},(X,Y)=>scene(X,Y,PTS,TRUE,null,{r:6})+`<circle cx="${X(6)}" cy="${Y(5.5)}" r="11" fill="#fff" stroke="${INK}" stroke-width="2.5"/><text x="${X(6)}" y="${Y(5.5)+5}" text-anchor="middle" class="pl">?</text>`);
+$('#g6b').innerHTML=pl({w:260,alt:'이름표가 없는 데이터'},(X,Y)=>scene(X,Y,PTS,null,null,{r:6}));
+
+// 13차시: K-평균 한 단계씩
+(function(){const el=$('#k6'),START=[[1.5,1.5],[5,9.5],[9,2]];
+ let P,K=3,M,A,prev,ph,n,done,timer=null;
+ el.innerHTML=`<div class="ks"><b>무리 개수 K</b>${[2,3,4,5].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<span class="hint">K를 바꾸면 중심(◆)을 새로 놓아요.</span></div><div class="kp"></div><div class="lg"><span><i style="background:${GRAY}"></i>친구 한 명</span><span><i class="d" style="background:${CL[0]}"></i>무리의 중심</span></div><div class="btns"><button id="b6a">① 가까운 중심에 묶기</button><button id="b6m">② 중심을 한가운데로 옮기기</button></div><div class="btns"><button id="b6p">▶ 자동으로 끝까지</button><button id="b6r">🎲 중심 다시 놓기</button><button id="b6c">↺ 처음으로</button></div><div class="msg"></div><div class="out"></div><p class="hint" style="text-align:center;margin:6px 0 0">그림 위를 클릭하면 새 친구(점)를 찍을 수 있어요.</p>`;
+ const rnd=()=>Math.round((1+Math.random()*8)*2)/2;
+ function fresh(M0){M=M0||Array.from({length:K},()=>[rnd(),rnd()]);A=null;prev=null;ph=0;n=0;done=false}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function stepA(){A=assign(P,M);prev=null;ph=1;n++}
+ function stepM(){const N=means(P,A,M);if(moved(M,N)){prev=M;M=N;ph=0}else{prev=null;done=true}n++}
+ function draw(){
+  el.querySelector('.kp').innerHTML=pl({click:1,alt:'K-평균 단계별 실습'},(X,Y)=>scene(X,Y,P,A,M,{prev}));
+  const svg=el.querySelector('svg');svg.onclick=e=>{const[a,b]=toSvg(svg,e),x=Math.round((a-ML)/40*2)/2,y=Math.round((MT+400-b)/40*2)/2;if(x<0||y<0||x>10||y>10)return;stop();P.push([x,y]);if(A)A.push(-1);ph=0;done=false;prev=null;draw()};
+  el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==K));
+  const ba=$('#b6a'),bm=$('#b6m');ba.disabled=done||ph!=0||!!timer;bm.disabled=done||ph!=1||!!timer;
+  ba.classList.toggle('next',!ba.disabled);bm.classList.toggle('next',!bm.disabled);
+  $('#b6p').textContent=timer?'⏸ 멈추기':'▶ 자동으로 끝까지';$('#b6p').disabled=done;
+  const m=el.querySelector('.msg');m.classList.toggle('done',done);
+  m.textContent=done?`중심이 더 이상 움직이지 않아요 → 군집 완성! 🎉 (${n}번 눌렀어요)`:ph==0?(n?(A&&A.includes(-1)?'새 친구가 왔어요. ①을 눌러 가까운 중심에 묶어 주세요.':'중심이 옮겨졌어요. 이제 더 가까운 중심이 생긴 점이 있을지 몰라요 → ①을 눌러 다시 묶어요.'):'①을 눌러 모든 점을 가장 가까운 중심(◆)에 묶어 보세요.'):'같은 색끼리 한 무리가 됐어요. ②를 눌러 중심을 무리의 한가운데로 옮겨요.';
+  el.querySelector('.out').textContent=A?M.map((_,i)=>`${i}번 무리: ${A.filter(a=>a==i).length}명`).join(' · '):`점 ${P.length}개 · 아직 무리가 없어요`;
+ }
+ function reset(){stop();P=PTS.map(p=>p.slice());K=3;fresh(START.map(p=>p.slice()));draw()}
+ $('#b6a').onclick=()=>{stepA();draw()};$('#b6m').onclick=()=>{stepM();draw()};
+ $('#b6r').onclick=()=>{stop();fresh();draw()};$('#b6c').onclick=reset;
+ $('#b6p').onclick=()=>{if(timer){stop();draw();return}timer=setInterval(()=>{if($('#l6').hidden||done){stop();draw();return}ph==0?stepA():stepM();if(done)stop();draw()},750);draw()};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{stop();K=+b.dataset.k;fresh();draw()});
+ reset();})();
+
+// 14차시: inertia 그림
+(function(){const P=[[2,6.5],[4.5,8.5],[7,7],[3.5,3],[7,3.5]],M=means(P,P.map(()=>0),[[0,0]]),A=P.map(()=>0);
+ $('#g7a').innerHTML=pl({w:260,alt:'점에서 중심까지의 거리'},(X,Y)=>scene(X,Y,P,A,M,{lw:2.2,lo:.9,dash:1,r:8})+P.map(p=>{const d=Math.sqrt(d2(p,M[0])),ux=(p[0]-M[0][0])/d,uy=(p[1]-M[0][1])/d;return`<text x="${X(p[0])+ux*24}" y="${Y(p[1])-uy*20+4}" text-anchor="middle" class="tk" style="font-size:13px;font-weight:700;fill:${INK}">${d.toFixed(1)}</text>`}).join(''));})();
+
+// 14차시: K 바꾸기 + 팔꿈치 그래프
+(function(){const el=$('#k7'),rand=rng(3),RES=[];for(let k=1;k<=7;k++)RES[k]=kmeans(PTS,k,rand);
+ let K=1;const TIP={1:'모두 한 무리예요. 중심에서 먼 점이 많아 inertia가 아주 커요.',2:'많이 줄었지만, 서로 다른 친구들이 아직 한 무리에 섞여 있어요.',3:'여기가 팔꿈치! 눈에 보이는 세 무리와 딱 맞아요. 🎯',4:'inertia가 조금밖에 안 줄었어요. 멀쩡한 한 무리를 억지로 쪼갰기 때문이에요.'};
+ el.innerHTML=`<div class="ks"><b>무리 개수 K</b>${[1,2,3,4,5,6,7].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<span class="hint">1부터 차례로 눌러 보세요.</span></div><div class="kg"><div class="kp"></div><div><div class="el"></div><div class="vote" style="font-weight:600"></div></div></div>`;
+ function draw(){const r=RES[K],mx=RES[1].I;
+  el.querySelector('.kp').innerHTML=pl({w:360,alt:'K에 따른 군집 결과'},(X,Y)=>scene(X,Y,PTS,r.A,r.M,{r:6.5}));
+  const W=330,H=250,l=50,t=16,pw=W-l-14,ph=H-t-40,X=k=>l+20+(k-1)*(pw-40)/6,Y=v=>t+ph-v/mx*ph*.8;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="K에 따른 inertia 그래프" style="max-width:420px"><rect x="${l}" y="${t}" width="${pw}" height="${ph}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  for(let k=1;k<=7;k++)s+=`<line x1="${X(k)}" y1="${t}" x2="${X(k)}" y2="${t+ph}" class="gl"/><text x="${X(k)}" y="${t+ph+16}" class="tk" text-anchor="middle">${k}</text>`;
+  s+=`<text x="${l+pw/2}" y="${H-4}" class="al" text-anchor="middle">무리 개수 K</text><text transform="translate(14 ${t+ph/2}) rotate(-90)" class="al" text-anchor="middle">inertia</text><text x="${l-6}" y="${Y(0)+4}" class="tk" text-anchor="end">0</text><text x="${l-6}" y="${Y(mx)+4}" class="tk" text-anchor="end">${Math.round(mx)}</text>`;
+  s+=`<polyline points="${[1,2,3,4,5,6,7].map(k=>X(k)+','+Y(RES[k].I)).join(' ')}" fill="none" stroke="${GRAY}" stroke-width="2.5"/>`;
+  for(let k=1;k<=7;k++)s+=`<circle cx="${X(k)}" cy="${Y(RES[k].I)}" r="${k==K?8:5}" fill="${k==K?'#e5484d':k<K?INK:GRAY}" stroke="#fff" stroke-width="1.5"/>`;
+  s+=`<text x="${X(K)+(K>5?-10:10)}" y="${Y(r.I)-10}" class="pl" text-anchor="${K>5?'end':'start'}" style="fill:#e5484d">${r.I.toFixed(1)}</text>`;
+  el.querySelector('.el').innerHTML=s+'</svg>';
+  const drop=K>1?RES[K-1].I-r.I:0;
+  el.querySelector('.vote').innerHTML=`<span>K = ${K}</span><span>inertia = ${r.I.toFixed(1)}</span>${K>1?`<span class="${drop>mx*.12?'vp':'vf'}">K = ${K-1}일 때보다 ${drop.toFixed(1)} 줄었어요</span>`:''}<span style="flex-basis:100%;font-weight:700">${TIP[K]||'K를 더 늘려도 거의 줄지 않아요. 무리만 잘게 쪼개질 뿐이에요.'}</span>`;
+  el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==K));}
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{K=+b.dataset.k;draw()});draw();})();
+})();
+</script>
+<script>
+(function(){const $=i=>document.getElementById(i);
+[["스팸 메일 가려내기",1],["섭씨를 화씨로 바꾸기",0],["사진 속 고양이 찾기",1],["구구단 출력하기",0]].forEach(([q,a])=>{const d=document.createElement('p'),r=document.createElement('b');d.append(q+' ');['규칙 프로그래밍','기계학습'].forEach((n,i)=>{const b=document.createElement('button');b.className='u-b';b.textContent=n;b.onclick=()=>r.textContent=i===a?' ⭕ 정답':' ❌ 다시 생각해 보기';d.append(b)});d.append(r);$('quiz').append(d)});
+function pre(n){let r=[[1,260,40],[2,250,52],[3,270,null],[4,245,70],[5,265,999],[6,255,90]];if(n>0)r=r.filter(x=>x[2]===null||x[2]<=100);if(n>1)r[2][2]=61;if(n>2){const m=[0,1,2].map(j=>[Math.min(...r.map(x=>x[j])),Math.max(...r.map(x=>x[j]))]);r=r.map(x=>x.map((v,j)=>((v-m[j][0])/(m[j][1]-m[j][0])).toFixed(2)))}$('tb').innerHTML='<table><tr><th>공부시간</th><th>신발크기</th><th>점수</th></tr>'+r.map(x=>'<tr>'+x.map(v=>'<td>'+(v===null?'<span class="tag t-f">결측치</span>':v)+'</td>').join('')+'</tr>').join('')+'</table>'}
+pre(0);
+function dot(x,y,r,f){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`}
+const R=[[20,75],[25,90],[30,100],[35,130],[40,145],[45,170],[50,185],[55,215],[60,225]];
+function fit(){const a=+$('a').value,c=+$('c').value;$('av').textContent=a;$('cv').textContent=c;const X=x=>x*1.5,Y=y=>100-y/3;$('rs').innerHTML=R.map(p=>`<line class="nl" x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(p[0])}" y2="${Y(a*p[0]+c)}"/>`+dot(X(p[0]),Y(p[1]),1.5,'#1d2b53')).join('')+`<line x1="0" y1="${Y(c)}" x2="100" y2="${Y(a*100/1.5+c)}" stroke="#f5a300" stroke-width="1.2"/>`;$('mse').textContent=(R.reduce((s,p)=>s+(p[1]-a*p[0]-c)**2,0)/R.length).toFixed(1)}
+fit();
+function pc(){const w1=+$('w1').value,w2=+$('w2').value,b=+$('bb').value,g=$('gate').value;$('w1v').textContent=w1;$('w2v').textContent=w2;$('bbv').textContent=b;let n=0;$('pt').innerHTML='<table><tr><th>x1</th><th>x2</th><th>목표</th><th>출력</th></tr>'+[[0,0],[0,1],[1,0],[1,1]].map(([x,y],i)=>{const o=x*w1+y*w2+b>0?1:0,ok=o==g[i];n+=ok;return `<tr class="${ok?'keep':'nan'}"><td>${x}</td><td>${y}</td><td>${g[i]}</td><td>${o}</td></tr>`}).join('')+`</table><p><b>${n}/4 일치</b></p>`}
+pc();
+const V=Array(64).fill(0);$('px').style.cssText='display:grid;grid-template-columns:repeat(8,34px);gap:2px;justify-content:center';
+V.forEach((_,i)=>{const b=document.createElement('button');b.style.cssText='height:34px;border:1px solid #d9e0ee;background:#fff';b.setAttribute('aria-label','픽셀 '+(i+1));b.onclick=()=>{V[i]=1-V[i];b.style.background=V[i]?'#1d2b53':'#fff';pv()};$('px').append(b)});
+function pv(){$('pv').textContent='입력 데이터(0~1): ['+V.join(', ')+']'}
+pv();
+
+window.flow=n=>$('fl').textContent=n?'데이터 + 정답 → 컴퓨터가 학습 → 규칙(모델)':'데이터 + 규칙(사람) → 프로그램 실행 → 결과';flow(0);
+const sel=[];[['이름',0],['키',1],['어깨너비',1],['허리둘레',1],['좋아하는 음악',0]].forEach(([n,ok])=>{const b=document.createElement('button');b.className='u-b';b.textContent=n;b.onclick=()=>{const c=n.replace(/ /g,''),i=sel.indexOf(c);i<0?sel.push(c):sel.splice(i,1);const on=i<0;b.style.background=on?'#1d2b53':'#fff';b.style.color=on?'#fff':'#1d2b53';$('pm').textContent=n+(on?(ok?' : ⭕ 사이즈와 관련 있어요':' : ❌ 사이즈와 관련이 없어요'):' : 선택을 뺐어요');$('xl').textContent='X = df[['+['이름','키','어깨너비','허리둘레','좋아하는음악'].filter(x=>sel.includes(x)).map(x=>'"'+x+'"').join(', ')+']]'};$('pick').append(b)});
+window.nz=()=>{const v=+$('ns').value,r=(v-40)/50;$('nv').textContent=v+'점';$('nb').style.width=r*100+'%';$('nf').textContent=`(${v} - 40) / (90 - 40) = ${r.toFixed(2)}`};nz();
+window.cor=k=>{const x=[[1,2,3,4,6],[260,250,270,245,255]][k],y=[40,52,61,70,90],a=Math.min(...x),b=Math.max(...x);$('cs').innerHTML=x.map((v,i)=>dot(10+80*(v-a)/(b-a),90-80*(y[i]-40)/50,2.5,'#0f8b8d')).join('');$('cr').textContent='상관계수 약 '+['1.00 (관계가 강해요)','-0.22 (관계가 약해요)'][k]};cor(0);
+let w=0;window.gd=go=>{const r=+$('lr').value;w=go?w-r*2*(w-3):0;const X=v=>50+(v-3)*12,Y=v=>90-(v-3)**2*8;let p='';for(let v=-1;v<=7;v+=.2)p+=X(v)+','+Y(v)+' ';$('gs').innerHTML=`<polyline points="${p}" fill="none" stroke="#8a94ad"/>`+dot(X(w),Y(w),3,'#e5484d');$('gm').textContent=`w = ${w.toFixed(2)}, 손실 = ${((w-3)**2).toFixed(2)}`};gd(0);
+window.pre=pre;window.fit=fit;window.pc=pc;})();
+</script>
+<script>
+(function(){const $=i=>document.getElementById(i);const D=[[155,250,'M'],[160,270,'M'],[165,240,'M'],[175,260,'L'],[180,280,'L'],[185,245,'L']];
+const g=a=>{if(!a.length)return 0;const p=a.filter(x=>x[2]==='M').length/a.length;return 1-p*p-(1-p)*(1-p)};
+window.dtree=()=>{const k=+$('da').value,v=Math.round([155,240][k]+ +$('dt_s').value*[30,40][k]/100);const L=D.filter(x=>x[k]<=v),R=D.filter(x=>x[k]>v),t=a=>a.map(x=>x[2]).join(' ')||'없음';
+$('dv').textContent=v;$('do').innerHTML=`<p><b>${['키','발크기'][k]} ≤ ${v} ?</b></p><table><tr><th>예</th><th>아니요</th></tr><tr><td>${t(L)}<br>지니 ${g(L).toFixed(2)}</td><td>${t(R)}<br>지니 ${g(R).toFixed(2)}</td></tr></table><p><b>나눈 뒤 평균 지니: ${((L.length*g(L)+R.length*g(R))/6).toFixed(2)}</b></p>`};dtree();})();
+</script>
+<script>
+(function(){const $=i=>document.getElementById(i),R={"1": [0.648, 0.711, 1, "|--- petal length <= 2.45\n|   |--- class: setosa\n|--- petal length >  2.45\n|   |--- class: versicolor\n"], "2": [0.943, 0.978, 2, "|--- petal length <= 2.45\n|   |--- class: setosa\n|--- petal length >  2.45\n|   |--- petal length <= 4.75\n|   |   |--- class: versicolor\n|   |--- petal length >  4.75\n|   |   |--- class: virginica\n"], "3": [0.952, 1.0, 3, "|--- petal length <= 2.45\n|   |--- class: setosa\n|--- petal length >  2.45\n|   |--- petal length <= 4.75\n|   |   |--- petal width <= 1.60\n|   |   |   |--- class: versicolor\n|   |   |--- petal width >  1.60\n|   |   |   |--- class: virginica\n|   |--- petal length >  4.75\n|   |   |--- petal width <= 1.75\n|   |   |   |--- class: versicolor\n|   |   |--- petal width >  1.75\n|   |   |   |--- class: virginica\n"], "5": [0.99, 1.0, 5, "|--- petal length <= 2.45\n|   |--- class: setosa\n|--- petal length >  2.45\n|   |--- petal length <= 4.75\n|   |   |--- petal width <= 1.60\n|   |   |   |--- class: versicolor\n|   |   |--- petal width >  1.60\n|   |   |   |--- class: virginica\n|   |--- petal length >  4.75\n|   |   |--- petal width <= 1.75\n|   |   |   |--- petal length <= 4.95\n|   |   |   |   |--- class: versicolor\n|   |   |   |--- petal length >  4.95\n|   |   |   |   |--- petal width <= 1.55\n|   |   |   |   |   |--- class: virginica\n|   |   |   |   |--- petal width >  1.55\n|   |   |   |   |   |--- class: versicolor\n|   |   |--- petal width >  1.75\n|   |   |   |--- petal length <= 4.85\n|   |   |   |   |--- sepal length <= 5.95\n|   |   |   |   |   |--- class: versicolor\n|   |   |   |   |--- sepal length >  5.95\n|   |   |   |   |   |--- class: virginica\n|   |   |   |--- petal length >  4.85\n|   |   |   |   |--- class: virginica\n"], "10": [1.0, 1.0, 6, "|--- petal length <= 2.45\n|   |--- class: setosa\n|--- petal length >  2.45\n|   |--- petal length <= 4.75\n|   |   |--- petal width <= 1.60\n|   |   |   |--- class: versicolor\n|   |   |--- petal width >  1.60\n|   |   |   |--- class: virginica\n|   |--- petal length >  4.75\n|   |   |--- petal width <= 1.75\n|   |   |   |--- petal length <= 4.95\n|   |   |   |   |--- class: versicolor\n|   |   |   |--- petal length >  4.95\n|   |   |   |   |--- petal width <= 1.55\n|   |   |   |   |   |--- class: virginica\n|   |   |   |   |--- petal width >  1.55\n|   |   |   |   |   |--- petal length <= 5.45\n|   |   |   |   |   |   |--- class: versicolor\n|   |   |   |   |   |--- petal length >  5.45\n|   |   |   |   |   |   |--- class: virginica\n|   |   |--- petal width >  1.75\n|   |   |   |--- petal length <= 4.85\n|   |   |   |   |--- sepal width <= 3.10\n|   |   |   |   |   |--- class: virginica\n|   |   |   |   |--- sepal width >  3.10\n|   |   |   |   |   |--- class: versicolor\n|   |   |   |--- petal length >  4.85\n|   |   |   |   |--- class: virginica\n"]};
+window.depth2=()=>{const k=$('d2').value,[a,b,d,t]=R[k];$('d2r').textContent='실제 트리 깊이 '+d;
+$('d2b').innerHTML=[['훈련',a],['테스트',b]].map(([n,v])=>`<p style="margin:4px 0">${n} ${v}<span style="display:block;height:12px;border-radius:6px;background:var(--ink);width:${v*100}%"></span></p>`).join('');$('d2t').textContent=t};depth2();})();
+</script>
+<script>
+(function(){
+const L=[...document.querySelectorAll('.lesson')],menu=document.querySelector('#menu');
+L.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s.dataset.nav;b.onclick=()=>show(i);menu.appendChild(b);
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<button ${i?'':'style="visibility:hidden"'} data-go="${i-1}">◀ 이전 차시</button><button ${i<L.length-1?'':'style="visibility:hidden"'} data-go="${i+1}">다음 차시 ▶</button>`;
+ pg.querySelectorAll('button').forEach(x=>x.onclick=()=>show(+x.dataset.go));s.appendChild(pg);
+});
+function show(i){
+ if(i<0||i>=L.length)return;
+ L.forEach((s,j)=>s.hidden=j!=i);menu.querySelectorAll('button').forEach((b,j)=>(b.classList.toggle('on',j==i),b.setAttribute('aria-pressed',String(j==i))));
+ const mb=menu.children[i];menu.scrollLeft=mb.offsetLeft-menu.offsetLeft-(menu.clientWidth-mb.offsetWidth)/2;try{history.replaceState(null,'','#'+L[i].id)}catch(e){}window.scrollTo(0,0);
+}
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='cp';b.textContent='복사';
+ b.onclick=async()=>{const text=[...p.childNodes].filter(n=>n!==b).map(n=>n.textContent).join('');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy')}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}catch{b.textContent='복사 실패';setTimeout(()=>b.textContent='복사',1200)}};p.appendChild(b)});
+show(Math.max(0,L.findIndex(s=>'#'+s.id==location.hash)));
+})();
+</script>
+</body>
+</html>
