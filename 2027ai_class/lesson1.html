@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>인공지능 기초 1단원 · 인공지능과 탐색</title><style>
+:root{--ink:#1d2b53;--mut:#5b6785;--bg:#f3f6fb;--card:#fff;--line:#d9e0ee;--acc:#0f8b8d;--pass:#1f9d55;--fail:#e5484d;--star:#f5a300;--code:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+header{background:var(--ink);color:#fff;padding:34px 20px 26px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px}
+header p{margin:6px 0 0;color:#b9c5e6}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ink);color:#fff}
+button:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(23px,3.4vw,31px);margin:0 0 18px;line-height:1.35}
+.lesson h3{font-size:20px;margin:34px 0 10px;padding-left:12px;border-left:5px solid var(--acc)}
+.lesson h4{margin:18px 0 6px;font-size:17px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.key{border-left:6px solid var(--acc);background:#e8f6f6}
+.goal li{margin:3px 0}
+pre{position:relative;background:var(--code);color:#e8eeff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 "D2Coding",Consolas,"Courier New",monospace;margin:10px 0}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:8px;background:#2c3d6b;color:#cfd9f5;font-size:12px;padding:4px 10px;cursor:pointer}
+code{background:#e5eaf5;border-radius:5px;padding:1px 6px;font:.9em Consolas,"D2Coding",monospace}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.fig>b{display:block;margin-bottom:6px}
+.fig svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.gl{stroke:#e3e8f3;stroke-width:1}.tk{font-size:11.5px;fill:#6b7794}.al{font-size:13px;fill:#33406a;font-weight:600}.pl{font-size:13px;font-weight:700;fill:#1d2b53}
+.rg{fill:rgba(245,163,0,.10);stroke:#f5a300;stroke-dasharray:5 4;stroke-width:1.6}.nl{stroke:#1d2b53;stroke-dasharray:5 4;stroke-width:1.5;opacity:.55}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:center}
+th{background:#e9eef8}
+.dup td{background:#fff3cf}.nan td{background:#fde5e6}.keep td{background:#e4f5ea}
+.tag{display:inline-block;border-radius:20px;padding:0 10px;font-size:13px;font-weight:700;color:#fff}
+.t-p{background:var(--pass)}.t-f{background:var(--fail)}
+.cnt{display:flex;align-items:flex-end;gap:26px;height:170px;justify-content:center;border-bottom:2px solid var(--ink);padding:0 20px}
+.cnt div{width:90px;text-align:center;color:#fff;font-weight:800;border-radius:8px 8px 0 0;padding-top:6px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
+.flow div{border:2px solid var(--ink);border-radius:12px;padding:8px 18px;background:#fff;text-align:center}
+.flow i{font-style:normal;color:var(--mut)}
+.flow .hl{background:var(--ink);color:#fff}
+.ks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.ks button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;border-radius:10px;width:46px;height:40px;cursor:pointer}
+.ks button.on{background:var(--ink);color:#fff}
+.hint{color:var(--mut);font-size:14px}
+.kg{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.kg{grid-template-columns:1fr}}
+.br{display:grid;grid-template-columns:26px 1fr 48px;gap:8px;align-items:center;margin:4px 0;opacity:.45;font-size:15px}
+.br.sel{opacity:1;font-weight:700}
+.bb{background:#edf1f8;border-radius:6px;height:18px;overflow:hidden;display:block}
+.bb i{display:block;height:100%}
+.vote{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
+.res{padding:2px 14px;border-radius:10px;color:#fff}.res.PASS{background:var(--pass)}.res.FAIL{background:var(--fail)}
+.vp{color:var(--pass)}.vf{color:var(--fail)}
+.pb{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 12px;font-size:13px;color:#fff;font-weight:700}
+.pb span{display:flex;align-items:center;justify-content:center}
+.fig.sm .flow{font-size:15.5px;gap:5px}
+.fig.sm .flow div{padding:6px 16px;border-width:2px;border-radius:11px}
+.fig.sm .flow small{font-size:13.5px}
+.fig.sm>p{font-size:16px}
+.pager{display:flex;justify-content:space-between;margin-top:40px;gap:10px}
+.pager button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:10px 18px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+.qb{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer}.qb.on{background:var(--ink);color:#fff}
+.ks .qb{width:auto;height:auto;min-height:40px;font-size:15px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:900px){.three{grid-template-columns:1fr}}
+.flow .hl code{background:rgba(255,255,255,.22);color:#fff}#g1a,#g1b,#g1c{min-height:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}.steps div{background:#f3f6fb;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;line-height:1.45}.steps i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-weight:800;font-size:13px;margin-right:6px}
+.kg5{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;align-items:center}.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-weight:700}.sl input{grid-column:1/3;width:100%;margin-bottom:8px}.sl b{color:var(--acc)}
+.kg5 .sl,.kg5 .mse{font-size:15px}.kg5 .ks .qb{font-size:13.5px;min-height:34px;padding:4px 9px}#g6 svg{max-width:none}.two3{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:stretch}.two3 .fig{margin:0;display:flex;flex-direction:column}.two3 .flow{margin:auto 0;font-size:14.5px;gap:4px}.two3 .flow div{padding:6px 12px}.two3 .fig.sm svg{max-width:520px}@media(max-width:760px){.two3{grid-template-columns:1fr}}
+.mse{background:#fff8e6;border:1px solid #f5d27a;border-radius:12px;padding:10px 12px}.mb{height:14px;background:#edf1f8;border-radius:7px;overflow:hidden;margin:4px 0}.mb i{display:block;height:100%;transition:width .2s}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.kg5{grid-template-columns:1fr}}
+.lr{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;align-items:start}.lr .fig{margin:0}@media(max-width:760px){.lr{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:auto 1fr 52px;gap:6px 10px;align-items:center;font-size:15px;max-width:520px;margin:8px auto 0}
+.ctl input{width:100%}
+.out{font:14.5px Consolas,"D2Coding",monospace;background:var(--code);color:#e8eeff;border-radius:10px;padding:8px 12px;margin-top:8px;text-align:center}
+.btns{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.btns button{border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:6px 14px;cursor:pointer}
+.btns button.on{background:var(--ink);color:#fff}
+#anc{gap:4px}
+#anc button{padding:1px 7px;font-size:12.5px;line-height:1.5;border-width:1.5px;border-radius:7px}
+.fig svg.click{cursor:crosshair}
+/* 6~7차시(군집)에서 추가로 쓰는 스타일 */
+.btns button:disabled{opacity:.38;cursor:default}
+.btns button.next{background:var(--star);border-color:var(--star);color:#1d2b53}
+.msg{margin:8px auto 0;max-width:560px;text-align:center;font-weight:700;border-radius:10px;padding:6px 12px;background:#e8f6f6;border:1px solid #bfe3e3}
+.msg.done{background:#e4f5ea;border-color:#a9dcba;color:#14703b}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lg i.d{border-radius:2px;transform:rotate(45deg);border:2px solid var(--ink)}
+
+#k6 svg{max-width:560px}
+header h1,.lesson h2{letter-spacing:0}
+@media(max-width:760px){table{display:block;overflow-x:auto} .pager button{font-size:14px;padding:10px} nav .wrap{padding-left:8px;padding-right:8px}}
+</style><style>.b{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:14px;cursor:pointer;margin:2px}#pz .b{width:56px;height:56px}</style></head><body><header><div class="wrap"><h1>인공지능의 이해</h1><p>인공지능 기초 · 1단원 탐색 (1-2, 1-3)</p></div></header><nav><div class="wrap" id="menu"></div></nav><main class="wrap"><section class="lesson" data-nav="🐭 1차시 미로와 탐색" hidden><h2>🐭 1차시. 미로로 만나는 탐색</h2><div class="box key"><b>핵심 개념</b><br><b>탐색</b>은 문제 상황에서 답을 찾아가는 과정입니다. A 알고리즘(일일이 명령), B 알고리즘(좌수법), C 알고리즘(목적지까지의 숫자 보기) 중 <b>지능적인 탐색</b>은 범위와 시간을 줄입니다. 알파고도 유리한 수만 골라 탐색 범위를 좁혔습니다.</div><div class="fig"><b>눌러서 비교해 보세요 (🐭 → 🧀)</b><p>🐭 쥐가 🧀 치즈를 찾아가는 미로예요. 남색 칸은 벽, 숫자는 치즈까지 몇 칸 떨어졌는지를 뜻해요.</p><div id="mz"></div><button class="b" onclick="maze(2)">A 일일이 명령</button> <button class="b" onclick="maze(0)">B 좌수법</button> <button class="b" onclick="maze(1)">C 숫자 보고 가기</button> <button class="b" onclick="clearInterval(t1);grid([0,0]);document.querySelector('#mm').textContent='처음 위치예요. 방법을 골라 보세요.'">처음 위치로</button><p>A의 명령: 아래 2칸 → 오른쪽 2칸 → 아래 1칸 → 오른쪽 2칸 → 아래 1칸</p><p id="mm">어느 쥐가 더 적게 움직일까요?</p></div><div class="box"><b>세 쥐는 어떻게 길을 찾을까?</b><ul class="goal">
+<li><b>A 일일이 명령</b>: 사람이 "아래, 아래, 오른쪽…" 하고 모두 알려 줘요. 쥐는 시키는 대로만 가요.</li>
+<li><b>B 좌수법</b>: <b>왼손을 벽에 대고</b> 걷는 방법이에요. 왼쪽이 뚫려 있으면 왼쪽, 아니면 직진, 그것도 안 되면 오른쪽, 모두 막혔으면 뒤로 가요. 미로를 몰라도 되지만 돌아갈 수 있어요. (여기서 '벽'에는 미로의 바깥 테두리도 포함돼요.)</li>
+<li><b>C 숫자 보고 가기</b>: 칸의 숫자는 치즈까지의 거리예요. 갈림길에서 <b>숫자가 작은 칸</b>을 고르고, 막히면 되돌아와요. 치즈 쪽을 향해 가는 <b>지능적인 탐색</b>이에요.</li></ul></div><h3>파이썬 코드</h3><h4>A 코드: 일일이 명령</h4><pre>r, c = 0, 0                          # 출발 위치 (줄, 칸)
+for move in "DDRRDRRD":              # 사람이 정해 준 명령
+    if move == "D":
+        r = r + 1                    # 아래로 1칸
+    else:
+        c = c + 1                    # 오른쪽으로 1칸
+    print("현재 위치:", (r, c))</pre><div class="box"><b>A 코드 설명</b><ul class="goal"><li><code>"DDRRDRRD"</code> D는 아래, R은 오른쪽</li><li><code>for move in ...</code> 명령을 하나씩 꺼내 그대로 실행</li></ul></div><h4>B 코드: 좌수법</h4><pre>maze = ["S....", ".##.#", "...#.", ".#...", "...#G"]   # 미로
+move = [(-1, 0), (0, 1), (1, 0), (0, -1)]              # 0북, 1동, 2남, 3서
+
+r, c, d = 0, 0, 1                          # 출발 위치, 처음엔 동쪽
+count = 0                                  # 이동 횟수
+
+while (r, c) != (4, 4):                    # 치즈에 도착할 때까지
+    for turn in [-1, 0, 1, 2]:             # 왼쪽, 직진, 오른쪽, 뒤
+        nd = (d + turn) % 4                # 확인할 방향
+        nr = r + move[nd][0]               # 이동할 줄
+        nc = c + move[nd][1]               # 이동할 칸
+        if 0 &lt;= nr &lt; 5 and 0 &lt;= nc &lt; 5 and maze[nr][nc] != "#":   # 길이면
+            r, c, d = nr, nc, nd           # 이동
+            count += 1                     # 횟수 1 증가
+            break                          # 다음 이동으로
+
+print("이동 횟수:", count)</pre><div class="box"><b>B 코드 설명</b><ul class="goal"><li><code>move</code> 네 방향으로 한 칸 갈 때 바뀌는 (줄, 칸)</li><li><code>d</code> 쥐가 바라보는 방향 (0 북, 1 동, 2 남, 3 서)</li><li><code>[-1, 0, 1, 2]</code> 왼쪽 → 직진 → 오른쪽 → 뒤 순서로 확인</li><li><code>% 4</code> 방향 번호를 0~3 안으로 맞추기 (-1은 3, 4는 0)</li><li><code>break</code> 한 칸 갔으면 확인을 멈추고 다음 이동</li></ul></div><h4>C 코드: 숫자 보고 가기</h4><pre>maze = ["S....", ".##.#", "...#.", ".#...", "...#G"]  # 미로
+goal = (4, 4)                            # 치즈 위치
+
+def open_cell(r, c):                     # 행과 열을 받음
+    return 0 &lt;= r &lt; 5 and 0 &lt;= c &lt; 5 and maze[r][c] != "#"  # 미로 안의 길이면 True
+
+def dist(p):                             # 좌표 한 쌍을 받음
+    return abs(goal[0] - p[0]) + abs(goal[1] - p[1])  # 세로 거리와 가로 거리의 합
+
+path = [(0, 0)]                          # 출발점부터 이어진 경로
+visited = [(0, 0)]                       # 방문 기록
+while path and path[-1] != goal:         # 경로가 있고 목표에 도착하기 전까지
+    r, c = path[-1]                      # 현재 행과 열
+    near = [(r-1, c), (r, c-1), (r, c+1), (r+1, c)]  # 주변 네 칸
+    near = [p for p in near if open_cell(*p) and p not in visited]  # 새 후보만 남김
+    if near:                             # 후보가 있으면
+        best = min(near, key=dist)       # 가장 가까워 보이는 칸 선택
+        visited.append(best)             # 방문 기록에 추가
+        path.append(best)                # 한 칸 전진
+    else:                                # 후보가 없으면
+        path.pop()                       # 한 칸 되돌아가기
+
+print("찾은 경로:", path)                    # 최종 경로 출력</pre><div class="box"><b>C 코드 설명</b><ul class="goal"><li><code>maze</code> 미로 지도. S 출발, G 도착, # 벽</li><li><code>open_cell(r, c)</code> 미로 안이고 벽이 아니면 갈 수 있는 칸</li><li><code>dist(p)</code> 치즈까지의 거리(화면의 숫자)</li><li><code>path, visited</code> 지금까지 온 길, 이미 가 본 칸</li><li><code>min(near, key=dist)</code> 갈 수 있는 칸 중 거리가 가장 작은 칸 고르기</li><li><code>path.pop()</code> 막히면 한 칸 되돌아가기</li></ul></div></section><section class="lesson" data-nav="🔦 2차시 탐색 과정 설계" hidden><h2>🔦 2차시. 전구 켜기로 탐색 설계하기</h2><div class="box key"><b>핵심 개념</b><br><b>① 상태 정의 → ② 초기·목표 상태 설정 → ③ 수행 작업 파악 → ④ 탐색 전략 세우기</b><br>모든 상태의 모음은 <b>상태 공간</b>, 노드(상태)와 링크(작업)로 그리면 <b>상태 공간 탐색 트리</b>입니다.</div><div class="fig"><b>스위치를 눌러 0000 → 1111 만들기</b><p id="lamp" style="font-size:40px"></p><div id="sw"></div><p id="lm"></p><button class="b" onclick="bulb('0000')">초기화</button> <button class="b" onclick="bulb('0111')">연습 문제(1번만 꺼짐)</button><p>💬 A→B와 B→A의 결과는 같을까요? 같은 스위치를 두 번 누르면?</p></div><h3>파이썬 코드</h3><pre>switch = {"A": "1101", "B": "1110", "C": "0111", "D": "1011"}
+
+def press(state, key):
+    return "".join(str(int(a) ^ int(b))
+                   for a, b in zip(state, switch[key]))
+
+start = input("초기 상태(예: 0000): ")
+queue = [(start, [])]
+visited = [start]
+while queue:
+    state, order = queue.pop(0)
+    if state == "1111":
+        print("눌러야 할 스위치:", order)
+        break
+    for key in switch:
+        new = press(state, key)
+        if new not in visited:
+            visited.append(new)
+            queue.append((new, order + [key]))</pre><div class="box"><b>코드 설명</b><ul class="goal"><li><code>switch</code> 스위치가 바꾸는 전구는 1, 그대로면 0</li><li><code>press()</code> 1인 자리의 전구만 켜짐↔꺼짐 바꾸기(^ 연산)</li><li><code>queue</code> 앞으로 살펴볼 (전구 상태, 누른 순서) 목록</li><li><code>visited</code> 같은 상태를 다시 보지 않도록 기록</li><li><code>"1111"</code> 목표 상태가 되면 누른 순서를 출력</li></ul></div></section><section class="lesson" data-nav="🧊 3차시 맹목적 탐색" hidden><h2>🧊 3차시. 맹목적 탐색 — DFS와 BFS</h2><div class="box key"><b>핵심 개념</b><br><b>맹목적(무정보) 탐색</b>은 목표 상태 말고는 정보 없이 찾습니다. <b>깊이 우선(DFS)</b>은 아래로 먼저 내려가고 막히면 되돌아옵니다(백트래킹). <b>너비 우선(BFS)</b>은 같은 층을 모두 본 뒤 내려갑니다.</div><div class="fig"><b>방문 순서 비교 (목표 F)</b><svg id="tr" viewBox="0 0 400 190"></svg><button class="b" onclick="walk('ABDECF')">DFS</button> <button class="b" onclick="walk('ABCDEF')">BFS</button><p id="tm"></p></div><div class="fig"><b>8 퍼즐: 숫자를 눌러 빈칸으로 옮기기</b><div id="pz"></div><p id="pm"></p></div><h3>파이썬 코드</h3><pre>tree = {"A": ["B", "C"], "B": ["D", "E"], "C": ["F", "G"],
+        "D": [], "E": [], "F": [], "G": []}
+
+def search(mode):
+    open_list = ["A"]
+    close_list = []
+    while open_list:
+        node = open_list.pop(0)
+        close_list.append(node)
+        if node == "F":
+            return close_list
+        if mode == "DFS":
+            open_list = tree[node] + open_list
+        else:
+            open_list = open_list + tree[node]
+
+print("DFS:", search("DFS"))
+print("BFS:", search("BFS"))</pre><div class="box"><b>코드 설명</b><ul class="goal"><li><code>tree</code> 각 노드의 자식 노드 목록</li><li><code>open_list</code> 앞으로 방문할 노드</li><li><code>close_list</code> 이미 방문한 노드</li><li><code>pop(0)</code> 맨 앞 노드를 꺼내기</li><li><code>tree[node] + open_list</code> DFS: 자식을 앞에 넣어 아래로 먼저 내려가기</li><li><code>open_list + tree[node]</code> BFS: 자식을 뒤에 넣어 같은 층 먼저 보기</li></ul></div></section><section class="lesson" data-nav="⛵ 4차시 정보 이용 탐색" hidden><h2>⛵ 4차시. 독도로 가는 길 — 최상우선 vs A*</h2><div class="box key"><b>핵심 개념</b><br><b>정보 이용(휴리스틱) 탐색</b>은 힌트를 써서 탐색 범위를 줄입니다. <b>최상우선탐색</b>은 <code>h(n)</code>(독도까지 직선거리)만, <b>A*</b>는 <code>f(n) = g(n) + h(n)</code>(온 비용 + 남은 예상)을 봅니다.</div><div class="fig"><b>'다음 단계'를 눌러 어디를 고르는지 보세요</b><button class="b" onclick="go(0)">최상우선</button> <button class="b" onclick="go(1)">A*</button> <button class="b" onclick="step()">다음 단계 ▶</button><p id="gp">방법을 고르세요.</p><p id="gc"></p></div><h3>파이썬 코드</h3><pre>edges = "서울-인천1 서울-춘천2 서울-양평1 서울-대전3 서울-광주5 춘천-양양1 양평-양양2 양평-원주2 대전-원주2 대전-제천2 대전-대구2 양양-강릉항1 양양-묵호항1 원주-묵호항2 제천-묵호항2 제천-후포항3 대구-포항1 강릉항-울릉군3 묵호항-울릉군3 후포항-울릉군2 포항-울릉군3 울릉군-독도2"
+graph = {}
+for e in edges.split():
+    a, rest = e.split("-")
+    b, t = rest[:-1], int(rest[-1])
+    graph.setdefault(a, []).append((b, t))
+    graph.setdefault(b, []).append((a, t))
+
+h = {"인천":15,"서울":13,"광주":16,"춘천":11,"양평":10,"대전":9,"양양":5,"원주":7,"제천":5,"대구":8,"강릉항":3,"묵호항":2,"후포항":3,"포항":4,"울릉군":1,"독도":0}
+
+def search(use_g):
+    open_list = [(h["서울"], 0, ["서울"])]
+    visited = []
+    while open_list:
+        open_list.sort(key=lambda x: x[0])
+        f, g, path = open_list.pop(0)
+        node = path[-1]
+        if node == "독도":
+            return path, g
+        if node in visited:
+            continue
+        visited.append(node)
+        for nxt, t in graph[node]:
+            if nxt not in visited:
+                score = h[nxt] + (g + t if use_g else 0)
+                open_list.append((score, g + t, path + [nxt]))
+
+print("최상우선:", search(False))
+print("A*:", search(True))</pre><div class="box"><b>코드 설명</b><ul class="goal"><li><code>edges, graph</code> 지역 사이의 길과 이동 시간</li><li><code>h</code> 독도까지의 직선거리(어림값)</li><li><code>use_g</code> False면 최상우선탐색, True면 A*</li><li><code>open_list.sort(...)</code> 점수가 가장 작은 후보를 맨 앞으로</li><li><code>score</code> 최상우선은 h, A*는 g + h</li><li><code>visited</code> 이미 들른 지역은 건너뛰기</li></ul></div></section></main><script>
+const Q=s=>document.querySelector(s),B=(p,t,f)=>{const b=document.createElement('button');b.className='b';b.textContent=t;b.onclick=f;Q(p).append(b,' ')};
+const M=["S....",".##.#","...#.",".#...","...#G"],D=[[-1,0],[0,1],[1,0],[0,-1]],ok=(r,c)=>M[r]&&M[r][c]&&M[r][c]!='#';
+function grid(p,n){Q('#mz').innerHTML='<div style="display:flex">'+M.map((row,r)=>[...row].map((v,c)=>`<span style="display:inline-block;vertical-align:top;width:44px;height:44px;line-height:44px;text-align:center;border:1px solid #d9e0ee;background:${v=='#'?'#1d2b53':'#fff'}">${p[0]==r&&p[1]==c?'🐭':v=='G'?'🧀':v=='#'?'':8-r-c}</span>`).join('')).join('</div><div style="display:flex">')+'</div>';if(n!=null)Q('#mm').textContent='이동 횟수: '+n}
+let t1;function maze(m){clearInterval(t1);let seq=[[0,0]];
+if(m==2){for(const d of'DDRRDRRD'){const[r,c]=seq.at(-1);seq.push(d=='D'?[r+1,c]:[r,c+1])}}
+else if(!m){let r=0,c=0,d=1;while((r!=4||c!=4)&&seq.length<60){for(const k of[3,0,1,2]){const e=(d+k)%4,y=r+D[e][0],x=c+D[e][1];if(ok(y,x)){r=y;c=x;d=e;break}}seq.push([r,c])}}
+else{const path=[[0,0]],seen=new Set(['0,0']);while(''+path.at(-1)!='4,4'){const[r,c]=path.at(-1),n=[[-1,0],[0,-1],[0,1],[1,0]].map(([a,b])=>[r+a,c+b]).filter(p=>ok(...p)&&!seen.has(''+p)).sort((a,b)=>b[0]+b[1]-a[0]-a[1]);if(n[0]){seen.add(''+n[0]);path.push(n[0])}else path.pop();seq.push(path.at(-1))}}
+let i=0;t1=setInterval(()=>{grid(seq[i],i);if(++i==seq.length)clearInterval(t1)},300)}grid([0,0]);
+const SW={A:'1101',B:'1110',C:'0111',D:'1011'};let st,log;
+function bulb(s){st=[...s].map(Number);log=[];lamp()}
+function lamp(){Q('#lamp').innerHTML=st.map(v=>`<span style="opacity:${v?1:.2}">💡</span>`).join('');Q('#lm').textContent='상태 '+st.join('')+' / 누른 순서 '+log.join('→')+(st.every(v=>v)?' 🎉 목표 도착':'')}
+for(const k in SW)B('#sw','스위치 '+k,()=>{st=st.map((v,i)=>v^+SW[k][i]);log.push(k);lamp()});bulb('0000');
+const P={A:[200,25],B:[100,90],C:[300,90],D:[50,160],E:[150,160],F:[250,160],G:[350,160]};
+function tree(v){Q('#tr').innerHTML=['AB','AC','BD','BE','CF','CG'].map(([a,b])=>`<path d="M${P[a]}L${P[b]}" stroke="#99a"/>`).join('')+Object.entries(P).map(([k,[x,y]])=>`<circle cx="${x}" cy="${y}" r="20" fill="${v.includes(k)?'#f5a300':'#fff'}" stroke="#1d2b53"/><text x="${x}" y="${y+5}" text-anchor="middle">${k}</text>`).join('')}
+let t2;function walk(o){clearInterval(t2);let i=0;t2=setInterval(()=>{const v=o.slice(0,++i);tree(v);Q('#tm').textContent='방문: '+[...v].join(' → ');if(i==o.length)clearInterval(t2)},600)}tree('');
+let z=[1,2,3,4,0,6,7,5,8];function pz(){const el=Q('#pz');el.innerHTML='';z.forEach((v,i)=>{B('#pz',v||'　',()=>{const e=z.indexOf(0);if(Math.abs(e%3-i%3)+Math.abs((e/3|0)-(i/3|0))==1){z[e]=v;z[i]=0;pz()}});if(i%3==2)el.append(document.createElement('br'))});const h=z.filter((v,i)=>v&&v!=i+1).length;Q('#pm').textContent='제자리가 아닌 타일 h(n) = '+h+(h?'':' 🎉 완성')}pz();
+const H={"인천":15,"서울":13,"광주":16,"춘천":11,"양평":10,"대전":9,"양양":5,"원주":7,"제천":5,"대구":8,"강릉항":3,"묵호항":2,"후포항":3,"포항":4,"울릉군":1,"독도":0},G={};'서울-인천1 서울-춘천2 서울-양평1 서울-대전3 서울-광주5 춘천-양양1 양평-양양2 양평-원주2 대전-원주2 대전-제천2 대전-대구2 양양-강릉항1 양양-묵호항1 원주-묵호항2 제천-묵호항2 제천-후포항3 대구-포항1 강릉항-울릉군3 묵호항-울릉군3 후포항-울릉군2 포항-울릉군3 울릉군-독도2'.split(' ').forEach(e=>{const[a,r]=e.split('-'),b=r.slice(0,-1),t=+r.slice(-1);(G[a]??=[]).push([b,t]);(G[b]??=[]).push([a,t])});
+let use,open,seen,done;
+function go(a){use=a;open=[[H['서울'],0,['서울']]];seen=[];done=false;Q('#gp').textContent='출발: 서울';Q('#gc').textContent=''}
+function step(){if(!open||done)return;let x;do{open.sort((a,b)=>a[0]-b[0]);x=open.shift()}while(seen.includes(x[2].at(-1)));const[,g,p]=x,n=p.at(-1);seen.push(n);Q('#gp').textContent='경로: '+p.join(' → ')+' (이동 비용 '+g+')';if(n=='독도'){done=true;Q('#gc').textContent='🎉 도착!';return}
+const c=G[n].filter(([m])=>!seen.includes(m)).map(([m,t])=>{const s=H[m]+(use?g+t:0);open.push([s,g+t,[...p,m]]);return m+' '+(use?(g+t)+'+'+H[m]+'='+s:'h='+s)});Q('#gc').textContent='새 후보: '+c.join(', ')}
+</script><script>
+(function(){
+const L=[...document.querySelectorAll('.lesson')],menu=document.querySelector('#menu');
+L.forEach((s,i)=>{
+ const b=document.createElement('button');b.textContent=s.dataset.nav;b.onclick=()=>show(i);menu.appendChild(b);
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<button ${i?'':'style="visibility:hidden"'} data-go="${i-1}">◀ 이전 차시</button><button ${i<L.length-1?'':'style="visibility:hidden"'} data-go="${i+1}">다음 차시 ▶</button>`;
+ pg.querySelectorAll('button').forEach(x=>x.onclick=()=>show(+x.dataset.go));s.appendChild(pg);
+});
+function show(i){
+ if(i<0||i>=L.length)return;
+ L.forEach((s,j)=>s.hidden=j!=i);menu.querySelectorAll('button').forEach((b,j)=>(b.classList.toggle('on',j==i),b.setAttribute('aria-pressed',String(j==i))));
+ const mb=menu.children[i];menu.scrollLeft=mb.offsetLeft-menu.offsetLeft-(menu.clientWidth-mb.offsetWidth)/2;try{history.replaceState(null,'','#'+L[i].id)}catch(e){}window.scrollTo(0,0);
+}
+document.querySelectorAll('pre').forEach(p=>{const text=p.textContent;const b=document.createElement('button');b.className='cp';b.textContent='복사';
+ b.onclick=async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy')}b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)}catch{b.textContent='복사 실패';setTimeout(()=>b.textContent='복사',1200)}};p.appendChild(b)});
+show(Math.max(0,L.findIndex(s=>'#'+s.id==location.hash)));
+})();
+</script></body></html>
